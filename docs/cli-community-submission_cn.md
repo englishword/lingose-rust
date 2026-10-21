@@ -2,6 +2,8 @@
 
 本指南于 2026-10-21 根据当前仓库及官方文档整理。用户自行完成账号登录、上传与 PR 提交；Scoop、Homebrew 社区提交暂缓。已有安装验证见 [CLI7 渠道说明](cli-package-channels.md)及[收据](cli-package-channels-verification.json)。本指南完成不代表已经上架。
 
+**当前状态（2026-10-21 用户反馈）：Chocolatey 上传已返回 HTTP 201 Created，服务器说明包将在审核批准后展示。现在只跟踪账号页面和审核通知，不要再次执行本指南的 push 或排障上传脚本。审核通过及社区源安装仍待验证。** WinGet 已创建 [PR #457881](https://github.com/microsoft/winget-pkgs/pull/457881)，合并和索引安装状态另行确认。
+
 两渠道继续使用正式 `v0.2.0` Windows x64 ZIP，不需要重新编译、创建标签或重传 GitHub Release。Chocolatey 包名为 `lingose`；WinGet ID 为 `Lingose.Lingose`。
 
 ## 1. 准备终端
