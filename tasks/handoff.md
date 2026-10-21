@@ -5,13 +5,16 @@
 - 活动计划：[todo_CLI.md](todo_CLI.md)。CLI0–CLI7 的实现、发布及渠道准备/原生验收已完成；当前为 **CLI8 用户手动社区提交**。
 - 用户于 2026-10-21 表示已注册 Chocolatey 并获得 API key，要求写清 Chocolatey、WinGet 的手动步骤；**Scoop、Homebrew 暂不提交**。外部上传与 PR 由用户操作，本轮未执行。
 - 已完成 CLI8.1：[中文手动提交指南](../docs/cli-community-submission_cn.md)。包含 Chocolatey pack/隐藏输入配置 key/push/审核/社区安装；WinGet validate/WingetCreate 浏览器 OAuth/submit/CLA/审核/索引安装。
-- 下一项 CLI8.2；用户若先执行 WinGet，则按实际反馈记录 CLI8.3。不要把手动指南完成记为已经上架。
+- 当前 CLI8.2：用户实际 push 返回 HTTP 400，原因未定位，等待账号/网页校验结果；CLI8.3 已创建 WinGet PR，尚未确认合并或索引安装。不要把已提交记为已上架。
 
 ## 材料与状态
 
 - Chocolatey：下载型配置 `packaging/chocolatey/lingose.nuspec` 及 `tools/chocolateyInstall.ps1`；新候选 `.local/community-submit-prep/lingose.0.2.0.nupkg`。依赖 vcredist140，仅 Windows x64，不内嵌 exe。
 - WinGet：`packaging/winget/manifests/l/Lingose/Lingose/0.2.0/` 三份 portable ZIP 清单，ID `Lingose.Lingose`；使用官方 WingetCreate 提交已有清单。
-- 没有本轮 Chocolatey 上传或 WinGet PR；后续从用户反馈核实远端实际状态。凭据不写入聊天、仓库或交接；网络失败先查远端，不盲目重复提交。
+- 用户已创建 [WinGet PR #457881](https://github.com/microsoft/winget-pkgs/pull/457881)。此前实时检查为 Open，三份 YAML，CLA 机器人要求回复 agree；不能仅根据描述勾选项认定 CLA 已完成，后续需刷新远端。
+- 用户执行 Chocolatey 2.4.3 push 返回 `400 (Bad Request)`，没有服务端原因文本；目前未确认接收。源码核实 `(Authenticated)` 只代表本地保存了非空 key，不能据此断言服务器鉴权成功或 key 有效。本地包 XML 可解析，ID/version 为 lingose/0.2.0；不推测 400 根因、不自动改版本。
+- 用户随后确认：账号页面没有包，也没有邮箱验证/条款等待处理提示。下一步为用户网页上传同一 nupkg，取得具体校验信息。
+- 指南新增 400 排查：先检查账号已有版本及邮箱/账号提示；无已有版本时由用户网页登录上传同一 nupkg，读取具体校验提示。代理没有执行凭据读取或外部上传。凭据不写入聊天、仓库或交接。
 - Scoop 自有 bucket、Homebrew 自有 macOS tap 已公开可用，社区提交暂缓；现有用法见[渠道说明](../docs/cli-package-channels.md)。
 
 ## 验证与限制
@@ -33,4 +36,4 @@
 
 ## 精确下一步
 
-用户按指南在自己的 PowerShell 中配置 Chocolatey API key 并 push，再提交 WinGet PR。恢复时先核对 Git 和本文件，按用户反馈检查 Chocolatey 审核页面/WinGet PR，分别记录上传、审核、合并、索引和实际社区安装结果。没有用户操作结果时保持 CLI8.2/CLI8.3 未完成。Scoop、Homebrew 社区提交继续暂缓。
+用户已确认账号没有包或待处理提示；由用户打开 packages/upload 上传同一 nupkg，并反馈服务器具体校验文本。根据证据定位 HTTP 400 后再修复；不要盲目重复 push。WinGet 后续刷新 PR #457881 的 CLA/检查/合并状态，再做索引安装验收。CLI8.2/CLI8.3 均未完成。Scoop、Homebrew 社区提交继续暂缓。

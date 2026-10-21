@@ -137,6 +137,8 @@
 
 - [x] CLI8.1 编写[手动提交指南](../docs/cli-community-submission_cn.md)：Chocolatey 隐藏输入配置 key、pack/push/审核及社区安装；WinGet 已有三文件 validate、WingetCreate OAuth/submit、CLA/审核及索引安装。官方命令复核、本地真实 pack 与下载型载荷检查通过；没有上传或创建 PR。
 - [ ] CLI8.2 用户执行 Chocolatey 上传，跟踪审核，并验证社区源安装；记录页面和实际状态，不记录 API key。
+  - 用户已尝试 push，返回 HTTP 400，尚缺服务端具体原因；本地 `(Authenticated)` 只代表存在 key。下一步检查账号和网页上传校验文本，不自动重传或修改版本。
 - [ ] CLI8.3 用户执行 WinGet 清单 PR，处理 CLA/检查，合并后验证社区索引安装；记录 PR 与实际状态。
+  - 已创建 [PR #457881](https://github.com/microsoft/winget-pkgs/pull/457881)，仍需核实 CLA、检查、合并及索引安装状态。
 
 Scoop、Homebrew 社区提交按用户安排暂缓，现有自有 bucket/tap 不变。

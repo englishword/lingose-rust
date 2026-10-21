@@ -60,6 +60,10 @@ if ($LASTEXITCODE -ne 0) { throw '上传未确认成功；先检查账号页面�
 
 如果遇到 403，核对 key、账号及包名所有权；遇到超时或“版本已存在”，先登录确认服务器是否已接收。不要为了消除重复版本错误而随意递增版本、使用 `--force` 或改 Release 资产。若需修正包，按审核反馈确认同版本重传或修订版本的处理方式。
 
+如果只显示 `400 (Bad Request)`，该状态码不足以判断具体原因。`choco apikey --source ...` 显示的 `(Authenticated)` 仅表示本机存在非空 key，不是服务器验权结果，见 [Chocolatey 2.4.3 源码](https://github.com/chocolatey/choco/blob/2.4.3/src/chocolatey/infrastructure.app/commands/ChocolateyApiKeyCommand.cs#L200-L202)。先登录账号页面，检查已有包、邮箱验证及其他账号提示；若已出现该版本，先查看状态，不再上传。
+
+账号中没有该版本时，可改用[网页登录上传](https://push.chocolatey.org/packages/upload)进行一次手动提交：选择 `E:\git\claude\words\lingose-rust\.local\community-submit-prep\lingose.0.2.0.nupkg`，按页面提示检查并确认。登录网站不需要在聊天中提供 API key。若网站显示校验错误，保留具体提示，按提示修复后再提交；如果网页成功接收，则转入审核跟踪，不再执行同版本 CLI push。网页与 CLI 均不提供细节时，再收集经脱敏的错误日志或联系 Chocolatey 支持，不能仅凭 400 修改包版本或重置 key。
+
 ### 2.4 审核通过后验证社区安装
 
 在干净的 Windows x64 测试机或虚拟机中，以管理员 PowerShell 执行；不要在已通过其他渠道安装 Lingose 的环境中据此判断安装来源。
