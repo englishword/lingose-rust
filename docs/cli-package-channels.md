@@ -1,5 +1,9 @@
 # CLI7 package channels
 
+For the user's manual Chocolatey and WinGet submissions, see the
+[Chinese step-by-step guide](cli-community-submission_cn.md).
+Scoop and Homebrew community submissions are deferred by the user.
+
 The user requested WinGet → Scoop → Chocolatey → Homebrew on 2026-10-18.
 Anonymous GitHub API and downloads now confirm the repository is public.
 All six v0.2.0 assets match the frozen CLI6 publication byte identities.

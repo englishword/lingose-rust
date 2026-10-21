@@ -130,3 +130,13 @@
   - 公开自有 tap 在 macOS 15.7.9 Intel/Apple Silicon 原生安装、formula test、各 8 项命令检查、通知保留、重装/卸载通过；未提交 core，初版不提供 Linux Homebrew。
 - [x] CLI7.5 汇总渠道状态与后续社区提交步骤，更新当前 README/交接；保留审核、签名、公证、来源许可与平台限制。
   - [渠道说明](../docs/cli-package-channels.md)、[验收收据](../docs/cli-package-channels-verification.json)。run `39126125352` 三 job 全通过，五实例/40 项；三个服务 artifact ZIP 实际下载 SHA/大小通过，六次先前失败及原始日志单列。247 个范围外原文件不变，旧 crate/Release/tag/收据未改；Scoop bucket/macOS tap 已公开可用，WinGet 社区 PR 与 Chocolatey 社区上传/审核尚未执行。CLI7 的渠道准备/原生验收完成，社区上架需后续安排。
+
+## CLI8：用户手动社区提交
+
+用户于 2026-10-21 表示已注册 Chocolatey 并获得 API key，要求提供手动提交 Chocolatey、WinGet 的步骤和命令；Scoop、Homebrew 暂不提交。本轮由用户执行外部提交。
+
+- [x] CLI8.1 编写[手动提交指南](../docs/cli-community-submission_cn.md)：Chocolatey 隐藏输入配置 key、pack/push/审核及社区安装；WinGet 已有三文件 validate、WingetCreate OAuth/submit、CLA/审核及索引安装。官方命令复核、本地真实 pack 与下载型载荷检查通过；没有上传或创建 PR。
+- [ ] CLI8.2 用户执行 Chocolatey 上传，跟踪审核，并验证社区源安装；记录页面和实际状态，不记录 API key。
+- [ ] CLI8.3 用户执行 WinGet 清单 PR，处理 CLA/检查，合并后验证社区索引安装；记录 PR 与实际状态。
+
+Scoop、Homebrew 社区提交按用户安排暂缓，现有自有 bucket/tap 不变。
