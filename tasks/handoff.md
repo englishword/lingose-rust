@@ -5,7 +5,7 @@
 - 活动计划：[todo_CLI.md](todo_CLI.md)。CLI0–CLI7 的实现、发布及渠道准备/原生验收已完成；当前为 **CLI8 用户手动社区提交**。
 - 用户于 2026-10-21 表示已注册 Chocolatey 并获得 API key，要求写清 Chocolatey、WinGet 的手动步骤；**Scoop、Homebrew 暂不提交**。外部上传与 PR 由用户操作，本轮未执行。
 - 已完成 CLI8.1：[中文手动提交指南](../docs/cli-community-submission_cn.md)。包含 Chocolatey pack/隐藏输入配置 key/push/审核/社区安装；WinGet validate/WingetCreate 浏览器 OAuth/submit/CLA/审核/索引安装。
-- 当前 CLI8.2：用户实际 push 返回 HTTP 400，原因未定位，等待账号/网页校验结果；CLI8.3 已创建 WinGet PR，尚未确认合并或索引安装。不要把已提交记为已上架。
+- 当前 CLI8.2：用户实际 push 返回 HTTP 400，原因未定位；网页已停用 nupkg 上传，下一步为用户手动运行保留响应正文的上传脚本。CLI8.3 已创建 WinGet PR，尚未确认合并或索引安装。
 
 ## 材料与状态
 
@@ -13,12 +13,14 @@
 - WinGet：`packaging/winget/manifests/l/Lingose/Lingose/0.2.0/` 三份 portable ZIP 清单，ID `Lingose.Lingose`；使用官方 WingetCreate 提交已有清单。
 - 用户已创建 [WinGet PR #457881](https://github.com/microsoft/winget-pkgs/pull/457881)。此前实时检查为 Open，三份 YAML，CLA 机器人要求回复 agree；不能仅根据描述勾选项认定 CLA 已完成，后续需刷新远端。
 - 用户执行 Chocolatey 2.4.3 push 返回 `400 (Bad Request)`，没有服务端原因文本；目前未确认接收。源码核实 `(Authenticated)` 只代表本地保存了非空 key，不能据此断言服务器鉴权成功或 key 有效。本地包 XML 可解析，ID/version 为 lingose/0.2.0；不推测 400 根因、不自动改版本。
-- 用户随后确认：账号页面没有包，也没有邮箱验证/条款等待处理提示。下一步为用户网页上传同一 nupkg，取得具体校验信息。
-- 指南新增 400 排查：先检查账号已有版本及邮箱/账号提示；无已有版本时由用户网页登录上传同一 nupkg，读取具体校验提示。代理没有执行凭据读取或外部上传。凭据不写入聊天、仓库或交接。
+- 用户确认账号没有包或待处理提示，随后反馈网页登录后明确提示不再支持直接上传 nupkg。此前网页上传建议已撤销，指南已纠正；网页功能停用不证明 CLI 400 的根因。
+- 本轮只读检查本机 Chocolatey 日志的最近一次 lingose push 错误段：2026-10-21 20:37:11，PUT https://push.chocolatey.org/api/v2/package/ 返回 400；没有响应正文。没有读取凭据/配置，也没有外部上传。
+- 新增 `tools/push_chocolatey_with_response.ps1`：用户隐藏输入 key、固定官方端点发送一次真实 NuGet multipart PUT，打印状态和脱敏响应正文；不跟随重定向、不自动重试、不保存 key。支持 -WhatIf，仅检查路径/摘要，不提示 key 或联网。用户手动执行，2xx 时可能直接进入审核，不可再重复 push。
 - Scoop 自有 bucket、Homebrew 自有 macOS tap 已公开可用，社区提交暂缓；现有用法见[渠道说明](../docs/cli-package-channels.md)。
 
 ## 验证与限制
 
+- 本轮排障脚本：Windows PowerShell 语法及 -WhatIf 通过（显示默认包路径与 SHA256，不请求 key、不联网）。使用仅在 .local 中替换为 loopback 端点/假 key 的副本，模拟 400/201/307：各仅一次 PUT，multipart 载荷与 nupkg 原字节一致，正文可见且反射的假 key 被遮盖，失败/成功退出码正确，307 未跟随。首次默认参数/WhatIf 摘要问题已修复。没有真实服务器上传结果，HTTP 400 根因仍未确认。
 - 本轮在线复核了官方 Chocolatey API key/push/moderation、微软提交流程、WingetCreate submit/token 文档。Chocolatey 2.4.3 真实 pack 成功；nupkg 的 5 项 ZIP 载荷无 exe，安装脚本与当前源码逐字节一致。
 - 四份文档 UTF-8/本地链接、指南 11 个 PowerShell 代码块语法及 git diff --check 通过；凭据配置、上传、登录、PR 与安装命令仅写入指南，未执行。
 - 本轮匿名 Release API 成功读取并核对 ID 416347193、非 draft/prerelease。完整 Windows ZIP 下载共四次因 IncompleteRead 中断，未获得本轮新的完整下载摘要通过结果；此前 CLI7 完整匿名下载证据保持独立。
@@ -36,4 +38,4 @@
 
 ## 精确下一步
 
-用户已确认账号没有包或待处理提示；由用户打开 packages/upload 上传同一 nupkg，并反馈服务器具体校验文本。根据证据定位 HTTP 400 后再修复；不要盲目重复 push。WinGet 后续刷新 PR #457881 的 CLA/检查/合并状态，再做索引安装验收。CLI8.2/CLI8.3 均未完成。Scoop、Homebrew 社区提交继续暂缓。
+由用户运行指南中的 push_chocolatey_with_response.ps1（一次实际上传），隐藏输入 key，反馈 HTTP 状态与不含凭据的响应正文。服务器接受后跟踪审核；失败则按正文修复，若无细节联系 Chocolatey 支持。不要继续尝试网页上传，不盲目重复 push。WinGet 后续刷新 PR #457881 的 CLA/检查/合并状态，再做索引安装验收。CLI8.2/CLI8.3 均未完成。Scoop、Homebrew 社区提交暂缓。

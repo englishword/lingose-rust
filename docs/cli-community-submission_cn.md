@@ -62,7 +62,18 @@ if ($LASTEXITCODE -ne 0) { throw '上传未确认成功；先检查账号页面�
 
 如果只显示 `400 (Bad Request)`，该状态码不足以判断具体原因。`choco apikey --source ...` 显示的 `(Authenticated)` 仅表示本机存在非空 key，不是服务器验权结果，见 [Chocolatey 2.4.3 源码](https://github.com/chocolatey/choco/blob/2.4.3/src/chocolatey/infrastructure.app/commands/ChocolateyApiKeyCommand.cs#L200-L202)。先登录账号页面，检查已有包、邮箱验证及其他账号提示；若已出现该版本，先查看状态，不再上传。
 
-账号中没有该版本时，可改用[网页登录上传](https://push.chocolatey.org/packages/upload)进行一次手动提交：选择 `E:\git\claude\words\lingose-rust\.local\community-submit-prep\lingose.0.2.0.nupkg`，按页面提示检查并确认。登录网站不需要在聊天中提供 API key。若网站显示校验错误，保留具体提示，按提示修复后再提交；如果网页成功接收，则转入审核跟踪，不再执行同版本 CLI push。网页与 CLI 均不提供细节时，再收集经脱敏的错误日志或联系 Chocolatey 支持，不能仅凭 400 修改包版本或重置 key。
+**网页直接上传 nupkg 已停用。** 用户已在登录后的页面看到 `Directly uploading nupkg files through the Chocolatey Community Repository Website is no longer supported.`，此前建议网页上传的步骤撤销。继续使用上传 API，不能把网页停用提示当作 CLI 返回 400 的原因。
+
+本机最新 push 日志已确认请求为 `PUT https://push.chocolatey.org/api/v2/package/`，该次返回 HTTP 400，日志没有提供响应正文。如果账号中没有该版本、没有待处理提示，可由用户手动运行项目的[保留响应正文上传脚本](../tools/push_chocolatey_with_response.ps1)：
+
+```powershell
+Set-Location 'E:\git\claude\words\lingose-rust'
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File '.\tools\push_chocolatey_with_response.ps1'
+```
+
+这会**实际上传一次**同一 nupkg，并显示 HTTP 状态和响应正文；成功时可能直接进入审核队列。脚本采用 [NuGet 的 multipart PUT 格式](https://github.com/NuGet/NuGet.Client/blob/dev/src/NuGet.Core/NuGet.Protocol/Resources/PackageUpdateResource.cs#L591-L622)，固定上述官方端点，隐藏输入 API key，不写入文件，不跟随重定向，不自动重试。它是本项目的排障辅助工具，不是 Chocolatey 官方客户端。输入 key 后按 Enter；不要把 key 发到聊天中。
+
+若需先检查本地路径/摘要而不提示 key、不联网，可在同一命令末尾加 `-WhatIf`。原始包保持不变。把状态码及经检查不含凭据的正文用于定位；若仍无具体原因，则联系 Chocolatey 支持并提供包 ID/版本、时间和错误文本。成功接收后检查账号页面，不再执行同版本 push。网络错误可能发生在服务器已接收之后，同样先查账号。不能仅凭 400 修改版本或重置 key。
 
 ### 2.4 审核通过后验证社区安装
 
