@@ -1,4 +1,4 @@
-# Sources and notices for Lingose 0.2.0 binaries
+# Sources and notices for Lingose 1.0.0 binaries
 
 Original Lingose data and notation by **ZHAN Xianjue (詹先觉)**,
 https://lingose.com/, licensed under [CC BY 4.0](LICENSE).
@@ -29,7 +29,7 @@ distributed with these binaries.
 
 ## Software
 
-The binary calls the Lingose 0.2.0 library. Its enabled Cargo dependency graph
+The binary calls the Lingose 1.0.0 library. Its enabled Cargo dependency graph
 and exact versions, features, registry checksums, license fields and full license
 file paths are recorded in manifest.json. Each dependency keeps its own
 copyright notice and license text under `licenses/crates/NAME-VERSION/`.

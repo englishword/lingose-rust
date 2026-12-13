@@ -1,6 +1,6 @@
 # Data sources and attribution
 
-Original Lingose data and notation by **詹先觉 (ZHAN Xianjue)**, [lingose.com](https://lingose.com/), licensed under [CC BY 4.0](LICENSE).
+Original Lingose data and notation by **ZHAN Xianjue**, [lingose.com](https://lingose.com/), licensed under [CC BY 4.0](LICENSE).
 
 ## Sources
 

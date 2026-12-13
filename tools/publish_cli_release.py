@@ -1,4 +1,4 @@
-"""Publish only the verified v0.2.0 tag; never replace a release or its assets.
+"""Publish only the verified v1.0.0 tag; never replace a release or its assets.
 
 Uses the runner's gh authentication without reading or logging credentials.
 Creates a draft, downloads and checks every uploaded byte, then publishes it.
@@ -17,8 +17,8 @@ import subprocess
 import package_cli_binary as package
 
 REPOSITORY = "englishword/lingose-rust"
-TAG = "v0.2.0"
-EXPECTED_VISIBILITY = "private"  # User explicitly authorized private Release publication.
+TAG = "v1.0.0"
+EXPECTED_VISIBILITY = "public"  # Repository is public for v1.0.0 Release publication.
 require = package.require
 
 
@@ -55,7 +55,7 @@ def candidate(directory, revision):
 
 
 def release_identity(value, *, draft):
-    require(value["tag_name"] == TAG and value["name"] == "Lingose 0.2.0"
+    require(value["tag_name"] == TAG and value["name"] == "Lingose 1.0.0"
             and value["draft"] is draft and value["prerelease"] is False, "Remote release identity differs")
 
 
@@ -81,10 +81,10 @@ def publish(args, report, save):
             and os.environ.get("GITHUB_SHA") == args.revision, "Only the exact repository/tag push may publish")
     rows = candidate(args.assets, args.revision)
     notes = args.notes.read_text(encoding="utf-8")
-    require("Lingose 0.2.0" in notes, "Versioned release notes required")
+    require("Lingose 1.0.0" in notes, "Versioned release notes required")
     repository = api(f"repos/{REPOSITORY}")
     require(repository["full_name"] == REPOSITORY and repository["visibility"] == EXPECTED_VISIBILITY,
-            "Repository visibility differs from the authorized private Release scope")
+            "Repository visibility differs from the authorized public Release scope")
     ref = api(f"repos/{REPOSITORY}/git/ref/tags/{TAG}")["object"]
     if ref["type"] == "tag":
         ref = api(f"repos/{REPOSITORY}/git/tags/{ref['sha']}")["object"]
@@ -101,7 +101,7 @@ def publish(args, report, save):
                    "notes": package.record(args.notes.read_bytes()), "status": "creating-draft"})
     save()  # Durable intent before the first mutation.
     value = api(f"repos/{REPOSITORY}/releases", method="POST", body={
-        "tag_name": TAG, "target_commitish": args.revision, "name": "Lingose 0.2.0",
+        "tag_name": TAG, "target_commitish": args.revision, "name": "Lingose 1.0.0",
         "body": notes, "draft": True, "prerelease": False})
     release_identity(value, draft=True)
     report.update({"release_id": value["id"], "status": "uploading"})

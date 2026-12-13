@@ -1,20 +1,18 @@
 # Lingose for Rust
 
 `lingose` is a Rust library for the [IPSM Approach](https://lingose.com/) to
-English pronunciation, spelling and meaning. Version **0.2.0** is in development
-after the 0.1.0 release. The explicit annotation entry point is now
-`annotate_ips_skip(text, skip_top)`.
-Version 0.2.0 has not been published. The registry dependency below applies after
-the 0.2.0 release.
+English pronunciation, spelling and meaning. Version **1.0.0** synchronizes the
+bundled lexicon with Python Lingose 1.0.0 while keeping the 0.2.0 public Rust API
+unchanged. The explicit annotation entry point is `annotate_ips_skip(text, skip_top)`.
 
 ## Add the library
 
-Rust/Cargo **1.85 or newer** is required (edition 2024). After 0.2.0 is published,
-add this dependency to your application's `Cargo.toml`:
+Rust/Cargo **1.85 or newer** is required (edition 2024). Add this dependency to
+your application's `Cargo.toml`:
 
 ```toml
 [dependencies]
-lingose = "0.2.0"
+lingose = "1.0.0"
 ```
 
 For the current checkout, use a path dependency on its `crates/lingose` directory.

@@ -24,9 +24,9 @@ class CliCandidateGuards(unittest.TestCase):
             package.check_includes(files)
 
     def test_cli_guard_and_local_versioned_library_dependency_are_required(self):
-        manifest = ('[package]\nname="lingose-cli"\nversion="0.2.0"\npublish=false\n'
+        manifest = ('[package]\nname="lingose-cli"\nversion="1.0.0"\n'
                     'include=["/src/**"]\n[dependencies]\n'
-                    'lingose={version="0.2.0",path="../lingose"}\n')
+                    'lingose={version="1.0.0",path="../lingose"}\n')
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)
             (directory / "src").mkdir()
@@ -34,9 +34,9 @@ class CliCandidateGuards(unittest.TestCase):
             with patch.object(package, "CLI", directory):
                 (directory / "Cargo.toml").write_text(manifest, encoding="utf-8")
                 self.assertEqual(set(package.cli_inputs()), {"Cargo.toml", "src/main.rs"})
-                for invalid in (manifest.replace("publish=false", "publish=true"),
+                for invalid in (manifest.replace('version="1.0.0"', 'version="0.2.0"', 1),
                                 manifest.replace('path="../lingose"', 'path="../other"'),
-                                manifest.replace('version="0.2.0",path', 'version="0.1.0",path')):
+                                manifest.replace('version="1.0.0",path', 'version="0.2.0",path')):
                     with self.subTest(invalid=invalid), self.assertRaises(RuntimeError):
                         (directory / "Cargo.toml").write_text(invalid, encoding="utf-8")
                         package.cli_inputs()

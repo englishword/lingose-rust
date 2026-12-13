@@ -43,9 +43,9 @@ def check_output(value, expected, json_output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--correctness", type=Path, default=ROOT / "docs/full-differential-verification-0.2.0.json")
-    parser.add_argument("--regressions", type=Path, default=ROOT / "docs/correctness-regression-verification-0.2.0.json")
-    parser.add_argument("--output", type=Path, default=ROOT / "docs/cli-process-verification-0.2.0.json")
+    parser.add_argument("--correctness", type=Path, default=ROOT / "docs/full-differential-verification-1.0.0.json")
+    parser.add_argument("--regressions", type=Path, default=ROOT / "docs/correctness-regression-verification-1.0.0.json")
+    parser.add_argument("--output", type=Path, default=ROOT / "docs/cli-process-verification-1.0.0.json")
     args = parser.parse_args()
     require(os.name == "nt", "Machine evidence currently supports Windows only")
     destination = evidence_output(args.output)

@@ -26,7 +26,7 @@ Third-party works retain their own licenses.
 
 ## CLI software dependencies
 
-The CLI calls `lingose` **0.2.0**, which owns all bundled data, Unicode tables,
+The CLI calls `lingose` **1.0.0**, which owns all bundled data, Unicode tables,
 queries and annotation. Retain the
 [library's data and software notices](https://github.com/englishword/lingose-rust/blob/main/crates/lingose/SOURCES.md),
 including the Frequency List credit to **Fabien Snauwaert** and the recorded lack

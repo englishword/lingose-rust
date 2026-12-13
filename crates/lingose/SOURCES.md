@@ -44,7 +44,7 @@ including **Copyright © 1991-2026 Unicode, Inc.** The
 historical identity and loader dependency snapshot; it is not an inventory of
 the new CLI's dependencies.
 
-## Library software dependencies (0.2.0)
+## Library software dependencies (1.0.0)
 
 The current workspace `Cargo.lock` and local dependency manifests were checked
 with the default features used by the library. These are software licenses,

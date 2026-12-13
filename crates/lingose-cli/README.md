@@ -1,6 +1,6 @@
 # Lingose CLI
 
-`lingose-cli` **0.2.0** provides offline English word queries and plain-text IPS
+`lingose-cli` **1.0.0** provides offline English word queries and plain-text IPS
 annotation. Its executable is named `lingose`; the separate `lingose` library
 owns the lexicon and algorithms. Learn about the IPSM Approach at
 [lingose.com](https://lingose.com/). Source:
@@ -8,10 +8,10 @@ owns the lexicon and algorithms. Learn about the IPSM Approach at
 
 ## Install or build
 
-Install version 0.2.0 with Rust/Cargo **1.85 or newer**:
+Install version 1.0.0 with Rust/Cargo **1.85 or newer**:
 
 ```sh
-cargo install lingose-cli --version 0.2.0 --locked
+cargo install lingose-cli --version 1.0.0 --locked
 ```
 
 The usual unpinned command is `cargo install lingose-cli`. Cargo may download
@@ -194,9 +194,9 @@ including third-party credits and the recorded Frequency List license gap.
 Clap and serde_json use `MIT OR Apache-2.0`; transitive dependencies retain their
 own licenses. These declarations do not relicense third-party data or software.
 
-The locked 0.2.0 workspace passed CLI4.1 on Windows x86_64 MSVC with Rust/Cargo
-1.85.0 and 1.93.1, including 29 CLI tests. Full library differential and release
-performance evidence is in the
+The locked 1.0.0 workspace syncs Python Lingose 1.0.0 data while keeping all CLI
+commands, six-field `word` output, `annotate` options, JSON schemas and exit codes
+unchanged from 0.2.0. Historical 0.2.0 workspace acceptance evidence remains in the
 [workspace acceptance record](https://github.com/englishword/lingose-rust/blob/main/docs/cli-workspace-acceptance.md).
 New-path first-run latency exceeded the startup budget and is reported separately.
 Source examples are separate from real archive, registry-install and Release

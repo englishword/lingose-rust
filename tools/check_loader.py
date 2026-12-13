@@ -117,7 +117,7 @@ def measure(repeats):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="Write a new loader evidence file")
-    parser.add_argument("--output", type=Path, default=ROOT / "docs/loader-verification-0.2.0.json")
+    parser.add_argument("--output", type=Path, default=ROOT / "docs/loader-verification-1.0.0.json")
     parser.add_argument("--repeats", type=int, default=7)
     args = parser.parse_args()
     require(args.repeats >= 1, "At least one fresh process is required")

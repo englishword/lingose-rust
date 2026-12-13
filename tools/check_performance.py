@@ -26,7 +26,7 @@ from reference import (ROOT, LIB_ROOT, workspace_inputs, connect, file_record, f
 from run_layout_probe import machine, memory, summarize
 
 BUDGET = ROOT / "docs/performance-budget.json"
-CORRECTNESS = ROOT / "docs/full-differential-verification-0.2.0.json"
+CORRECTNESS = ROOT / "docs/full-differential-verification-1.0.0.json"
 PROBE = "tools/performance-probe"
 MIXED = ("apple", "Apple", "APPLE", "May", "may", "US", "us", "iPhone", "IPHONE",
          "unknownwordzz", "UNKNOWNWORDZZ", "café", "CAFÉ", "Straße", "STRASSE", "İ",
@@ -244,7 +244,7 @@ def validated_regressions(path):
     return regression
 
 
-def prepare(directory, correctness_path=CORRECTNESS, regression_path=ROOT / "docs/correctness-regression-verification-0.2.0.json"):
+def prepare(directory, correctness_path=CORRECTNESS, regression_path=ROOT / "docs/correctness-regression-verification-1.0.0.json"):
     baseline = require_baseline()
     validated_regressions(regression_path)
     correctness = json.loads(correctness_path.read_bytes())
@@ -284,7 +284,7 @@ def prepare(directory, correctness_path=CORRECTNESS, regression_path=ROOT / "doc
             corpus_inputs[item] = identity
     _, _, database, _ = installed()
     with no_restore(), closing(connect(database)) as db:
-        words = [row[0] for row in db.execute("SELECT word FROM entry ORDER BY word COLLATE BINARY")]
+        words = [row[0] for row in db.execute("SELECT word FROM runtime_entry ORDER BY word COLLATE BINARY")]
     import lingose
     with no_restore():
         labels = lingose.labels()
@@ -300,7 +300,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--smoke", action="store_true", help="One sample; cannot pass acceptance")
     parser.add_argument("--correctness", type=Path, default=CORRECTNESS)
-    parser.add_argument("--regressions", type=Path, default=ROOT / "docs/correctness-regression-verification-0.2.0.json")
+    parser.add_argument("--regressions", type=Path, default=ROOT / "docs/correctness-regression-verification-1.0.0.json")
     args = parser.parse_args()
     require(os.name == "nt", "This runner records Windows process memory; no other-platform claim")
     local = ROOT / ".local"

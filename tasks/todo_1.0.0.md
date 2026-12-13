@@ -32,8 +32,8 @@
 
 ## V1.3：Workspace 升级至 1.0.0、测试与文档/工具适配
 
-- [ ] V1.3 将 `crates/lingose` 与 `crates/lingose-cli` 升级至 `1.0.0`（同步 `Cargo.lock`），适配库/CLI 测试、README/API/来源声明及发布/打包/差分/性能工具与 `release/` 清单。
-  - 验收：workspace `fmt`、`clippy`、`test`、`doc` 和 Python 回归全部通过。
+- [x] V1.3 将 `crates/lingose` 与 `crates/lingose-cli` 升级至 `1.0.0`（同步 `Cargo.lock` 与探针锁文件），适配库/CLI 测试、README/API/来源声明及发布/打包/差分/性能工具与 `release/` 清单。
+  - 验收：workspace 131 项 Rust 测试、7 项文档测试、`fmt`、`clippy -D warnings`、`doc` 和 105 项 Python 回归全部通过。
 
 ## V1.4：全量回归、差分、性能与本地打包预检
 

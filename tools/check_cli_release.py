@@ -109,7 +109,7 @@ def smoke(executable, report, save, *, file_cases=False):
                  "ism": "app-le", "ipsm": ["app-le"], "root_lemma": "ap"}
         unknown = {"word": "unknownwordzz", "ipa": [], "ips": [], "ism": None,
                    "ipsm": [], "root_lemma": None}
-        invoke("version", ["--version"], b"lingose 0.2.0\n")
+        invoke("version", ["--version"], b"lingose 1.0.0\n")
         invoke("word-json", ["word", "apple", "--json"], json_value=apple)
         plain = "".join(f"{key}: {json.dumps(value, ensure_ascii=False, separators=(',', ':'))}\n"
                         for key, value in apple.items()).encode("utf-8")

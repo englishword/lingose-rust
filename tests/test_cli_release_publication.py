@@ -12,7 +12,7 @@ import publish_cli_release as publish
 
 SHA = "a" * 40
 ENV = {"GITHUB_REPOSITORY": publish.REPOSITORY, "GITHUB_EVENT_NAME": "push",
-       "GITHUB_REF": "refs/tags/v0.2.0", "GITHUB_SHA": SHA}
+       "GITHUB_REF": "refs/tags/v1.0.0", "GITHUB_SHA": SHA}
 
 
 class PublicationTests(unittest.TestCase):
@@ -74,14 +74,14 @@ class PublicationTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "asset set"):
                 publish.uploaded_assets({"assets": [asset, asset]}, {"asset": expected}, Path(temporary))
 
-    def scenario(self, *, visibility="private", tag_sha=SHA, existing=False, upload_failure=False):
+    def scenario(self, *, visibility="public", tag_sha=SHA, existing=False, upload_failure=False):
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)
             notes = directory / "notes.md"
-            notes.write_text("# Lingose 0.2.0\n", encoding="utf-8")
+            notes.write_text("# Lingose 1.0.0\n", encoding="utf-8")
             args = argparse.Namespace(revision=SHA, assets=directory, notes=notes, output=directory)
             rows = {"asset": publish.package.record(b"right")}
-            value = {"id": 1, "tag_name": publish.TAG, "name": "Lingose 0.2.0", "draft": True,
+            value = {"id": 1, "tag_name": publish.TAG, "name": "Lingose 1.0.0", "draft": True,
                      "prerelease": False, "body": notes.read_text(encoding="utf-8"), "assets": []}
             calls = []
 
@@ -113,7 +113,7 @@ class PublicationTests(unittest.TestCase):
             return calls, report, saved, error
 
     def test_wrong_visibility_tag_or_existing_release_never_mutates(self):
-        for change, message in (({"visibility": "public"}, "visibility differs"),
+        for change, message in (({"visibility": "private"}, "visibility differs"),
                                 ({"tag_sha": "b" * 40}, "tag commit"),
                                 ({"existing": True}, "already exists")):
             with self.subTest(change=change):

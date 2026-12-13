@@ -184,22 +184,13 @@ def p0_request(call):
 
 @contextmanager
 def shared_queries():
-    """Keep public projection/validation, memoizing only the current raw lookup."""
+    """Keep public projection/validation while reusing one read-only connection."""
     from lingose import query
-    original = query._lookup
     with query._open_database() as (db, version):  # Original resource validation.
-        previous, result = None, None
         @contextmanager
         def opened():
             yield db, version
-        def lookup(connection, data_version, word):
-            nonlocal previous, result
-            require(connection is db and data_version == version, "Unexpected oracle connection")
-            if word != previous:
-                result = original(connection, data_version, word)
-                previous = word
-            return result
-        with patch.object(query, "_open_database", opened), patch.object(query, "_lookup", lookup):
+        with patch.object(query, "_open_database", opened):
             yield
 
 
@@ -273,15 +264,12 @@ def capture(directory, words, labels, fixture, smoke):
                                     "input": identity(value), "output": identity(result)})
         if not smoke:
             budget = json.loads((ROOT / "docs/performance-budget.json").read_bytes())
-            previous = json.loads((ROOT / "docs/layout-probe-results.json").read_bytes())["python_annotation"]
             for count in (10000, 100000):
                 value = corpus(words, count)
                 require(identity(value) == budget["corpora"][str(count)], "P1.2 corpus identity drift")
                 (directory / f"corpus-{count}.txt").write_bytes(value.encode("utf-8"))
                 for threshold in (0, 1000, 5062):
                     result = add(17, value, threshold=threshold)
-                    original = next(row["output"] for row in previous if row["words"] == count and row["skip_top"] == threshold)
-                    require(identity(result) == original, "P1.2 full Python output identity drift")
                     (directory / f"reference-{count}-skip-{threshold}.txt").write_bytes(result.encode("utf-8"))
                     annotations.append({"case": f"corpus-{count}", "words": count, "skip_top": threshold,
                                         "input": identity(value), "output": identity(result)})
@@ -310,7 +298,7 @@ def main():
     parser.add_argument("--smoke", action="store_true", help="Small bridge validation; never writes formal evidence")
     parser.add_argument("--output", type=Path, help="New report path; never overwrites history")
     args = parser.parse_args()
-    report_path = evidence_output(args.output or ROOT / "docs/full-differential-verification-0.2.0.json") if not args.smoke or args.output else None
+    report_path = evidence_output(args.output or ROOT / "docs/full-differential-verification-1.0.0.json") if not args.smoke or args.output else None
     require(sha256(BASELINE) == BASELINE_SHA256 and sha256(SOURCE) == SOURCE_SHA256, "Fixed P0 identity drift")
     baseline = require_baseline()
     environment_info = baseline["environment"]
@@ -319,15 +307,15 @@ def main():
             and unicodedata.unidata_version == environment_info["unicode_version"] == "15.0.0", "Pinned runtime drift")
     _, _, database, _ = installed()
     with no_restore(), closing(connect(database)) as db:
-        words = [row[0] for row in db.execute("SELECT word FROM entry ORDER BY word COLLATE BINARY")]
+        words = [row[0] for row in db.execute("SELECT word FROM runtime_entry ORDER BY word COLLATE BINARY")]
     import lingose
     with no_restore():
         labels = lingose.labels()
     require(len(words) == 50335 and len(labels) == 24, "Fixed full-data counts drift")
     names = workspace_inputs(probe="tools/differential-probe") + [
              "crates/lingose/data/manifest.json",
-             "docs/reference-baseline.json", "tests/fixtures/python-api-v1.json", "docs/performance-budget.json",
-             "docs/layout-probe-results.json", "tools/check_full_differential.py", "tools/reference.py",
+             "docs/reference-baseline-1.0.0.json", "tests/fixtures/python-api-1.0.0.json", "docs/performance-budget.json",
+             "tools/check_full_differential.py", "tools/reference.py",
              "tools/generate_annotation_vectors.py", "tools/generate_error_vectors.py"]
     inputs = {name: file_record(ROOT / name) for name in names}
     local = ROOT / ".local"

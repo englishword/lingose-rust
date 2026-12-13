@@ -456,16 +456,16 @@
     },
     "sources/SOURCES.json": {
       "snapshot": "release/notices/sources/SOURCES.json",
-      "bytes": 4997,
-      "sha256": "ea7086a0b282d51829c40d1531aeb18c46037fed93168ca6c47aa7210c2e338f",
+      "bytes": 3573,
+      "sha256": "3906328cbbae294d6d4da703818f0d91506e7c5496c5b4a79cdaeeb0a429f359",
       "origin": {
         "repository_path": "crates/lingose/data/SOURCES.json"
       }
     },
     "sources/UPSTREAM-SOURCES.md": {
       "snapshot": "release/notices/sources/UPSTREAM-SOURCES.md",
-      "bytes": 1457,
-      "sha256": "3be10c6f764962ec654bb2c57077c634458de75d9df5410a97a52b396d5d9228",
+      "bytes": 1445,
+      "sha256": "0a6f50b3f175d54b70b4ab0311493307f377703614a3c97ac8d91b17db7727b5",
       "origin": {
         "repository_path": "crates/lingose/data/UPSTREAM-SOURCES.md"
       }

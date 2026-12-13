@@ -6,18 +6,20 @@ This workspace contains the [lingose library](crates/lingose/README.md) and
 [lingose-cli](crates/lingose-cli/README.md); the executable is named `lingose`.
 Source repository: [englishword/lingose-rust](https://github.com/englishword/lingose-rust).
 
-**The library `lingose 0.2.0` and `lingose-cli 0.2.0` are published on crates.io.**
-[GitHub Release v0.2.0](https://github.com/englishword/lingose-rust/releases/tag/v0.2.0)
-provides five platform archives and SHA256SUMS. The repository and Release assets
-are public; anonymous downloads have been checked against the original publication.
-Fresh registry-install acceptance passed separately on Windows x86_64.
+**The library `lingose 1.0.0` and `lingose-cli 1.0.0` sync the Python Lingose 1.0.0 lexicon.**
+Version 1.0.0 updates the bundled dictionary (including 12,007 IPS, 6,885 ISM,
+16,113 IPSM, 5,634 root-lemma updates and reordered category lists) while keeping
+the Rust library public API, `LNGIDX01` v1 binary layout and six-field CLI output
+contract unchanged from 0.2.0.
+[GitHub Release v1.0.0](https://github.com/englishword/lingose-rust/releases/tag/v1.0.0)
+provides five platform archives and SHA256SUMS.
 
 ## Command line
 
 Install with Rust/Cargo 1.85 or newer:
 
 ```sh
-cargo install lingose-cli --version 0.2.0 --locked
+cargo install lingose-cli --version 1.0.0 --locked
 ```
 
 The usual unpinned command is `cargo install lingose-cli`. For the current
@@ -92,7 +94,7 @@ Add this to your application's `Cargo.toml`:
 
 ```toml
 [dependencies]
-lingose = "0.2.0"
+lingose = "1.0.0"
 ```
 
 In the current checkout, use a path dependency on `crates/lingose` instead.
@@ -111,7 +113,7 @@ fn main() -> lingose::Result<()> {
 The library also provides IPS, ISM, saved root lemmas, English meanings,
 category membership, complete ordered category lists and registered labels.
 The [library guide](crates/lingose/README.md) covers every API, default and error;
-the [0.2.0 contract](crates/lingose/docs/rust-api.md) gives exact signatures and
+the [1.0.0 contract](crates/lingose/docs/rust-api.md) gives exact signatures and
 the Python correspondence. The CLI's six-field query does not limit library APIs.
 
 **Breaking change from 0.1.0:** replace

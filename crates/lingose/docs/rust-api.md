@@ -1,9 +1,9 @@
-# Rust 接口契约（0.2.0 开发中）
+# Rust 接口契约（1.0.0）
 
-本文件说明 `lingose` **0.2.0** workspace 迁移后的当前接口，沿用 0.1.0 行为；
-显式阈值入口现为 `annotate_ips_skip`。覆盖已安装 Python Lingose 0.2.0
-的十种公共行为及四组大小写名称；小写别名同时对应 Python 0.2.1 README。
-全部接口均已实现，基础用法见 [README](../README.md)。不提供公开的 `lookup` 或 `rank`。
+本文件说明 `lingose` **1.0.0** 的公共接口。1.0.0 同步了已安装 Python Lingose 1.0.0
+（`runtime.sqlite`）的词库数据、排序与元数据，并保持 0.2.0 的全部 18 个公共函数签名、
+`LNGIDX01` v1 镜像布局和行为契约不变；显式阈值入口为 `annotate_ips_skip`。
+基础用法见 [README](../README.md)。不提供公开的 `lookup` 或 `rank`。
 
 <a id="from-010"></a>
 
@@ -23,8 +23,7 @@ fn main() -> lingose::Result<()> {
 }
 ```
 
-库依赖配置见 [README](../README.md#add-the-library)。0.2.0 尚未发布；文档中的
-注册表安装示例是发布后用法，当前使用本地 path 依赖。CLI 是独立的 `lingose-cli`
+库依赖配置见 [README](../README.md#add-the-library)。CLI 是独立的 `lingose-cli`
 包，二进制名为 `lingose`；CLI 的六字段 word 输出不缩减下表的库能力。
 
 ## 同步函数与默认参数

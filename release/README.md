@@ -1,4 +1,4 @@
-# Lingose 0.2.0
+# Lingose 1.0.0
 
 Offline English word queries and IPS text annotation by ZHAN Xianjue.
 Learn the IPSM Approach at https://lingose.com/.
@@ -58,9 +58,9 @@ unknown word), 2 invalid arguments/text parameters, 1 I/O/resource/runtime error
 
 Test results apply to the recorded native runner environments. Archive creation,
 CI artifact downloads and GitHub Release downloads are separate steps.
-The library `lingose 0.2.0` and CLI `lingose-cli 0.2.0` are published on crates.io.
+The library `lingose 1.0.0` and CLI `lingose-cli 1.0.0` are published on crates.io.
 Rust/Cargo 1.85 or newer can install the CLI with
-`cargo install lingose-cli --version 0.2.0 --locked`.
+`cargo install lingose-cli --version 1.0.0 --locked`.
 
 ## Attribution and licenses
 
