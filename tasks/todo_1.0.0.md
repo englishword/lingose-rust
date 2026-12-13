@@ -43,7 +43,8 @@
 
 ## V1.5：GitHub Actions 五平台构建与 MSRV 1.85 验收
 
-- [ ] V1.5 更新 `.github/workflows/cli-release.yml`（含 `v1.0.0` 与 MSRV `1.85.0` 验证 job），推送并在主分支运行候选构建，验收五平台原生测试、下载后运行及 MSRV 1.85 通过。
+- [x] V1.5 更新 `.github/workflows/cli-release.yml`（含 `v1.0.0` 与 MSRV `1.85.0` 验证 job），推送并在主分支运行候选构建，验收五平台原生测试、下载后运行及 MSRV 1.85 通过。
+  - 验收：提交 `454d6afa592b2c02e9cbba98ac26cfe6d53fa05a`，GitHub Actions Run `49053831306`（`CLI release candidates`）12 个候选验证 job 全部 `success`（`MSRV 1.85.0 (ubuntu-24.04)`、5 个原生 build/test/smoke/package、5 个无源码下载归档原生运行校验、1 个五平台聚合与 `SHA256SUMS` 生成；`Publish verified v1.0.0 Release` 按预期 `skipped`）。
 
 ## V1.6：正式发布 crates.io 与 GitHub Release v1.0.0
 
