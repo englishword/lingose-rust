@@ -48,9 +48,12 @@
 
 ## V1.6：正式发布 crates.io 与 GitHub Release v1.0.0
 
-- [ ] V1.6.1 发布前实时核对 crates.io 与 GitHub 条件。
-- [ ] V1.6.2 发布 `lingose 1.0.0` 至 crates.io 并验证索引、归档 SHA-256、docs.rs 与注册表依赖可解析。
-- [ ] V1.6.3 使用注册表 `lingose 1.0.0` 完成 `lingose-cli 1.0.0` 真实打包、dry-run 并发布至 crates.io。
+- [x] V1.6.1 发布前实时核对 crates.io 与 GitHub 条件。
+  - 验收：`lingose 1.0.0` 与 `lingose-cli 1.0.0` 发布前均返回 404，两包 owner 均为 `Prefee`；仓库 `englishword/lingose-rust` 为 `public`，`gh` 具备 `repo`/`workflow` 权限。
+- [x] V1.6.2 发布 `lingose 1.0.0` 至 crates.io 并验证索引、归档 SHA-256、docs.rs 与注册表依赖可解析。
+  - 验收：`cargo publish -p lingose --locked` 发布成功；`4,063,909` 字节，API / 稀疏索引 / CDN 下载 SHA-256 三方一致为 `49ba90af1a9f590b18095bff4e3edc5b5498693978ffd9777f87ab1ae24acf94`（`yanked: false`）；`docs.rs` 构建成功（`doc_status: true`）。
+- [x] V1.6.3 使用注册表 `lingose 1.0.0` 完成 `lingose-cli 1.0.0` 真实打包、dry-run 并发布至 crates.io。
+  - 验收：`cargo package -p lingose-cli --list/--locked` 与 `cargo publish -p lingose-cli --dry-run --locked` 均从 crates.io 解析并编译 `lingose v1.0.0`（规范化 `Cargo.toml` 无 `path` 依赖）；`cargo publish -p lingose-cli --locked` 发布成功，`16,623` 字节 / 8 文件，API / 稀疏索引 / CDN 下载 SHA-256 三方一致为 `03e435c4c4eab6c47901c9a797ee39262dcec16b7e9765d0dc4e4701006217ea`（`yanked: false`）。
 - [ ] V1.6.4 推送 `v1.0.0` tag，由 GitHub Actions 自动构建并发布公开 GitHub Release `v1.0.0`（五平台资产 + `SHA256SUMS`）。
 - [ ] V1.6.5 运行 `tools/check_registry_consumer_100.py`，在仓库外全新 Cargo cache 验证注册表安装、离线复跑及 Release 下载运行。
 
