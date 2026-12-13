@@ -16,7 +16,7 @@ All four package channels have been updated to the public
 | Scoop | Public bucket `bucket/lingose.json` (`1.0.0`), install/shim, 8 smoke checks, notices, `checkver` autoupdate, reinstall/uninstall | Live via custom bucket `lingose/lingose` |
 | Homebrew | Public tap `Formula/lingose.rb` (`1.0.0`, Intel + Apple Silicon), `brew test`, 8 smoke checks per arch, notices, reinstall/uninstall | Live via custom tap `englishword/lingose/lingose` |
 | WinGet | `packaging/winget/manifests/l/Lingose/Lingose/1.0.0/` (`0.2.0/` preserved), client validation, install, 8 smoke checks, notices, uninstall | Submitted in [microsoft/winget-pkgs#504965](https://github.com/microsoft/winget-pkgs/pull/504965) (`license/cla` passed; superseded `0.2.0` PR #457881 closed); awaiting review/indexing |
-| Chocolatey | `packaging/chocolatey/` (`1.0.0`), real pack (`lingose.1.0.0.nupkg`, 3,196 bytes, download-only), local-feed install, 8 smoke checks, notices, reinstall/uninstall | `0.2.0` approved on community feed; `1.0.0` `choco push` returned HTTP 400 (same client quirk as `0.2.0`), ready for manual hidden-key upload via `tools/push_chocolatey_with_response.ps1` |
+| Chocolatey | `packaging/chocolatey/` (`1.0.0`), real pack (`lingose.1.0.0.nupkg`, 3,196 bytes, download-only), local-feed install, 8 smoke checks, notices, reinstall/uninstall | `0.2.0` approved on community feed; `1.0.0` uploaded via `tools/push_chocolatey_with_response.ps1` (`HTTP 201 Created`), awaiting moderation at <https://community.chocolatey.org/packages/lingose/1.0.0> |
 
 ---
 
