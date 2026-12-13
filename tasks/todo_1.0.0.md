@@ -61,6 +61,11 @@
 
 ## V1.7：Scoop、Homebrew、Chocolatey、WinGet 1.0.0 更新与验收
 
-- [ ] V1.7.1 基于正式 `v1.0.0` 资产与 `SHA256SUMS` 更新 `bucket/lingose.json`、`Formula/lingose.rb`、`packaging/chocolatey/`、`packaging/winget/manifests/l/Lingose/Lingose/1.0.0/`、`.github/workflows/package-channels.yml`、`tools/check_package_channels.py` 和 `tools/push_chocolatey_with_response.ps1`。
-- [ ] V1.7.2 运行 GitHub Actions `Package channel acceptance`，在 Windows 与 macOS Intel/Apple Silicon 原生验收四个渠道。
+- [x] V1.7.1 基于正式 `v1.0.0` 资产与 `SHA256SUMS` 更新 `bucket/lingose.json`、`Formula/lingose.rb`、`packaging/chocolatey/`、`packaging/winget/manifests/l/Lingose/Lingose/1.0.0/`、`.github/workflows/package-channels.yml`、`tools/check_package_channels.py` 和 `tools/push_chocolatey_with_response.ps1`。
+  - 验收：保留 `packaging/winget/manifests/l/Lingose/Lingose/0.2.0/` 不动；本地 `winget validate` 通过；`choco pack` 生成 `.local/community-submit-prep/lingose.1.0.0.nupkg`（3,196 字节，SHA-256 `8e141961...`，无内嵌 exe）；提交 `6d79b46` 推送至 `origin/main`。
+- [x] V1.7.2 运行 GitHub Actions `Package channel acceptance`，在 Windows 与 macOS Intel/Apple Silicon 原生验收四个渠道。
+  - 验收：Run `49057578734`（commit `6d79b46`）全部 3 个 job（`WinGet then Scoop then Chocolatey`、`Homebrew (macos-15-intel)`、`Homebrew (macos-15)`）全部 `success`。Scoop（`lingose/lingose`）与 Homebrew（`englishword/lingose/lingose`）已直接上线 `1.0.0`。
 - [ ] V1.7.3 打包并提交 Chocolatey `1.0.0` 至社区源，记录状态；实时核查 WinGet PR #457881 后提交 WinGet `1.0.0` PR，更新最终 README、文档与交接。
+  - WinGet：已同步 `Prefee/winget-pkgs` fork，通过 `wingetcreate submit` 提交 `1.0.0` PR [microsoft/winget-pkgs#504965](https://github.com/microsoft/winget-pkgs/pull/504965)（`license/cla` 通过），并按用户确认关闭旧 `0.2.0` PR #457881（附新 PR 链接）。
+  - Chocolatey：`choco push` 返回 HTTP 400（与 0.2.0 同现象，未重试），待用户在本地 PowerShell 运行 `.\tools\push_chocolatey_with_response.ps1` 输入隐藏 API key 完成 1.0.0 上传并跟踪审核。
+  - 文档：已更新 `README.md`、`docs/cli-package-channels.md`、`docs/cli-community-submission_cn.md` 与 `tasks/handoff.md`。

@@ -1,4 +1,21 @@
-# Chocolatey 与 WinGet 手动提交（Lingose 0.2.0）
+# Chocolatey 与 WinGet 手动提交（Lingose 1.0.0 / 0.2.0）
+
+## 1.0.0 最新状态（2026-12-12）
+
+- **四渠道原生 CI 验收已全部通过**：[Run #49057578734](https://github.com/englishword/lingose-rust/actions/runs/49057578734)（commit `6d79b46`），Scoop（`lingose/lingose`）与 Homebrew（`englishword/lingose/lingose`）已直接上线 `1.0.0`。
+- **WinGet `1.0.0` 已提交社区 PR**：[microsoft/winget-pkgs#504965](https://github.com/microsoft/winget-pkgs/pull/504965)（`license/cla` 已通过，旧 `0.2.0` PR #457881 已附新链接关闭），当前等待微软自动验证与维护者合并入索引。
+- **Chocolatey `1.0.0` 待执行隐藏输入上传**：`0.2.0` 已审核上架社区源；`1.0.0` 包已打包至 `.local\community-submit-prep\lingose.1.0.0.nupkg`（3,196 字节，SHA-256 `8e141961898128dfc7c32156090652b7b776ded68ebe4e6d8caf314dfd6074dc`，纯下载型，无内嵌 exe）。`choco push` 与 `0.2.0` 时相同返回 HTTP 400，请在本地 PowerShell 直接执行：
+
+```powershell
+Set-Location 'E:\git\claude\words\lingose-rust'
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File '.\tools\push_chocolatey_with_response.ps1'
+```
+
+默认路径已指向 `.local\community-submit-prep\lingose.1.0.0.nupkg`。输入 Chocolatey API key（隐藏输入）回车后观察返回状态（预期 `HTTP 201 Created`），随后在 <https://community.chocolatey.org/packages/lingose/1.0.0> 跟踪审核状态；切勿重复 push。
+
+---
+
+## 0.2.0 历史提交指南与记录
 
 本指南于 2026-10-21 根据当前仓库及官方文档整理。用户自行完成账号登录、上传与 PR 提交；Scoop、Homebrew 社区提交暂缓。已有安装验证见 [CLI7 渠道说明](cli-package-channels.md)及[收据](cli-package-channels-verification.json)。本指南完成不代表已经上架。
 

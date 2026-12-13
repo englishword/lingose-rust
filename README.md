@@ -81,9 +81,11 @@ brew tap englishword/lingose https://github.com/englishword/lingose-rust
 brew install englishword/lingose/lingose
 ```
 
-WinGet manifests and a Chocolatey package source are also prepared. Community
-submission, review and indexing are separate steps; `winget install Lingose`
-and `choco install lingose` are not yet community installation instructions.
+Chocolatey community package `lingose` is approved for `0.2.0`, and the `1.0.0`
+package source is validated in CI and packed for community upload (`choco install lingose`
+will reflect `1.0.0` once uploaded and approved). WinGet `1.0.0` manifests have been
+submitted via [microsoft/winget-pkgs#504965](https://github.com/microsoft/winget-pkgs/pull/504965)
+and await community review and indexing.
 See [channel instructions and acceptance](docs/cli-package-channels.md) for
 runtime requirements, explicit Homebrew trust where required, platform scope,
 maintenance and the current verification status.
@@ -131,23 +133,23 @@ configuration or adjacent source checkout. Resources are validated and indexed
 once, then shared across calls and threads. Only the CLI binary is needed to run
 the built command.
 
-Edition 2024, MSRV 1.85. CLI4.1 verified this 0.2.0 workspace on Windows x86_64
-MSVC with Rust/Cargo 1.85.0 and 1.93.1: 131 Rust tests and six doctests per
-toolchain, plus a full differential comparison of 1,862,690 public results.
-Release performance met the fixed warmed-process budgets; a new executable
-path's first run still exceeded the 300 ms startup budget. These measurements
-do not guarantee first-run latency. See the
-[acceptance record](docs/cli-workspace-acceptance.md).
-Native CLI builds and query/annotation/stdin/JSON smoke have passed on Windows
-x86_64, Linux x86_64/aarch64 and macOS Intel/Apple Silicon; see the
-[CI verification](docs/cli-release-ci.md). Binary archive preparation and
-download/extraction verification are tracked in [binary assets](docs/cli-binary-assets.md).
-Release assets were originally published privately and authenticated downloads checked
-byte for byte against the tagged CI candidates; see the [publication record](docs/cli-github-release.md).
-The repository is now public; CLI7 also verifies anonymous asset downloads.
-Fresh crates.io library consumption and CLI installation passed online and offline on Windows x86_64,
-along with 25 scenarios for the final Release executable. Other platforms retain their separate
-native CI evidence; see the [final acceptance record](docs/cli-final-acceptance.md).
+Edition 2024, MSRV 1.85. For `1.0.0`, the workspace passed 131 Rust tests and
+7 doctests locally on Windows x86_64 MSVC (Rust 1.93.1), MSRV `1.85.0` CI checks
+(`clippy -D warnings`, `test`, `test --doc`, `doc` on `ubuntu-24.04`), a full
+differential comparison of 1,862,690 public results against Python Lingose `1.0.0`
+with zero differences, warmed-process release performance budgets, 26 CLI process
+scenarios (182 processes), and five-platform native CI builds plus source-free
+downloaded-archive verification (`v1.0.0` public Release Run `49056754844`,
+[receipt](docs/cli-github-release-1.0.0-verification.json)). Fresh crates.io
+library consumption (`lingose = "=1.0.0"`) and CLI installation
+(`cargo install lingose-cli --version 1.0.0 --locked`) passed online and offline
+on Windows x86_64 alongside 25 scenarios for the public `v1.0.0` Release binary.
+Four-channel native CI acceptance (WinGet, Scoop, Chocolatey, Homebrew on Intel
+and Apple Silicon) passed on Run `49057578734`. Historical `0.2.0` acceptance
+records remain preserved in [workspace acceptance](docs/cli-workspace-acceptance.md),
+[CI verification](docs/cli-release-ci.md), [binary assets](docs/cli-binary-assets.md),
+[publication record](docs/cli-github-release.md) and
+[final acceptance](docs/cli-final-acceptance.md).
 
 ## License and credits
 

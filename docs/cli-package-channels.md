@@ -1,5 +1,27 @@
 # CLI7 package channels
 
+## 1.0.0 update (2026-12-12)
+
+All four package channels have been updated to the public
+[`v1.0.0` Release](https://github.com/englishword/lingose-rust/releases/tag/v1.0.0)
+(Release ID `480026775`, [receipt](cli-github-release-1.0.0-verification.json)):
+
+- [Native acceptance run 49057578734](https://github.com/englishword/lingose-rust/actions/runs/49057578734)
+  passed all three jobs on commit `6d79b46af2d6ecbf6ec202041aced47d85a22fe8`
+  (`WinGet then Scoop then Chocolatey` on `windows-2022`, `Homebrew (macos-15-intel)`,
+  and `Homebrew (macos-15)`).
+
+| Channel | 1.0.0 verified state | Public distribution status |
+| --- | --- | --- |
+| Scoop | Public bucket `bucket/lingose.json` (`1.0.0`), install/shim, 8 smoke checks, notices, `checkver` autoupdate, reinstall/uninstall | Live via custom bucket `lingose/lingose` |
+| Homebrew | Public tap `Formula/lingose.rb` (`1.0.0`, Intel + Apple Silicon), `brew test`, 8 smoke checks per arch, notices, reinstall/uninstall | Live via custom tap `englishword/lingose/lingose` |
+| WinGet | `packaging/winget/manifests/l/Lingose/Lingose/1.0.0/` (`0.2.0/` preserved), client validation, install, 8 smoke checks, notices, uninstall | Submitted in [microsoft/winget-pkgs#504965](https://github.com/microsoft/winget-pkgs/pull/504965) (`license/cla` passed; superseded `0.2.0` PR #457881 closed); awaiting review/indexing |
+| Chocolatey | `packaging/chocolatey/` (`1.0.0`), real pack (`lingose.1.0.0.nupkg`, 3,196 bytes, download-only), local-feed install, 8 smoke checks, notices, reinstall/uninstall | `0.2.0` approved on community feed; `1.0.0` `choco push` returned HTTP 400 (same client quirk as `0.2.0`), ready for manual hidden-key upload via `tools/push_chocolatey_with_response.ps1` |
+
+---
+
+## Historical 0.2.0 CLI7 record
+
 For the user's manual Chocolatey and WinGet submissions, see the
 [Chinese step-by-step guide](cli-community-submission_cn.md).
 Scoop and Homebrew community submissions are deferred by the user.
