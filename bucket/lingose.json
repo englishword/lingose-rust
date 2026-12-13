@@ -1,16 +1,16 @@
 {
-    "version": "0.2.0",
+    "version": "1.0.0",
     "description": "Offline English word queries and plain-text IPS annotation",
     "homepage": "https://lingose.com/",
     "license": {
         "identifier": "CC-BY-4.0",
-        "url": "https://github.com/englishword/lingose-rust/blob/v0.2.0/LICENSE"
+        "url": "https://github.com/englishword/lingose-rust/blob/v1.0.0/LICENSE"
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/englishword/lingose-rust/releases/download/v0.2.0/lingose-v0.2.0-windows-x86_64.zip",
-            "hash": "bf3d61609208c721d7e84b6ed44c91256385080c04ca6c7823f35e256a57b474",
-            "extract_dir": "lingose-v0.2.0-windows-x86_64"
+            "url": "https://github.com/englishword/lingose-rust/releases/download/v1.0.0/lingose-v1.0.0-windows-x86_64.zip",
+            "hash": "b5690f7cda12f424189626d90d0592341edceeafa33c0f7e621231908f6f651b",
+            "extract_dir": "lingose-v1.0.0-windows-x86_64"
         }
     },
     "bin": "lingose.exe",

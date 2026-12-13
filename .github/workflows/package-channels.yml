@@ -42,7 +42,7 @@ jobs:
           if ($LASTEXITCODE) { throw 'Cannot enable local manifest acceptance' }
       - name: WinGet validate, install, run and uninstall
         run: |
-          $manifest = 'packaging/winget/manifests/l/Lingose/Lingose/0.2.0'
+          $manifest = 'packaging/winget/manifests/l/Lingose/Lingose/1.0.0'
           & $env:WINGET_EXE validate --manifest $manifest --disable-interactivity
           if ($LASTEXITCODE) { throw 'WinGet validation failed' }
           & $env:WINGET_EXE install --manifest $manifest --scope user --silent --accept-package-agreements --accept-source-agreements --disable-interactivity
@@ -88,7 +88,7 @@ jobs:
           $update = "$env:RUNNER_TEMP/lingose-update-check"
           New-Item -ItemType Directory $update | Out-Null
           Copy-Item $manifest "$update/lingose.json"
-          & "$scoop/bin/checkver.ps1" -App lingose -Dir $update -Update -ForceUpdate -Version 0.2.0 -ThrowError
+          & "$scoop/bin/checkver.ps1" -App lingose -Dir $update -Update -ForceUpdate -Version 1.0.0 -ThrowError
           $generated = Get-Content "$update/lingose.json" -Raw | ConvertFrom-Json
           $original = Get-Content $manifest -Raw | ConvertFrom-Json
           foreach ($key in 'url', 'hash', 'extract_dir') {
@@ -111,14 +111,14 @@ jobs:
           choco pack packaging/chocolatey/lingose.nuspec --output-directory .local/channels
           if ($LASTEXITCODE) { throw 'Chocolatey pack failed' }
           $source = "$pwd/.local/channels;https://community.chocolatey.org/api/v2/"
-          choco install lingose --version 0.2.0 --source $source -y --no-progress
+          choco install lingose --version 1.0.0 --source $source -y --no-progress
           if ($LASTEXITCODE) { throw 'Chocolatey install failed' }
           $command = "$env:ChocolateyInstall/bin/lingose.exe"
           python tools/check_package_channels.py smoke --executable $command --output .local/channels/chocolatey
           if ($LASTEXITCODE) { throw 'Chocolatey shim failed' }
-          $payload = "$env:ChocolateyInstall/lib/lingose/tools/lingose-v0.2.0-windows-x86_64"
+          $payload = "$env:ChocolateyInstall/lib/lingose/tools/lingose-v1.0.0-windows-x86_64"
           if (!(Test-Path "$payload/licenses") -or !(Test-Path "$payload/SOURCES.md")) { throw 'Chocolatey notices missing' }
-          choco upgrade lingose --version 0.2.0 --source $source --force -y --no-progress
+          choco upgrade lingose --version 1.0.0 --source $source --force -y --no-progress
           if ($LASTEXITCODE) { throw 'Chocolatey same-version reinstall failed' }
           & $command --version
           if ($LASTEXITCODE) { throw 'Chocolatey reinstalled shim failed' }

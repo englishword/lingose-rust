@@ -17,8 +17,8 @@ import urllib.request
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = "https://github.com/englishword/lingose-rust/releases/download/v0.2.0/"
-WINDOWS = "lingose-v0.2.0-windows-x86_64.zip"
+BASE = "https://github.com/englishword/lingose-rust/releases/download/v1.0.0/"
+WINDOWS = "lingose-v1.0.0-windows-x86_64.zip"
 
 
 def require(condition, message):
@@ -46,11 +46,11 @@ def preflight(output, report):
     report["downloads"] = []
     repo = json.loads(fetch("https://api.github.com/repos/englishword/lingose-rust", output / "repository.json", report))
     require(repo["private"] is False, "Repository is not public")
-    release = json.loads(fetch("https://api.github.com/repos/englishword/lingose-rust/releases/tags/v0.2.0", output / "release.json", report))
-    require(release["id"] == 416347193 and not release["draft"] and not release["prerelease"], "Release identity changed")
+    release = json.loads(fetch("https://api.github.com/repos/englishword/lingose-rust/releases/tags/v1.0.0", output / "release.json", report))
+    require(release["id"] == 480026775 and not release["draft"] and not release["prerelease"], "Release identity changed")
     sums = fetch(BASE + "SHA256SUMS", output / "SHA256SUMS", report).decode("ascii")
     expected = {name: sha for sha, name in (line.split() for line in sums.splitlines())}
-    prior = json.loads((ROOT / "docs/cli-github-release-publication-verification.json").read_bytes())
+    prior = json.loads((ROOT / "docs/cli-github-release-1.0.0-verification.json").read_bytes())
     require(set(asset["name"] for asset in release["assets"]) == set(prior["distribution"]), "Release asset set changed")
     # Compare to the frozen publication and current API/checksum identities.
     report["assets"] = {}
@@ -66,7 +66,7 @@ def preflight(output, report):
     require(set(expected) == set(report["assets"]) - {"SHA256SUMS"}, "Asset set differs")
 
     report["schemas"] = []
-    manifests = ROOT / "packaging/winget/manifests/l/Lingose/Lingose/0.2.0"
+    manifests = ROOT / "packaging/winget/manifests/l/Lingose/Lingose/1.0.0"
     for path in sorted(manifests.glob("*.yaml")):
         value = yaml.safe_load(path.read_bytes())
         kind = value["ManifestType"]
@@ -92,7 +92,7 @@ def preflight(output, report):
     require(BASE + WINDOWS in choco and expected[WINDOWS] in choco, "Chocolatey URL/SHA differs")
     formula = (ROOT / "Formula/lingose.rb").read_text(encoding="utf-8")
     for slug in ("macos-aarch64", "macos-x86_64"):
-        name = f"lingose-v0.2.0-{slug}.tar.gz"
+        name = f"lingose-v1.0.0-{slug}.tar.gz"
         require(BASE + name in formula and expected[name] in formula, f"Homebrew URL/SHA differs: {slug}")
     report["repository"] = {key: repo[key] for key in ("id", "private", "visibility", "created_at", "stargazers_count", "forks_count")}
     report["release_id"] = release["id"]
@@ -118,7 +118,7 @@ def smoke(executable, report, save):
 
         apple = {"word": "apple", "ipa": ["æpəl"], "ips": ["apple"], "ism": "app-le", "ipsm": ["app-le"], "root_lemma": "ap"}
         text, annotated = "Abandon the book.\r\n", "Åbando\u030an \u1e6bhe\u030a book.\r\n"
-        invoke("version", ["--version"], exact=b"lingose 0.2.0\n")
+        invoke("version", ["--version"], exact=b"lingose 1.0.0\n")
         invoke("word", ["word", "apple", "--json"], value=apple)
         invoke("text", ["annotate", "--text", text], exact=annotated.encode())
         invoke("stdin-json", ["annotate", "--json"], stdin=text.encode(), value={"text": text, "annotate": annotated})
