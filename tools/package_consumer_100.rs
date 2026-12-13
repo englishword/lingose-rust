@@ -51,7 +51,8 @@ fn main() -> Result<()> {
     }
     assert_eq!(lingose::ipa("Marxism")?, ["m\u{251}\u{2d0}ks\u{26a}s\u{26a}m"]);
     assert_eq!(lingose::root_lemma("running")?.as_deref(), Some("run"));
-    assert_eq!(lingose::root_lemma("has")?, None);
+    assert_eq!(lingose::root_lemma("has")?.as_deref(), Some("hav"));
+    assert_eq!(lingose::root_lemma("africa")?, None);
     assert_eq!(lingose::root_lemma("unknownwordzz")?, None);
 
     const APPLE_EN: &str =

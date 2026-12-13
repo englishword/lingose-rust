@@ -37,8 +37,9 @@
 
 ## V1.4：全量回归、差分、性能与本地打包预检
 
-- [ ] V1.4 执行全量 50,335 词差分（含全部 24 分类词表和长文本标注）、性能与内存复核、CLI 进程测试、`lingose 1.0.0` 真实 `.crate` 打包与 dry-run、以及隔离 CLI 候选验证。
-  - 产出：独立的 `1.0.0` 差分/性能/CLI 进程/打包验证收据，不覆盖 0.2.0 历史报告。
+- [x] V1.4 执行全量 50,335 词差分（含全部 24 分类词表和长文本标注）、性能与内存复核、CLI 进程测试、`lingose 1.0.0` 真实 `.crate` 打包与 dry-run、以及隔离 CLI 候选验证。
+  - 产出：`docs/correctness-regression-verification-1.0.0.json`、`docs/full-differential-verification-1.0.0.json`、`docs/cli-process-verification-1.0.0.json`；性能原始报告 `.local/p42-performance-m70jwy7m/report.json`；打包收据 `.local/cli43-wzyih87c/report.json`。
+  - 验收：隔离回归 7 二进制通过；全量差分 **1,862,690** 个结果零差异；性能全部固定预算通过（0 失败）；CLI 26 场景 / 182 进程全文一致；`lingose-1.0.0.crate` 41 文件 / 4,063,901 字节（SHA-256 `2bea728a...`），隔离消费 + 25 项 CLI smoke + `cargo publish -p lingose --dry-run --locked` 同字节通过。
 
 ## V1.5：GitHub Actions 五平台构建与 MSRV 1.85 验收
 
