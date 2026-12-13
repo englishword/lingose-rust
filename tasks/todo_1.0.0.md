@@ -54,8 +54,10 @@
   - 验收：`cargo publish -p lingose --locked` 发布成功；`4,063,909` 字节，API / 稀疏索引 / CDN 下载 SHA-256 三方一致为 `49ba90af1a9f590b18095bff4e3edc5b5498693978ffd9777f87ab1ae24acf94`（`yanked: false`）；`docs.rs` 构建成功（`doc_status: true`）。
 - [x] V1.6.3 使用注册表 `lingose 1.0.0` 完成 `lingose-cli 1.0.0` 真实打包、dry-run 并发布至 crates.io。
   - 验收：`cargo package -p lingose-cli --list/--locked` 与 `cargo publish -p lingose-cli --dry-run --locked` 均从 crates.io 解析并编译 `lingose v1.0.0`（规范化 `Cargo.toml` 无 `path` 依赖）；`cargo publish -p lingose-cli --locked` 发布成功，`16,623` 字节 / 8 文件，API / 稀疏索引 / CDN 下载 SHA-256 三方一致为 `03e435c4c4eab6c47901c9a797ee39262dcec16b7e9765d0dc4e4701006217ea`（`yanked: false`）。
-- [ ] V1.6.4 推送 `v1.0.0` tag，由 GitHub Actions 自动构建并发布公开 GitHub Release `v1.0.0`（五平台资产 + `SHA256SUMS`）。
-- [ ] V1.6.5 运行 `tools/check_registry_consumer_100.py`，在仓库外全新 Cargo cache 验证注册表安装、离线复跑及 Release 下载运行。
+- [x] V1.6.4 推送 `v1.0.0` tag，由 GitHub Actions 自动构建并发布公开 GitHub Release `v1.0.0`（五平台资产 + `SHA256SUMS`）。
+  - 验收：提交 `88ccbf3`、标签 `v1.0.0`，GitHub Actions Run `49056754844` 全部 13 个 job（含 `MSRV 1.85.0`、五平台原生 build/download/aggregate 及 `Publish verified v1.0.0 Release`）通过；公开 Release `v1.0.0`（ID `480026775`，`https://github.com/englishword/lingose-rust/releases/tag/v1.0.0`）全部 6 个资产匿名下载校验与 `SHA256SUMS` 一致，收据写入 `docs/cli-github-release-1.0.0-verification.json`。
+- [x] V1.6.5 运行 `tools/check_registry_consumer_100.py`，在仓库外全新 Cargo cache 验证注册表安装、离线复跑及 Release 下载运行。
+  - 验收：`.local/v165-bb3ba92e8d9c/report.json`（`status: registry_and_release_accepted`）：两套空 Cargo cache 在线/离线编译 `lingose = "=1.0.0"`（18 API 全通过）、在线/离线 `cargo install lingose-cli --version 1.0.0 --locked` 及公开 `v1.0.0` Windows Release 二进制运行（合计 75 项 CLI 场景 + 2 项库运行）全部通过。
 
 ## V1.7：Scoop、Homebrew、Chocolatey、WinGet 1.0.0 更新与验收
 

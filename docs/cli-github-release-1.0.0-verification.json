@@ -1,0 +1,339 @@
+{
+  "anonymous_public_download_verified": true,
+  "distribution": {
+    "SHA256SUMS": {
+      "bytes": 506,
+      "sha256": "1e641cbd6fa11c7a78436a77a4ff6cab19295ece6f0ed0ab6230affede179a47"
+    },
+    "lingose-v1.0.0-linux-aarch64.tar.gz": {
+      "bytes": 4442844,
+      "sha256": "c57597db5c97e7b139961919a409b54dc7d3415a6f54c5a8b5bce50e05d15d65"
+    },
+    "lingose-v1.0.0-linux-x86_64.tar.gz": {
+      "bytes": 4456994,
+      "sha256": "849b4109ce84fed1bee42eb627a2474828e68728708ad7098f5e293199e9ca18"
+    },
+    "lingose-v1.0.0-macos-aarch64.tar.gz": {
+      "bytes": 4491886,
+      "sha256": "0f1f283e537f6edbba1f8aa13ad3096543a511361a314548d0b33a1c97c93c45"
+    },
+    "lingose-v1.0.0-macos-x86_64.tar.gz": {
+      "bytes": 4425615,
+      "sha256": "4262c127e5546b6ebd4362371fde23baf7370d6c959f98f975485b609381a608"
+    },
+    "lingose-v1.0.0-windows-x86_64.zip": {
+      "bytes": 4364112,
+      "sha256": "b5690f7cda12f424189626d90d0592341edceeafa33c0f7e621231908f6f651b"
+    }
+  },
+  "jobs": [
+    {
+      "conclusion": "success",
+      "id": 150898580217,
+      "name": "MSRV 1.85.0 (ubuntu-24.04)"
+    },
+    {
+      "conclusion": "success",
+      "id": 150898580447,
+      "name": "x86_64-apple-darwin (native)"
+    },
+    {
+      "conclusion": "success",
+      "id": 150898580469,
+      "name": "x86_64-pc-windows-msvc (native)"
+    },
+    {
+      "conclusion": "success",
+      "id": 150898580487,
+      "name": "aarch64-unknown-linux-gnu (native)"
+    },
+    {
+      "conclusion": "success",
+      "id": 150898580550,
+      "name": "aarch64-apple-darwin (native)"
+    },
+    {
+      "conclusion": "success",
+      "id": 150898580586,
+      "name": "x86_64-unknown-linux-gnu (native)"
+    },
+    {
+      "conclusion": "success",
+      "id": 150899010780,
+      "name": "Download aarch64-unknown-linux-gnu (native)"
+    },
+    {
+      "conclusion": "success",
+      "id": 150899010781,
+      "name": "Download x86_64-unknown-linux-gnu (native)"
+    },
+    {
+      "conclusion": "success",
+      "id": 150899010797,
+      "name": "Download aarch64-apple-darwin (native)"
+    },
+    {
+      "conclusion": "success",
+      "id": 150899010799,
+      "name": "Download x86_64-apple-darwin (native)"
+    },
+    {
+      "conclusion": "success",
+      "id": 150899010810,
+      "name": "Download x86_64-pc-windows-msvc (native)"
+    },
+    {
+      "conclusion": "success",
+      "id": 150899142528,
+      "name": "Aggregate five verified archive candidates"
+    },
+    {
+      "conclusion": "success",
+      "id": 150899200137,
+      "name": "Publish verified v1.0.0 Release"
+    }
+  ],
+  "publication_report_status": "passed",
+  "release": {
+    "assets": [
+      {
+        "browser_download_url": "https://github.com/englishword/lingose-rust/releases/download/v1.0.0/SHA256SUMS",
+        "digest": "sha256:1e641cbd6fa11c7a78436a77a4ff6cab19295ece6f0ed0ab6230affede179a47",
+        "id": 872709960,
+        "name": "SHA256SUMS",
+        "size": 506,
+        "state": "uploaded"
+      },
+      {
+        "browser_download_url": "https://github.com/englishword/lingose-rust/releases/download/v1.0.0/lingose-v1.0.0-linux-aarch64.tar.gz",
+        "digest": "sha256:c57597db5c97e7b139961919a409b54dc7d3415a6f54c5a8b5bce50e05d15d65",
+        "id": 872709963,
+        "name": "lingose-v1.0.0-linux-aarch64.tar.gz",
+        "size": 4442844,
+        "state": "uploaded"
+      },
+      {
+        "browser_download_url": "https://github.com/englishword/lingose-rust/releases/download/v1.0.0/lingose-v1.0.0-linux-x86_64.tar.gz",
+        "digest": "sha256:849b4109ce84fed1bee42eb627a2474828e68728708ad7098f5e293199e9ca18",
+        "id": 872709957,
+        "name": "lingose-v1.0.0-linux-x86_64.tar.gz",
+        "size": 4456994,
+        "state": "uploaded"
+      },
+      {
+        "browser_download_url": "https://github.com/englishword/lingose-rust/releases/download/v1.0.0/lingose-v1.0.0-macos-aarch64.tar.gz",
+        "digest": "sha256:0f1f283e537f6edbba1f8aa13ad3096543a511361a314548d0b33a1c97c93c45",
+        "id": 872709958,
+        "name": "lingose-v1.0.0-macos-aarch64.tar.gz",
+        "size": 4491886,
+        "state": "uploaded"
+      },
+      {
+        "browser_download_url": "https://github.com/englishword/lingose-rust/releases/download/v1.0.0/lingose-v1.0.0-macos-x86_64.tar.gz",
+        "digest": "sha256:4262c127e5546b6ebd4362371fde23baf7370d6c959f98f975485b609381a608",
+        "id": 872709959,
+        "name": "lingose-v1.0.0-macos-x86_64.tar.gz",
+        "size": 4425615,
+        "state": "uploaded"
+      },
+      {
+        "browser_download_url": "https://github.com/englishword/lingose-rust/releases/download/v1.0.0/lingose-v1.0.0-windows-x86_64.zip",
+        "digest": "sha256:b5690f7cda12f424189626d90d0592341edceeafa33c0f7e621231908f6f651b",
+        "id": 872710010,
+        "name": "lingose-v1.0.0-windows-x86_64.zip",
+        "size": 4364112,
+        "state": "uploaded"
+      }
+    ],
+    "draft": false,
+    "html_url": "https://github.com/englishword/lingose-rust/releases/tag/v1.0.0",
+    "id": 480026775,
+    "name": "Lingose 1.0.0",
+    "prerelease": false,
+    "published_at": "2026-12-13T02:33:31Z",
+    "tag_name": "v1.0.0"
+  },
+  "repository": {
+    "full_name": "englishword/lingose-rust",
+    "private": false,
+    "visibility": "public"
+  },
+  "run": {
+    "conclusion": "success",
+    "head_sha": "88ccbf3056739cf7d4f5a4acc9150a57e7deaccb",
+    "id": 49056754844,
+    "status": "completed",
+    "url": "https://github.com/englishword/lingose-rust/actions/runs/49056754844"
+  },
+  "tag": {
+    "commit": "88ccbf3056739cf7d4f5a4acc9150a57e7deaccb",
+    "name": "v1.0.0",
+    "object_sha": "318769f480ea2c0599698f9f96248871b025ff39"
+  },
+  "targets": [
+    {
+      "archive": {
+        "bytes": 4491886,
+        "file": "lingose-v1.0.0-macos-aarch64.tar.gz",
+        "sha256": "0f1f283e537f6edbba1f8aa13ad3096543a511361a314548d0b33a1c97c93c45"
+      },
+      "binary": {
+        "architecture": "aarch64",
+        "bytes": 11656832,
+        "file": "lingose",
+        "format": "Mach-O",
+        "imported_libraries": [
+          "/usr/lib/libSystem.B.dylib"
+        ],
+        "interpreter": "/usr/lib/dyld",
+        "minimum_os": "11.0.0",
+        "sdk": "15.5.0",
+        "sha256": "49e227dafd7ed6f14d6ebdb94f63b40d049c91ab85e63b16437d11b83b9db51c"
+      },
+      "downloaded_native_smoke": 16,
+      "platform": "macOS-15.8.3-arm64-arm-64bit",
+      "target": "aarch64-apple-darwin"
+    },
+    {
+      "archive": {
+        "bytes": 4442844,
+        "file": "lingose-v1.0.0-linux-aarch64.tar.gz",
+        "sha256": "c57597db5c97e7b139961919a409b54dc7d3415a6f54c5a8b5bce50e05d15d65"
+      },
+      "binary": {
+        "architecture": "aarch64",
+        "bytes": 11795072,
+        "file": "lingose",
+        "format": "ELF",
+        "imported_libraries": [
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "interpreter": "/lib/ld-linux-aarch64.so.1",
+        "required_symbol_versions": {
+          "libc.so.6": [
+            "GLIBC_2.28",
+            "GLIBC_2.30",
+            "GLIBC_2.25",
+            "GLIBC_2.18",
+            "GLIBC_2.33",
+            "GLIBC_2.32",
+            "GLIBC_2.34",
+            "GLIBC_2.17"
+          ],
+          "libgcc_s.so.1": [
+            "GCC_4.2.0",
+            "GCC_3.3",
+            "GCC_3.0"
+          ]
+        },
+        "sha256": "31f8073a5d672623006340a6fb80254bda27cc6d30a96fd6f53f1f61fd1f0b6e"
+      },
+      "downloaded_native_smoke": 16,
+      "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "target": "aarch64-unknown-linux-gnu"
+    },
+    {
+      "archive": {
+        "bytes": 4425615,
+        "file": "lingose-v1.0.0-macos-x86_64.tar.gz",
+        "sha256": "4262c127e5546b6ebd4362371fde23baf7370d6c959f98f975485b609381a608"
+      },
+      "binary": {
+        "architecture": "x86_64",
+        "bytes": 11623880,
+        "file": "lingose",
+        "format": "Mach-O",
+        "imported_libraries": [
+          "/usr/lib/libSystem.B.dylib"
+        ],
+        "interpreter": "/usr/lib/dyld",
+        "minimum_os": "10.12.0",
+        "sdk": "15.5.0",
+        "sha256": "a24621f507ca946af65e5e78949b35911099a448793678454564e529aff8e4b0"
+      },
+      "downloaded_native_smoke": 16,
+      "platform": "macOS-15.8.3-x86_64-i386-64bit",
+      "target": "x86_64-apple-darwin"
+    },
+    {
+      "archive": {
+        "bytes": 4364112,
+        "file": "lingose-v1.0.0-windows-x86_64.zip",
+        "sha256": "b5690f7cda12f424189626d90d0592341edceeafa33c0f7e621231908f6f651b"
+      },
+      "binary": {
+        "architecture": "x86_64",
+        "bytes": 11331072,
+        "file": "lingose.exe",
+        "format": "PE",
+        "imported_libraries": [
+          "api-ms-win-core-synch-l1-2-0.dll",
+          "bcryptprimitives.dll",
+          "KERNEL32.dll",
+          "ntdll.dll",
+          "VCRUNTIME140.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll"
+        ],
+        "interpreter": null,
+        "sha256": "5f51ac7f463d862c7921b773f401cb721c322d7633ddb023b4e302584cc77cb1"
+      },
+      "downloaded_native_smoke": 16,
+      "platform": "Windows-2022Server-10.0.20348-SP0",
+      "target": "x86_64-pc-windows-msvc"
+    },
+    {
+      "archive": {
+        "bytes": 4456994,
+        "file": "lingose-v1.0.0-linux-x86_64.tar.gz",
+        "sha256": "849b4109ce84fed1bee42eb627a2474828e68728708ad7098f5e293199e9ca18"
+      },
+      "binary": {
+        "architecture": "x86_64",
+        "bytes": 11806576,
+        "file": "lingose",
+        "format": "ELF",
+        "imported_libraries": [
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "interpreter": "/lib64/ld-linux-x86-64.so.2",
+        "required_symbol_versions": {
+          "ld-linux-x86-64.so.2": [
+            "GLIBC_2.3"
+          ],
+          "libc.so.6": [
+            "GLIBC_2.2.5",
+            "GLIBC_2.3",
+            "GLIBC_2.3.4",
+            "GLIBC_2.14",
+            "GLIBC_2.16",
+            "GLIBC_2.18",
+            "GLIBC_2.25",
+            "GLIBC_2.28",
+            "GLIBC_2.30",
+            "GLIBC_2.32",
+            "GLIBC_2.33",
+            "GLIBC_2.34"
+          ],
+          "libgcc_s.so.1": [
+            "GCC_3.0",
+            "GCC_3.3",
+            "GCC_4.2.0"
+          ]
+        },
+        "sha256": "8ce1526d255ded3ab14c8eeb7cae127dda07821f250340db75c0aef08cc306fd"
+      },
+      "downloaded_native_smoke": 16,
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "target": "x86_64-unknown-linux-gnu"
+    }
+  ],
+  "verified_at": "2026-12-13T02:35:27.284704+00:00",
+  "version": "1.0.0"
+}
