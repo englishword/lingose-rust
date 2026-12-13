@@ -20,9 +20,9 @@
 
 ## V1.1：Python 1.0.0 基线审计与向量采集
 
-- [ ] V1.1 升级 `tools/reference.py`、`tools/audit_reference.py` 与 `tools/capture_api_vectors.py` 以只读读取已安装 Python `1.0.0` 的 `runtime.sqlite`。
-  - 产出：`docs/reference-baseline-1.0.0.json`、`docs/reference-baseline-1.0.0.md`、`docs/api-vectors-1.0.0.json`（保留旧 0.2.0 基线文件不变）。
-  - 验收：`audit_reference.py --check` 与 `capture_api_vectors.py --check` 通过，输入摘要前后一致。
+- [x] V1.1 升级 `tools/reference.py`、`tools/audit_reference.py` 与 `tools/capture_api_vectors.py` 以只读读取已安装 Python `1.0.0` 的 `runtime.sqlite`。
+  - 产出：`docs/reference-baseline-1.0.0.json`（SHA-256 `e483eece...`）、`docs/reference-baseline-1.0.0.md`、`tests/fixtures/python-api-1.0.0.json`（311 项，SHA-256 `47a1eb72...`）；保留旧 0.2.0 基线文件不变。
+  - 验收：`audit_reference.py --check`、`capture_api_vectors.py --check`、7 项 `test_reference.py` 与 9 项 `test_api_vectors.py` 全部通过。
 
 ## V1.2：数据导出、独立验证与测试向量重建
 

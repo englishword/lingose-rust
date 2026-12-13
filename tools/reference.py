@@ -15,9 +15,9 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 LIB_ROOT = ROOT / "crates/lingose"
-BASELINE = ROOT / "docs/reference-baseline.json"
-MODULES = ("__init__.py", "query.py", "annotation.py", "_resources.py",
-           "_packed.py", "types.py", "ranking.py")
+BASELINE = ROOT / "docs/reference-baseline-1.0.0.json"
+MODULES = ("__init__.py", "query.py", "annotation.py", "types.py")
+REFERENCE_VERSION = "1.0.0"
 
 
 class ReferenceError(RuntimeError):
@@ -48,7 +48,7 @@ def artifact_path(name: str, directory: Path = ROOT) -> Path:
     """Map legacy artifact keys without changing frozen manifests/provenance.
 
     Alternate output directories retain the original artifact-relative layout.
-    Repository documentation and the P0 JSON fixture remain repository-owned.
+    Repository documentation and the JSON fixture remain repository-owned.
     """
     relative = Path(name)
     require(bool(relative.parts) and not relative.drive and not relative.is_absolute()
@@ -110,6 +110,12 @@ def connect(path: Path) -> sqlite3.Connection:
     path = path.resolve()
     require(path.is_file(), f"Missing database; no implicit restoration: {path}")
     no_journals(path)
+    with path.open("rb") as stream:
+        header = stream.read(100)
+    require(len(header) == 100 and header[:16] == b"SQLite format 3\x00",
+            f"Invalid SQLite header: {path}")
+    require(header[18:20] == b"\x01\x01",
+            f"SQLite rollback journal format required: {path}")
     db = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)
     db.row_factory = sqlite3.Row
     db.execute("PRAGMA query_only = ON")
@@ -132,30 +138,41 @@ def literal_version(path: Path) -> str:
 
 def installed() -> tuple[object, Path, Path, Path]:
     import lingose
-    from lingose import _resources
+    from lingose import query
 
     distribution = importlib.metadata.distribution("lingose")
     package = Path(lingose.__file__).resolve().parent
-    require(distribution.version == lingose.__version__ == "0.2.0",
-            "Only installed Lingose 0.2.0 is the authorized reference")
+    require(distribution.version == lingose.__version__ == REFERENCE_VERSION,
+            f"Only installed Lingose {REFERENCE_VERSION} is the authorized reference")
     require(package == Path(distribution.locate_file("lingose")).resolve(),
             "Imported module does not match the installed distribution")
-    database = _resources.database_path().resolve()  # Resolves only; never restores.
-    frequency = package / "frequency.sqlite"
-    for path in (database, frequency):
-        require(path.is_file(), f"Missing reference; restore only to workspace explicitly: {path}")
-        no_journals(path)
-    require((package / "lexicon.lpk").is_file(), "Missing installed packed snapshot")
-    return lingose, package, database, frequency
+    runtime = query._database_path().resolve()
+    require(runtime == (package / "runtime.sqlite").resolve(),
+            "Unexpected installed runtime database path")
+    require(runtime.is_file(), f"Missing installed runtime snapshot: {runtime}")
+    no_journals(runtime)
+    return lingose, package, runtime, runtime
+
+
+def installed_licenses() -> dict[str, Path]:
+    distribution = importlib.metadata.distribution("lingose")
+    dist_info = Path(distribution._path).resolve()
+    licenses = dist_info / "licenses"
+    return {
+        "LICENSE": licenses / "LICENSE",
+        "SOURCES.md": licenses / "SOURCES.md",
+    }
 
 
 def fingerprints() -> dict:
-    _, package, database, frequency = installed()
+    _, package, runtime, _ = installed()
+    licenses = installed_licenses()
     return {
         "modules": {name: file_record(package / name) for name in MODULES},
-        "resources": {name: {"path": str(path), **file_record(path)} for name, path in (
-            ("lexicon.lpk", package / "lexicon.lpk"), ("lexicon.sqlite", database),
-            ("frequency.sqlite", frequency))},
+        "resources": {
+            "runtime.sqlite": {"path": str(runtime), **file_record(runtime)},
+        },
+        "licenses": {name: file_record(path) for name, path in licenses.items()},
     }
 
 
@@ -169,19 +186,16 @@ def require_baseline() -> dict:
 
 @contextmanager
 def no_restore():
-    """Preserve real query behavior while replacing preparation with an existence guard."""
-    from lingose import _packed, _resources
+    """Guard read-only access to the installed runtime.sqlite snapshot."""
+    from lingose import query
     _, _, expected, _ = installed()
 
-    def present_only(path):
-        require(Path(path).resolve() == expected, "Unexpected reference database path")
+    def fixed_path() -> Path:
         require(expected.is_file(), "Reference disappeared; restoration is forbidden")
         no_journals(expected)
+        return expected
 
-    def forbidden(*args, **kwargs):
-        raise ReferenceError("Snapshot restoration is forbidden during audit")
-
-    with patch.object(_resources, "ensure_database", present_only), patch.object(_packed, "restore", forbidden):
+    with patch.object(query, "_database_path", fixed_path):
         yield
 
 
@@ -197,19 +211,22 @@ def reference_repositories() -> dict:
     requested = {
         "lingose-python": ("README.md", "docs/api.md", "pyproject.toml", "LICENSE", "SOURCES.md",
                            *(f"src/lingose/{name}" for name in MODULES),
-                           "src/lingose/lexicon.lpk", "src/lingose/frequency.sqlite"),
+                           "src/lingose/runtime.sqlite"),
         "lingose-typescript": ("README.md", "package.json", "tools/reference.py", "tools/audit_reference.py"),
         "chrome-extension": ("README.md", "package.json"),
     }
     result = {}
     for name, names in requested.items():
         repository = (ROOT.parent / name).resolve()
+        if not repository.is_dir():
+            continue
         result[name] = {"path": str(repository), "head": git(repository, "rev-parse", "HEAD"),
                         "branch": git(repository, "branch", "--show-current"),
                         "status": git(repository, "status", "--porcelain=v1", "--untracked-files=all").splitlines(),
-                        "files": {name: file_record(repository / name) for name in names}}
+                        "files": {item: file_record(repository / item) for item in names if (repository / item).is_file()}}
     python_init = ROOT.parent / "lingose-python/src/lingose/__init__.py"
-    result["lingose-python"]["version"] = literal_version(python_init)
+    if "lingose-python" in result and python_init.is_file():
+        result["lingose-python"]["version"] = literal_version(python_init)
     return result
 
 

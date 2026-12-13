@@ -75,7 +75,7 @@ class VectorOracleTests(unittest.TestCase):
         missing = self.path.with_name("absent.sqlite")
         with fixture_paths(missing,missing):
             self.assertEqual(self.value("annotate_ips","中文 123 e\u0301",skip_top=1), "中文 123 e\u0301")
-        with fixture_paths(self.path,missing):
+        with fixture_paths(self.path):
             self.assertEqual(self.value("annotate_ips","apple",skip_top=0), "apple")
 
 

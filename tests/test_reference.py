@@ -77,12 +77,12 @@ class ReferenceGuards(unittest.TestCase):
             canonical(float('nan'))
 
     def test_api_guard_never_restores_a_disappearing_database(self):
-        from lingose import _resources
+        from lingose import query
         path = (self.root / "disappeared.sqlite").resolve()
-        with patch('reference.installed', return_value=(None, None, path, None)):
+        with patch('reference.installed', return_value=(None, None, path, path)):
             with no_restore():
                 with self.assertRaises(ReferenceError):
-                    _resources.ensure_database(path)
+                    query._database_path()
         self.assertFalse(path.exists())
 
 
