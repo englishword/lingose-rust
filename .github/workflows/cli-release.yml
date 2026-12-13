@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    tags: [v0.2.0]
+    tags: [v1.0.0]
   pull_request:
     branches: [main]
 
@@ -17,6 +17,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  msrv:
+    name: MSRV 1.85.0 (ubuntu-24.04)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      RUSTUP_TOOLCHAIN: 1.85.0
+      CARGO_TERM_COLOR: never
+    steps:
+      - name: Check out candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install MSRV Rust 1.85.0 toolchain
+        shell: bash
+        run: |
+          rustup toolchain install 1.85.0 --profile minimal --component clippy
+          rustc --version
+          cargo --version
+      - name: Verify MSRV clippy, tests and docs
+        shell: bash
+        run: |
+          cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+          cargo test --workspace --all-features --locked
+          cargo test --workspace --doc --all-features --locked
+          cargo doc --workspace --no-deps --all-features --locked
+
   build:
     name: ${{ matrix.target }} (native)
     runs-on: ${{ matrix.runner }}
@@ -117,7 +143,7 @@ jobs:
           path: downloaded
           digest-mismatch: error
       - name: Verify checksum, payload, architecture, modes and native runtime
-        run: python tools/package_cli_binary.py verify --target ${{ matrix.target }} --archive downloaded/lingose-v0.2.0-${{ matrix.asset }} --revision ${{ github.sha }} --require-source-free-checkout --output ci-download --report ci-download/${{ matrix.target }}.json
+        run: python tools/package_cli_binary.py verify --target ${{ matrix.target }} --archive downloaded/lingose-v1.0.0-${{ matrix.asset }} --revision ${{ github.sha }} --require-source-free-checkout --output ci-download --report ci-download/${{ matrix.target }}.json
       - name: Retain downloaded-archive execution evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -170,9 +196,9 @@ jobs:
           retention-days: 14
 
   publish:
-    name: Publish verified v0.2.0 Release
-    if: github.event_name == 'push' && github.ref == 'refs/tags/v0.2.0' && github.repository == 'englishword/lingose-rust'
-    needs: assets
+    name: Publish verified v1.0.0 Release
+    if: github.event_name == 'push' && github.ref == 'refs/tags/v1.0.0' && github.repository == 'englishword/lingose-rust'
+    needs: [assets, msrv]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -195,10 +221,10 @@ jobs:
           name: cli52-assets-${{ github.sha }}
           path: release-candidate
           digest-mismatch: error
-      - name: Verify tag and authorized private visibility, upload draft, download and publish
+      - name: Verify tag and authorized public visibility, upload draft, download and publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python tools/publish_cli_release.py --assets release-candidate --revision ${{ github.sha }} --notes release/notes-v0.2.0.md --output release-download --report release-evidence/publication.json
+        run: python tools/publish_cli_release.py --assets release-candidate --revision ${{ github.sha }} --notes release/notes-v1.0.0.md --output release-download --report release-evidence/publication.json
       - name: Retain publication and uploaded-byte verification evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
