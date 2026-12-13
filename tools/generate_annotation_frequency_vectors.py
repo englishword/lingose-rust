@@ -214,11 +214,11 @@ def wire_cases(annotation, baseline: dict, fixture: dict) -> list:
     result = []
     with tempfile.TemporaryDirectory(prefix="annotation-frequency-oracle-", dir=directory) as temporary:
         for index, (name, spec, items) in enumerate(wire_specs(fixture)):
-            path, frequency = Path(temporary) / f"{index}.sqlite", Path(temporary) / f"{index}-frequency.sqlite"
-            build_fixture(path, frequency, baseline, spec)
-            fingerprints = (sha256(path), sha256(frequency))
+            path = Path(temporary) / f"{index}.sqlite"
+            build_fixture(path, None, baseline, spec)
+            fingerprints = sha256(path)
             records, cases = [], []
-            with fixture_paths(path, frequency):
+            with fixture_paths(path):
                 with query._open_database() as (database, _):
                     annotator = annotation._Annotator(database, set())
                     for word in sorted(spec["entries"]):
@@ -238,7 +238,7 @@ def wire_cases(annotation, baseline: dict, fixture: dict) -> list:
                     has_tokens = any(annotation._ENGLISH.fullmatch(text[left:right])
                                      for left, right in annotation._word_spans(text))
                     cases.append((identifier, text, threshold, value, has_tokens))
-            require((sha256(path), sha256(frequency)) == fingerprints, "Oracle mutated fixture inputs")
+            require(sha256(path) == fingerprints, "Oracle mutated fixture inputs")
             # Rank values are the original saved NUMBER values, never sorted-row indices.
             result.append((name, records, list(sorted(spec["frequency"].items())), cases))
     return result
@@ -331,8 +331,8 @@ def render_wire(baseline: dict, specs: list, fixture: dict) -> str:
               "        Ok(Some(AnnotationResources { lexicon: &lexicon, frequency: None }))",
               '    }).unwrap(), "apple");',
               "    // P0 resource-fixture-0309: no English token returns before either resource."]
-    no_tokens = resources[-1]
-    require(no_tokens["call"]["group"] == "no-token-no-resources", "Unexpected P0 resource order")
+    no_tokens = next((row for row in resources if row["call"]["group"] == "no-token-no-resources"), None)
+    require(no_tokens is not None, "Missing no-token-no-resources fixture")
     text = no_tokens["call"]["args"][0]
     lines += [f"    assert_eq!(annotate_from({string(text)}, 1, |_, _| panic!(\"no-token resource access\")).unwrap(), {string(no_tokens['expected']['value'])});",
               "}", ""]
@@ -352,7 +352,7 @@ def generate() -> tuple[dict[Path, bytes], dict]:
     from lingose import annotation
     require(Path(annotation.__file__).resolve() == package / "annotation.py", "Unexpected oracle module path")
     with closing(connect(frequency_path)) as database:
-        frequency = list(database.execute("SELECT word, rank FROM frequency_word ORDER BY word COLLATE BINARY"))
+        frequency = list(database.execute("SELECT word, rank FROM runtime_frequency ORDER BY word COLLATE BINARY"))
     require(len(frequency) == 10620 and all(word.isascii() for word, _ in frequency),
             "Pinned v1 ASCII frequency key domain changed")
     special = [(word, rank) for word, rank in frequency if not annotation._ENGLISH.fullmatch(word)]

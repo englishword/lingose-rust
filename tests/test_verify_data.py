@@ -26,7 +26,7 @@ def wire(strings, rows=(), categories=(), members=(), frequency=()):
     offsets = [0]
     for text in strings:
         offsets.append(offsets[-1] + len(text))
-    header = (1, len(strings), len(rows), len(categories), len(members), len(frequency), len(pool), 2, 1, 1)
+    header = (1, len(strings), len(rows), len(categories), len(members), len(frequency), len(pool), 1, 1, 1)
     return b"".join((b"LNGIDX01", struct.pack("<10I", *header),
                      bytes.fromhex(VERSIONS[0]), bytes.fromhex(VERSIONS[1]),
                      struct.pack(f"<{len(offsets)}I", *offsets),
@@ -230,7 +230,7 @@ class MetadataSemanticGuards(unittest.TestCase):
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(LIB_ROOT / name, target)
         self.manifest = read_json(LIB_ROOT / "data/manifest.json")
-        self.baseline = read_json(ROOT / "docs/reference-baseline.json")
+        self.baseline = read_json(ROOT / "docs/reference-baseline-1.0.0.json")
 
     def check(self):
         check_metadata(self.directory, self.manifest, self.baseline)
@@ -268,9 +268,9 @@ class MetadataSemanticGuards(unittest.TestCase):
     def test_source_snapshot_and_local_path_tampering_is_rejected(self):
         value = read_json(self.directory / "data/SOURCES.json")
         original = json.loads(json.dumps(value))
-        value["resources"]["lexicon.bin"]["snapshots"][0]["sha256"] = "0" * 64
+        value["resources"]["lexicon.bin"]["runtime_info"]["data_version"] = "0" * 64
         self.replace_sources(value)
-        with self.assertRaisesRegex(ReferenceError, "snapshot identities"):
+        with self.assertRaisesRegex(ReferenceError, "runtime_info"):
             self.check()
         original["unexpected_local_path"] = "C:/private/not-distributable"
         self.replace_sources(original)

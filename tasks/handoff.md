@@ -2,11 +2,11 @@
 
 ## 当前恢复点
 
-- 活动计划：[todo_1.0.0.md](todo_1.0.0.md)。已完成 **V1.0** 与 **V1.1**（Python `1.0.0` `runtime.sqlite` 基线与 311 条 API 向量采集及校验）；当前进入 **V1.2**（数据导出、独立校验与测试向量重建）。
-- 1.0.0 基线身份：
-  - `docs/reference-baseline-1.0.0.json`: `e483eece73275a41ab3664a43a6e9798305ecab66ef2125235017a08481f5eed`
-  - `tests/fixtures/python-api-1.0.0.json`: `47a1eb728048f79bff852a758448f4b14c70c744216c0216c74d24f5b0ec600b`
+- 活动计划：[todo_1.0.0.md](todo_1.0.0.md)。已完成 **V1.0–V1.2**（1.0.0 基线审计、二进制词库导出、`verify_data.py` 全量交叉校验、6 个向量生成器重建及 `lingose` 102 项 Rust / 7 项文档测试全通过）；当前进入 **V1.3**（Workspace 版本升级至 `1.0.0`、CLI 测试、文档、来源声明与发布工具适配）。
+- 1.0.0 资源身份：
+  - `lexicon.bin`: 10,305,083 bytes, SHA-256 `afd4578d40f369064a5b3f7463e8ad471239de1502ec4fe6c084b677c2e8f239`
+  - `frequency.bin`: 200,272 bytes, SHA-256 `4134f7acb8b42fe06f8e6390f97fa01f19d22094a46c3455acc155680177aa74`
 
 ## 精确下一步
 
-执行 **V1.2**：升级 `tools/export_data.py`、`tools/verify_data.py` 与派生向量生成器至 Python `1.0.0` `runtime.sqlite` 基线，重新导出 `crates/lingose/data/*` 与 `src/data_meta.rs`，重建全部 Rust 派生向量测试并完成全量逐词/逐分类/逐频率独立校验。
+执行 **V1.3**：将 `crates/lingose` 与 `crates/lingose-cli` 升级至 `1.0.0` 并同步 `Cargo.lock`，适配 CLI 测试、README/API/来源声明、`release/` 清单及验证/打包/发布脚本。

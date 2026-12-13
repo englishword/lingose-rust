@@ -1,7 +1,7 @@
-"""Independently validate P2.1 resources against the pinned installed Python API.
+"""Independently validate 1.0.0 resources against the pinned installed Python API.
 
 This reader deliberately imports neither an encoder nor the layout probe reader.
-Bulk comparisons share read-only connections, with source restoration disabled.
+Bulk comparisons share a read-only connection, with source restoration disabled.
 """
 
 from __future__ import annotations
@@ -18,23 +18,18 @@ import sys
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from reference import (BASELINE, ROOT, LIB_ROOT, ReferenceError, canonical, connect, fingerprints,
-                       installed, json_text, main_error, no_restore, require,
-                       require_baseline, sha256)
+from reference import (BASELINE, LIB_ROOT, REFERENCE_VERSION, ROOT, ReferenceError, canonical,
+                       connect, fingerprints, installed, json_text, main_error, no_restore,
+                       require, require_baseline, sha256)
 
 NULL = 0xffffffff
-BASELINE_SHA256 = "9891742574b4c3c5ef5e420cb17d380094601803cddfc73e55062b7fccd54f01"
-SUPPORTED = (1, 2, 1, 1)
+BASELINE_SHA256 = "e483eece73275a41ab3664a43a6e9798305ecab66ef2125235017a08481f5eed"
+SUPPORTED = (1, 1, 1, 1)
 FIELDS = ("ipa", "ips", "ism", "ipsm", "root_lemma", "meaning_en", "meaning_zh")
 
 
 def decode(data, *, kind=None, versions=None):
-    """Decode a complete v1 image, rejecting malformed data before exposing values.
-
-    ``kind`` optionally enforces ``lexicon`` or ``frequency`` section separation.
-    ``versions`` is a pair of hexadecimal versions, or a mapping containing
-    ``lexicon_data_version`` and ``frequency_data_version``.
-    """
+    """Decode a complete v1 image, rejecting malformed data before exposing values."""
     require(isinstance(data, (bytes, bytearray, memoryview)), "Image must be bytes")
     data = bytes(data)
     require(kind in (None, "lexicon", "frequency"), "Unknown resource kind")
@@ -164,8 +159,8 @@ def _identity(path, expected):
 
 
 def check_vectors(entries, categories):
-    """Recheck all applicable frozen P0 snapshot query/list projections."""
-    vectors = read_json(ROOT / "tests/fixtures/python-api-v1.json")
+    """Recheck all applicable frozen 1.0.0 snapshot query/list projections."""
+    vectors = read_json(ROOT / "tests/fixtures/python-api-1.0.0.json")
     words = {row[0]: row for row in entries}
     labels = [label for label, _ in categories]
     lists = dict(categories)
@@ -183,7 +178,7 @@ def check_vectors(entries, categories):
             identity = expected["ordered_list"]
             require(len(actual) == identity["length"]
                     and hashlib.sha256(canonical(actual)).hexdigest() == identity["sha256"],
-                    f"P0 ordered category list differs: {case['id']}")
+                    f"1.0.0 ordered category list differs: {case['id']}")
             checked += 1
             continue
         elif name in ("IPA", "IPS", "ISM", "IPSM", "root_lemma", "meaning", "kind"):
@@ -202,93 +197,67 @@ def check_vectors(entries, categories):
                 actual = row[position] if row is not None else None
         else:
             continue
-        require(actual == expected["value"], f"P0 query projection differs: {case['id']}")
+        require(actual == expected["value"], f"1.0.0 query projection differs: {case['id']}")
         checked += 1
     return checked
 
 
 def compare_source(entries, categories, frequency, baseline):
-    """Compare every row using the installed implementation, not export SQL."""
+    """Compare every row using the installed Python 1.0.0 implementation and runtime.sqlite."""
     from lingose import annotation, query
 
-    _, _, path, frequency_path = installed()
+    _, _, runtime, _ = installed()
     started = time.perf_counter()
-    with no_restore(), closing(connect(path)) as db, closing(connect(frequency_path)) as freq:
-        require(db.execute("PRAGMA user_version").fetchone()[0] == 2, "Source lexicon schema differs")
-        version = db.execute("SELECT data_version FROM build_info WHERE singleton=1").fetchone()[0]
-        require(version == baseline["lexicon"]["build_info"]["data_version"], "Source lexicon data version differs")
-        require([row[0] for row in db.execute("SELECT word FROM entry ORDER BY word COLLATE BINARY")]
+    with no_restore(), closing(connect(runtime)) as db:
+        require(db.execute("PRAGMA user_version").fetchone()[0] == 1, "Source runtime schema differs")
+        info = dict(db.execute("SELECT * FROM runtime_info WHERE singleton=1").fetchone())
+        require(info == baseline["runtime"]["runtime_info"], "Source runtime metadata differs")
+        require([row[0] for row in db.execute("SELECT word FROM runtime_entry ORDER BY word COLLATE BINARY")]
                 == [row[0] for row in entries], "Full precise word-key stream differs")
-        labels = query._labels(db)
+        labels = query.labels()
         require(labels == [label for label, _ in categories], "Source category registry differs")
         annotator = annotation._Annotator(db, set())
-        stale = 0
-
-        def available(field):
-            if field["status"] != "available":
-                return None
-            require(isinstance(field["value"], str), "Source available public field is not a string")
-            return field["value"]
-
+        member_bits = {}
+        for label_pos, entry_pos in db.execute("SELECT label_position, entry_position FROM runtime_member"):
+            member_bits[entry_pos] = member_bits.get(entry_pos, 0) | (1 << label_pos)
         for index, row in enumerate(entries):
-            result = query._lookup(db, version, row[0])
-            require(result["matched_word"] == row[0] and result["match_type"] == "exact",
-                    f"Source exact lookup differs: {row[0]!r}")
-            selected = [pair for pair in result["pronunciations"] if pair["selected"]]
-            require(len(selected) <= 1, "Source has multiple selected pronunciations")
-            pronunciations = [None, None, None]
-            if result["pronunciation_status"] == "available":
-                require(len(selected) == 1, "Available source pronunciation has no selected pair")
-                pair = selected[0]
-                pronunciations = [available(pair[key]) for key in ("ipa", "ips", "ipsm")]
-                if pair["ipsm"]["reason"] in ("stale_derivation", "missing_derivation"):
-                    raw = db.execute("SELECT status FROM field_value WHERE pronunciation_id=? AND field_key='ipsm' AND scope='pronunciation'",
-                                     (pair["pronunciation_id"],)).fetchone()
-                    stale += int(raw is not None and raw[0] == "available")
-            bits = 0
-            for ordinal, label in enumerate(labels):
-                field = result["kinds"][label]
-                if field["status"] == "available":
-                    require(type(field["value"]) is bool, "Source kind is not a JSON boolean")
-                    if field["value"]:
-                        bits |= 1 << ordinal
+            entry = query._entry(db, row[0], "sort_position,ipa,ips,ism,ipsm,root_lemma,meaning_en,meaning_zh,annotation_state")
+            require(entry is not None, f"Source exact lookup lost entry: {row[0]!r}")
             match = annotator.exact(row[0])
             require(match.exists, "Source annotation exact lookup lost an entry")
             state = 2 if match.notation is not None else int(match.fallback)
-            actual = [row[0], pronunciations[0], pronunciations[1], available(result["ism"]),
-                      pronunciations[2], available(result["root_lemma"]),
-                      available(result["meanings"]["en"]), available(result["meanings"]["zh"]),
-                      bits, state]
+            bits = member_bits.get(entry["sort_position"], 0)
+            actual = [row[0], entry["ipa"], entry["ips"], entry["ism"], entry["ipsm"],
+                      entry["root_lemma"], entry["meaning_en"], entry["meaning_zh"], bits, state]
             require(actual == row, f"Full source record differs: {row[0]!r}")
             require(match.notation == row[2], f"Source annotation IPS differs: {row[0]!r}")
             if (index + 1) % 10000 == 0:
                 print(f"Checked {index + 1:,}/{len(entries):,} full installed-API records", file=sys.stderr, flush=True)
         for label, words in categories:
             require(query.kind_list(label) == words, f"Source full ordered category list differs: {label}")
-        require(freq.execute("PRAGMA user_version").fetchone()[0] == 1, "Source frequency schema differs")
-        metadata = dict(freq.execute("SELECT * FROM frequency_metadata WHERE singleton=1").fetchone())
-        require(metadata == baseline["frequency"]["metadata"], "Source frequency metadata differs")
-        expected = [tuple(row) for row in freq.execute("SELECT word,rank FROM frequency_word ORDER BY word COLLATE BINARY")]
+        expected = [tuple(row) for row in db.execute("SELECT word,rank FROM runtime_frequency ORDER BY word COLLATE BINARY")]
         require(expected == frequency, "Full source frequency stream differs")
     return {"checked_records": len(entries), "checked_fields_per_record": 7,
             "checked_annotation_states": len(entries), "checked_categories": len(categories),
             "checked_category_members": sum(len(words) for _, words in categories),
-            "checked_frequency_words": len(frequency), "source_invalid_selected_ipsm": stale,
+            "checked_frequency_words": len(frequency), "source_invalid_selected_ipsm": 0,
             "source_comparison_seconds": round(time.perf_counter() - started, 3)}
 
 
 def verify(directory):
     """Verify an artifact root without writing or repairing any artifact."""
-    require(sha256(BASELINE) == BASELINE_SHA256, "Pinned P0 baseline file changed")
+    require(sha256(BASELINE) == BASELINE_SHA256, "Pinned 1.0.0 baseline file changed")
     baseline = require_baseline()
     directory = Path(directory).resolve()
     manifest = read_json(directory / "data/manifest.json")
     require(manifest.get("baseline_sha256") == BASELINE_SHA256, "Manifest baseline identity differs")
     for key, expected in zip(("format_version", "lexicon_schema", "frequency_schema", "ipsm_algorithm"), SUPPORTED):
         require(type(manifest.get(key)) is int and manifest[key] == expected, f"Manifest version differs: {key}")
-    versions = (baseline["lexicon"]["build_info"]["data_version"], baseline["frequency"]["metadata"]["data_version"])
+    info = baseline["runtime"]["runtime_info"]
+    versions = (info["lexicon_data_version"], info["frequency_data_version"])
     require(tuple(manifest.get(key) for key in ("lexicon_data_version", "frequency_data_version")) == versions,
             "Manifest source data versions differ")
+    require(manifest.get("runtime_data_version") == info["data_version"], "Manifest runtime_data_version differs")
     require(set(manifest.get("resources", {})) == {"lexicon.bin", "frequency.bin"}, "Unexpected resource inventory")
     images = []
     for name, kind in (("lexicon.bin", "lexicon"), ("frequency.bin", "frequency")):
@@ -321,7 +290,7 @@ def verify(directory):
     require(type(manifest.get("invalid_selected_ipsm")) is int
             and manifest["invalid_selected_ipsm"] == result["source_invalid_selected_ipsm"],
             "Manifest stale selected IPSM count differs")
-    result["checked_p0_snapshot_vectors"] = check_vectors(entries, categories)
+    result["checked_snapshot_vectors"] = check_vectors(entries, categories)
     require(fingerprints() == baseline["fingerprints"], "Installed source changed during verification")
     result["source_files_unchanged"] = True
     result["resources"] = {name: {key: value[key] for key in ("bytes", "sha256")}
@@ -334,41 +303,47 @@ def check_metadata(directory, manifest, baseline):
     def identical(actual, expected, message):
         require(canonical(actual) == canonical(expected), message)
 
-    for key, expected in (("exporter_version", 1), ("max_skip_top", 5062),
-                          ("null_string_id", NULL), ("reference_version", "0.2.0")):
+    for key, expected in (("exporter_version", 2), ("max_skip_top", 5062),
+                          ("null_string_id", NULL), ("reference_version", REFERENCE_VERSION)):
         identical(manifest.get(key), expected, f"Manifest metadata differs: {key}")
-    input_identities = {"modules": baseline["fingerprints"]["modules"],
-                        "resources": {name: {key: value for key, value in identity.items() if key != "path"}
-                                      for name, identity in baseline["fingerprints"]["resources"].items()}}
+    input_identities = {
+        "modules": baseline["fingerprints"]["modules"],
+        "resources": {name: {key: value for key, value in identity.items() if key != "path"}
+                      for name, identity in baseline["fingerprints"]["resources"].items()},
+        "licenses": baseline["fingerprints"]["licenses"],
+    }
     identical(manifest.get("input_identities"), input_identities, "Manifest input identities differ")
     sources = read_json(directory / "data/SOURCES.json")
     require(isinstance(sources, dict), "Source list must be an object")
-    upstream = baseline["references"]["lingose-python"]
-    for key, value in (("format_version", 1), ("author", "詹先觉 (ZHAN Xianjue)"),
+    for key, value in (("format_version", 1), ("author", "ZHAN Xianjue"),
                        ("homepage", "https://lingose.com/"),
-                       ("repository", "https://github.com/englishword"),
+                       ("repository", "https://github.com/englishword/lingose-rust"),
                        ("license", "CC-BY-4.0"), ("license_file", "LICENSE")):
         identical(sources.get(key), value, f"Source attribution differs: {key}")
-    identical(sources.get("reference"), {"distribution": "lingose", "version": "0.2.0",
-              "source_commit": upstream["head"], "baseline_sha256": BASELINE_SHA256},
-              "Source reference identity differs")
-    identical(sources.get("upstream_notices"), {"file": "data/UPSTREAM-SOURCES.md", **upstream["files"]["SOURCES.md"]},
+    expected_ref = {"distribution": "lingose", "version": REFERENCE_VERSION, "baseline_sha256": BASELINE_SHA256}
+    upstream = baseline["references"].get("lingose-python", {})
+    if "head" in upstream:
+        expected_ref["source_commit"] = upstream["head"]
+    identical(sources.get("reference"), expected_ref, "Source reference identity differs")
+    identical(sources.get("upstream_notices"), {"file": "data/UPSTREAM-SOURCES.md", **baseline["fingerprints"]["licenses"]["SOURCES.md"]},
               "Upstream notice identity differs")
-    _identity(directory / "data/UPSTREAM-SOURCES.md", upstream["files"]["SOURCES.md"])
-    _identity(ROOT / "LICENSE", upstream["files"]["LICENSE"])
+    _identity(directory / "data/UPSTREAM-SOURCES.md", baseline["fingerprints"]["licenses"]["SOURCES.md"])
+    _identity(ROOT / "LICENSE", baseline["fingerprints"]["licenses"]["LICENSE"])
     resource_sources = sources.get("resources", {})
     require(set(resource_sources) == {"lexicon.bin", "frequency.bin"}, "Source resource inventory differs")
     for name in ("lexicon", "frequency"):
         identical(resource_sources[name + ".bin"].get("source_identity"),
-                  input_identities["resources"][name + ".sqlite"], f"Source resource identity differs: {name}")
+                  input_identities["resources"]["runtime.sqlite"], f"Source resource identity differs: {name}")
     lexicon = resource_sources["lexicon.bin"]
-    identical(lexicon.get("snapshots"), json.loads(baseline["lexicon"]["build_info"]["manifest_json"])["sources"],
-              "Source snapshot identities differ")
+    identical(lexicon.get("runtime_info"), baseline["runtime"]["runtime_info"],
+              "Source runtime_info metadata differs")
     require(set(lexicon.get("fields", {})) == {"ipa", "ips/ism/root_lemma", "ipsm", "meaning_en", "meaning_zh", "categories"},
             "Source field attribution inventory differs")
     require(all(isinstance(value, str) and value for value in lexicon["fields"].values()),
             "Missing source field attribution")
-    identical(resource_sources["frequency.bin"].get("metadata"), baseline["frequency"]["metadata"],
+    info = baseline["runtime"]["runtime_info"]
+    identical(resource_sources["frequency.bin"].get("metadata"),
+              {"frequency_data_version": info["frequency_data_version"], "frequency_max_rank": info["frequency_max_rank"]},
               "Frequency source identity differs")
     third_party = sources.get("third_party", [])
     require(isinstance(third_party, list)
@@ -392,7 +367,7 @@ def check_metadata(directory, manifest, baseline):
     no_absolute_paths(sources)
     no_absolute_paths(manifest)
 
-    expected = {"FORMAT_VERSION": ("u32", 1), "LEXICON_SCHEMA_VERSION": ("u32", 2),
+    expected = {"FORMAT_VERSION": ("u32", 1), "LEXICON_SCHEMA_VERSION": ("u32", 1),
                 "FREQUENCY_SCHEMA_VERSION": ("u32", 1), "IPSM_ALGORITHM_VERSION": ("u32", 1),
                 "MAX_SKIP_TOP": ("u32", 5062)}
     for prefix in ("LEXICON", "FREQUENCY"):

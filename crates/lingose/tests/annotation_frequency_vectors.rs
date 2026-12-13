@@ -1,9 +1,9 @@
 //! Generated from the pinned installed Python oracle; do not edit by hand.
-//! P0 fixture SHA-256: 6b0eebaef3c8f414e1c65a56dd82949a155981cd41d24fb69c9564f54af3f0b1
-//! Reference baseline SHA-256: 9891742574b4c3c5ef5e420cb17d380094601803cddfc73e55062b7fccd54f01
-//! Installed annotation.py SHA-256: 76355b9a0d71882f8407640740865529744e8eb9c6400081a0f764188bd4cbfc
-//! Oracle: CPython 3.12.4 / Unicode 15.0.0; source bytes 14266.
-//! Canonical vector payload SHA-256: 277c292d1656635d9bbbf7b06b1197922e13127fbe1afb76e6e69f0cd004b4c7
+//! P0 fixture SHA-256: 47a1eb728048f79bff852a758448f4b14c70c744216c0216c74d24f5b0ec600b
+//! Reference baseline SHA-256: e483eece73275a41ab3664a43a6e9798305ecab66ef2125235017a08481f5eed
+//! Installed annotation.py SHA-256: 2503b68500c041f5aaf7b9b67d36c49ecdf9481a761ee5f8bb1704b72828b803
+//! Oracle: CPython 3.12.4 / Unicode 15.0.0; source bytes 12583.
+//! Canonical vector payload SHA-256: 5aa5b87110a2725e2603485dc1ed9bbd120dc629abda907b6917d6f21446ce97
 
 // Python dynamic TypeError calls are outside Rust's typed call domain.
 // They are recorded for coverage; their arguments cannot be supplied to these signatures.
@@ -133,13 +133,13 @@ fn pinned_python_snapshot_and_real_frequency_outputs_match() {
             "snapshot-0226",
             "walks boxes baked baking studies studied stopped stopping plays tying",
             0,
-            "w\u{e3}lks box\u{117}\u{1e61} b\u{101}k\u{1d556}\u{1e0b} b\u{101}king st\u{fb}d\u{129}\u{1d556}\u{1e61} st\u{fb}d\u{129}\u{1d556}d stopp\u{1d556}\u{1e0b} stopping pl\u{101}y\u{1e61} t\u{233}ing",
+            "w\u{e3}lks box\u{117}\u{1e61} b\u{101}k\u{1d556}\u{1e0b} b\u{101}king st\u{fb}di\u{1d556}\u{1e61} st\u{fb}di\u{1d556}d stopp\u{1d556}\u{1e0b} stopping pl\u{101}y\u{1e61} t\u{233}ing",
         ),
         (
             "snapshot-0227",
             "walks boxes baked baking studies studied stopped stopping plays tying",
             1000,
-            "walks boxes b\u{101}k\u{1d556}\u{1e0b} b\u{101}king st\u{fb}d\u{129}\u{1d556}\u{1e61} st\u{fb}d\u{129}\u{1d556}d stopped stopping plays t\u{233}ing",
+            "walks boxes b\u{101}k\u{1d556}\u{1e0b} b\u{101}king st\u{fb}di\u{1d556}\u{1e61} st\u{fb}di\u{1d556}d stopped stopping plays t\u{233}ing",
         ),
         (
             "snapshot-0228",
@@ -151,19 +151,19 @@ fn pinned_python_snapshot_and_real_frequency_outputs_match() {
             "snapshot-0229",
             "ageing singeing tingeing queueing busing singing axes is",
             0,
-            "\u{101}g\u{117}ing singeing tingeing q\u{1d566}e\u{16b}eing b\u{fb}sing singing axes i\u{1e61}",
+            "\u{101}g\u{1d556}ing singeing tingeing q\u{1d566}e\u{16b}eing b\u{fb}sing singing axes i\u{1e61}",
         ),
         (
             "snapshot-0230",
             "ageing singeing tingeing queueing busing singing axes is",
             1000,
-            "\u{101}g\u{117}ing singeing tingeing q\u{1d566}e\u{16b}eing b\u{fb}sing singing axes is",
+            "\u{101}g\u{1d556}ing singeing tingeing q\u{1d566}e\u{16b}eing b\u{fb}sing singing axes is",
         ),
         (
             "snapshot-0231",
             "ageing singeing tingeing queueing busing singing axes is",
             5062,
-            "\u{101}g\u{117}ing singeing tingeing q\u{1d566}e\u{16b}eing b\u{fb}sing singing axes is",
+            "\u{101}g\u{1d556}ing singeing tingeing q\u{1d566}e\u{16b}eing b\u{fb}sing singing axes is",
         ),
         (
             "snapshot-0232",
@@ -1036,37 +1036,37 @@ fn pinned_python_snapshot_and_real_frequency_outputs_match() {
             "frequency-curated-05-0",
             "walk walks walked walking study studies studied studying abandon abandoned abandoning",
             0,
-            "w\u{e3}lk w\u{e3}lks w\u{e3}lk\u{1d556}\u{1e0b} w\u{e3}lking st\u{fb}d\u{1e8f} st\u{fb}d\u{129}\u{1d556}\u{1e61} st\u{fb}d\u{129}\u{1d556}d st\u{fb}d\u{1e8f}ing \u{e5}bando\u{30a}n \u{e5}bando\u{30a}n\u{1d556}d \u{e5}bando\u{30a}ning",
+            "w\u{e3}lk w\u{e3}lks w\u{e3}lk\u{1d556}\u{1e0b} w\u{e3}lking st\u{fb}d\u{1e8f} st\u{fb}di\u{1d556}\u{1e61} st\u{fb}di\u{1d556}d st\u{fb}d\u{1e8f}ing \u{e5}bando\u{30a}n \u{e5}bando\u{30a}n\u{1d556}d \u{e5}bando\u{30a}ning",
         ),
         (
             "frequency-curated-05-1",
             "walk walks walked walking study studies studied studying abandon abandoned abandoning",
             1,
-            "w\u{e3}lk w\u{e3}lks w\u{e3}lk\u{1d556}\u{1e0b} w\u{e3}lking st\u{fb}d\u{1e8f} st\u{fb}d\u{129}\u{1d556}\u{1e61} st\u{fb}d\u{129}\u{1d556}d st\u{fb}d\u{1e8f}ing \u{e5}bando\u{30a}n \u{e5}bando\u{30a}n\u{1d556}d \u{e5}bando\u{30a}ning",
+            "w\u{e3}lk w\u{e3}lks w\u{e3}lk\u{1d556}\u{1e0b} w\u{e3}lking st\u{fb}d\u{1e8f} st\u{fb}di\u{1d556}\u{1e61} st\u{fb}di\u{1d556}d st\u{fb}d\u{1e8f}ing \u{e5}bando\u{30a}n \u{e5}bando\u{30a}n\u{1d556}d \u{e5}bando\u{30a}ning",
         ),
         (
             "frequency-curated-05-29",
             "walk walks walked walking study studies studied studying abandon abandoned abandoning",
             29,
-            "w\u{e3}lk w\u{e3}lks w\u{e3}lk\u{1d556}\u{1e0b} w\u{e3}lking st\u{fb}d\u{1e8f} st\u{fb}d\u{129}\u{1d556}\u{1e61} st\u{fb}d\u{129}\u{1d556}d st\u{fb}d\u{1e8f}ing \u{e5}bando\u{30a}n \u{e5}bando\u{30a}n\u{1d556}d \u{e5}bando\u{30a}ning",
+            "w\u{e3}lk w\u{e3}lks w\u{e3}lk\u{1d556}\u{1e0b} w\u{e3}lking st\u{fb}d\u{1e8f} st\u{fb}di\u{1d556}\u{1e61} st\u{fb}di\u{1d556}d st\u{fb}d\u{1e8f}ing \u{e5}bando\u{30a}n \u{e5}bando\u{30a}n\u{1d556}d \u{e5}bando\u{30a}ning",
         ),
         (
             "frequency-curated-05-30",
             "walk walks walked walking study studies studied studying abandon abandoned abandoning",
             30,
-            "w\u{e3}lk w\u{e3}lks w\u{e3}lk\u{1d556}\u{1e0b} w\u{e3}lking st\u{fb}d\u{1e8f} st\u{fb}d\u{129}\u{1d556}\u{1e61} st\u{fb}d\u{129}\u{1d556}d st\u{fb}d\u{1e8f}ing \u{e5}bando\u{30a}n \u{e5}bando\u{30a}n\u{1d556}d \u{e5}bando\u{30a}ning",
+            "w\u{e3}lk w\u{e3}lks w\u{e3}lk\u{1d556}\u{1e0b} w\u{e3}lking st\u{fb}d\u{1e8f} st\u{fb}di\u{1d556}\u{1e61} st\u{fb}di\u{1d556}d st\u{fb}d\u{1e8f}ing \u{e5}bando\u{30a}n \u{e5}bando\u{30a}n\u{1d556}d \u{e5}bando\u{30a}ning",
         ),
         (
             "frequency-curated-05-31",
             "walk walks walked walking study studies studied studying abandon abandoned abandoning",
             31,
-            "w\u{e3}lk w\u{e3}lks w\u{e3}lk\u{1d556}\u{1e0b} w\u{e3}lking st\u{fb}d\u{1e8f} st\u{fb}d\u{129}\u{1d556}\u{1e61} st\u{fb}d\u{129}\u{1d556}d st\u{fb}d\u{1e8f}ing \u{e5}bando\u{30a}n \u{e5}bando\u{30a}n\u{1d556}d \u{e5}bando\u{30a}ning",
+            "w\u{e3}lk w\u{e3}lks w\u{e3}lk\u{1d556}\u{1e0b} w\u{e3}lking st\u{fb}d\u{1e8f} st\u{fb}di\u{1d556}\u{1e61} st\u{fb}di\u{1d556}d st\u{fb}d\u{1e8f}ing \u{e5}bando\u{30a}n \u{e5}bando\u{30a}n\u{1d556}d \u{e5}bando\u{30a}ning",
         ),
         (
             "frequency-curated-05-1000",
             "walk walks walked walking study studies studied studying abandon abandoned abandoning",
             1000,
-            "walk walks walked walking st\u{fb}d\u{1e8f} st\u{fb}d\u{129}\u{1d556}\u{1e61} st\u{fb}d\u{129}\u{1d556}d st\u{fb}d\u{1e8f}ing \u{e5}bando\u{30a}n \u{e5}bando\u{30a}n\u{1d556}d \u{e5}bando\u{30a}ning",
+            "walk walks walked walking st\u{fb}d\u{1e8f} st\u{fb}di\u{1d556}\u{1e61} st\u{fb}di\u{1d556}d st\u{fb}d\u{1e8f}ing \u{e5}bando\u{30a}n \u{e5}bando\u{30a}n\u{1d556}d \u{e5}bando\u{30a}ning",
         ),
         (
             "frequency-curated-05-5061",

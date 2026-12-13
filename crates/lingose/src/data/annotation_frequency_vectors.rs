@@ -1,8 +1,8 @@
 //! Generated from the pinned installed Python oracle; do not edit by hand.
-//! P0 fixture SHA-256: 6b0eebaef3c8f414e1c65a56dd82949a155981cd41d24fb69c9564f54af3f0b1
-//! Reference baseline SHA-256: 9891742574b4c3c5ef5e420cb17d380094601803cddfc73e55062b7fccd54f01
-//! Installed annotation.py SHA-256: 76355b9a0d71882f8407640740865529744e8eb9c6400081a0f764188bd4cbfc
-//! Oracle: CPython 3.12.4 / Unicode 15.0.0; source bytes 14266.
+//! P0 fixture SHA-256: 47a1eb728048f79bff852a758448f4b14c70c744216c0216c74d24f5b0ec600b
+//! Reference baseline SHA-256: e483eece73275a41ab3664a43a6e9798305ecab66ef2125235017a08481f5eed
+//! Installed annotation.py SHA-256: 2503b68500c041f5aaf7b9b67d36c49ecdf9481a761ee5f8bb1704b72828b803
+//! Oracle: CPython 3.12.4 / Unicode 15.0.0; source bytes 12583.
 //! Canonical vector payload SHA-256: b810a6687b1f98cde9fc70fa4fee4dc69e6ec40d0d19118bf30c56ba8998f345
 
 use super::{Record, encode, frequency_fixture, lexicon_fixture};

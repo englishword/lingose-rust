@@ -572,7 +572,7 @@ fn complete_decoded_logical_content_matches_the_independent_p2_1_identity() {
     }
     assert_eq!(
         format!("{:x}", digest.finalize()),
-        "30c5cd54d9fcf6cc7bdf0d8d99dd7d87f9763e3f65189596aae3c972702d2bd3"
+        "2a07c5d15d9e0a6f77aa052cc539fbeb0419d1bcea6617f1c6907b13f3a8381e"
     );
 }
 

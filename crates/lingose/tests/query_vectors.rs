@@ -1,5 +1,5 @@
 //! Generated from frozen P0 snapshot outputs; do not edit by hand.
-//! Source SHA-256: 6b0eebaef3c8f414e1c65a56dd82949a155981cd41d24fb69c9564f54af3f0b1
+//! Source SHA-256: 47a1eb728048f79bff852a758448f4b14c70c744216c0216c74d24f5b0ec600b
 
 #[test]
 fn p0_snapshot_simple_queries_match_python() {
@@ -90,7 +90,7 @@ fn p0_snapshot_simple_queries_match_python() {
     );
     assert_eq!(
         lingose::root_lemma("May").unwrap(),
-        Some(String::from("may"))
+        Some(String::from("month05"))
     );
     assert_eq!(
         lingose::meaning("May").unwrap(),
@@ -231,7 +231,10 @@ fn p0_snapshot_simple_queries_match_python() {
         lingose::IPSM("has").unwrap(),
         vec![String::from("ha\u{1e61}")]
     );
-    assert_eq!(lingose::root_lemma("has").unwrap(), None);
+    assert_eq!(
+        lingose::root_lemma("has").unwrap(),
+        Some(String::from("hav"))
+    );
     assert_eq!(
         lingose::meaning("has").unwrap(),
         Some(String::from("v. third person singular present of \"have\""))
@@ -240,7 +243,7 @@ fn p0_snapshot_simple_queries_match_python() {
     assert_eq!(lingose::IPS("sh").unwrap(), vec![String::from("sh")]);
     assert_eq!(lingose::ISM("sh").unwrap(), Some(String::from("sh")));
     assert_eq!(lingose::IPSM("sh").unwrap(), vec![String::from("sh")]);
-    assert_eq!(lingose::root_lemma("sh").unwrap(), None);
+    assert_eq!(lingose::root_lemma("sh").unwrap(), Some(String::from("sh")));
     assert_eq!(
         lingose::meaning("sh").unwrap(),
         Some(String::from("int. be quiet!"))

@@ -82,11 +82,11 @@ def oracle(baseline: dict, fixture: dict, spec: dict, extra: list) -> tuple[list
     directory = ROOT / ".local"
     directory.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="p41-query-oracle-", dir=directory) as temporary:
-        path, frequency = Path(temporary) / "main.sqlite", Path(temporary) / "frequency.sqlite"
-        build_fixture(path, frequency, baseline, spec)
-        before = [sha256(value) for value in (path, frequency)]
+        path = Path(temporary) / "runtime.sqlite"
+        build_fixture(path, None, baseline, spec)
+        before = sha256(path)
         cases, records = [], []
-        with fixture_paths(path, frequency):
+        with fixture_paths(path):
             # Only the P0 fixture has the frozen P0 ordered category list.
             # Additions change it, so compare P0 below in its own isolated spec.
             for index, call in enumerate(extra, 1):
@@ -107,7 +107,7 @@ def oracle(baseline: dict, fixture: dict, spec: dict, extra: list) -> tuple[list
             labels = [(label, query.kind_list(label)) for label in query.labels()]
             cases.extend((f"complete-category-{index:02d}", {"api": "kind_list", "args": [label]}, members)
                          for index, (label, members) in enumerate(labels))
-        require(before == [sha256(value) for value in (path, frequency)], "Oracle modified fixture files")
+        require(before == sha256(path), "Oracle modified fixture files")
     return records, labels, cases
 
 
@@ -120,13 +120,13 @@ def p0_oracle(baseline: dict, fixture: dict) -> tuple[list, list, list]:
     # Re-evaluate fixed P0 results independently before encoding Rust fixtures.
     directory = ROOT / ".local"
     with tempfile.TemporaryDirectory(prefix="p41-p0-check-", dir=directory) as temporary:
-        path, frequency = Path(temporary) / "main.sqlite", Path(temporary) / "frequency.sqlite"
-        build_fixture(path, frequency, baseline, spec)
-        before = [sha256(value) for value in (path, frequency)]
-        with fixture_paths(path, frequency):
+        path = Path(temporary) / "runtime.sqlite"
+        build_fixture(path, None, baseline, spec)
+        before = sha256(path)
+        with fixture_paths(path):
             for identifier, call, expected in cases:
                 require(evaluate(call)["value"] == expected, f"P0 fixture result changed: {identifier}")
-        require(before == [sha256(value) for value in (path, frequency)], "P0 oracle modified fixtures")
+        require(before == sha256(path), "P0 oracle modified fixtures")
     return records, labels, cases
 
 

@@ -26,9 +26,9 @@
 
 ## V1.2：数据导出、独立验证与测试向量重建
 
-- [ ] V1.2 升级 `tools/export_data.py`、`tools/verify_data.py` 与全部向量生成器，导出 1.0.0 数据并重建 Rust 派生测试向量。
-  - 产出：`crates/lingose/data/{lexicon.bin,frequency.bin,manifest.json,SOURCES.json,UPSTREAM-SOURCES.md}`、`crates/lingose/src/data_meta.rs` 及派生向量测试文件。
-  - 验收：`export_data.py --check`、`verify_data.py` 全量逐词/逐分类/逐频率比对通过。
+- [x] V1.2 升级 `tools/export_data.py`、`tools/verify_data.py` 与全部向量生成器，导出 1.0.0 数据并重建 Rust 派生测试向量。
+  - 产出：`crates/lingose/data/{lexicon.bin,frequency.bin,manifest.json,SOURCES.json,UPSTREAM-SOURCES.md}`、`crates/lingose/src/data_meta.rs` 及 11 个派生向量测试文件；更新 `cache_tests.rs` 独立 Python 逻辑摘要（`2a07c5d1...`）。
+  - 验收：`export_data.py --check`、`verify_data.py` 全量 50,335 词/24 分类/10,620 频率词比对、36 项 Python 单元测试、6 个向量生成器 `--check` 及 `cargo test -p lingose`（102 项 Rust + 7 项文档测试）全部通过。
 
 ## V1.3：Workspace 升级至 1.0.0、测试与文档/工具适配
 

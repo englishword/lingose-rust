@@ -14,8 +14,8 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from reference import ROOT, LIB_ROOT, freeze, main_error, require, sha256
 
-SOURCE = ROOT / "tests/fixtures/python-api-v1.json"
-SOURCE_SHA256 = "6b0eebaef3c8f414e1c65a56dd82949a155981cd41d24fb69c9564f54af3f0b1"
+SOURCE = ROOT / "tests/fixtures/python-api-1.0.0.json"
+SOURCE_SHA256 = "47a1eb728048f79bff852a758448f4b14c70c744216c0216c74d24f5b0ec600b"
 APIS = {"ipa", "IPA", "ips", "IPS", "ism", "ISM", "ipsm", "IPSM", "root_lemma", "meaning"}
 
 

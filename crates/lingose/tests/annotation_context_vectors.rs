@@ -1,9 +1,9 @@
 //! Generated from the pinned installed Python oracle; do not edit by hand.
-//! P0 fixture SHA-256: 6b0eebaef3c8f414e1c65a56dd82949a155981cd41d24fb69c9564f54af3f0b1
-//! Reference baseline SHA-256: 9891742574b4c3c5ef5e420cb17d380094601803cddfc73e55062b7fccd54f01
-//! Installed annotation.py SHA-256: 76355b9a0d71882f8407640740865529744e8eb9c6400081a0f764188bd4cbfc
-//! Oracle: CPython 3.12.4 / Unicode 15.0.0; source bytes 14266.
-//! Canonical vector payload SHA-256: b105f933aa3e88b75f1302fd200b89d38cbb77d76bcd7c3431f1f576c9372a9e
+//! P0 fixture SHA-256: 47a1eb728048f79bff852a758448f4b14c70c744216c0216c74d24f5b0ec600b
+//! Reference baseline SHA-256: e483eece73275a41ab3664a43a6e9798305ecab66ef2125235017a08481f5eed
+//! Installed annotation.py SHA-256: 2503b68500c041f5aaf7b9b67d36c49ecdf9481a761ee5f8bb1704b72828b803
+//! Oracle: CPython 3.12.4 / Unicode 15.0.0; source bytes 12583.
+//! Canonical vector payload SHA-256: 2e749da1c00882c78fdd7028a26ac4271d51a85b6a72f796652b6fcdc0cc57e9
 
 #[test]
 fn pinned_python_complete_zero_threshold_annotation_outputs_match() {
@@ -41,12 +41,12 @@ fn pinned_python_complete_zero_threshold_annotation_outputs_match() {
         (
             "snapshot-0226",
             "walks boxes baked baking studies studied stopped stopping plays tying",
-            "w\u{e3}lks box\u{117}\u{1e61} b\u{101}k\u{1d556}\u{1e0b} b\u{101}king st\u{fb}d\u{129}\u{1d556}\u{1e61} st\u{fb}d\u{129}\u{1d556}d stopp\u{1d556}\u{1e0b} stopping pl\u{101}y\u{1e61} t\u{233}ing",
+            "w\u{e3}lks box\u{117}\u{1e61} b\u{101}k\u{1d556}\u{1e0b} b\u{101}king st\u{fb}di\u{1d556}\u{1e61} st\u{fb}di\u{1d556}d stopp\u{1d556}\u{1e0b} stopping pl\u{101}y\u{1e61} t\u{233}ing",
         ),
         (
             "snapshot-0229",
             "ageing singeing tingeing queueing busing singing axes is",
-            "\u{101}g\u{117}ing singeing tingeing q\u{1d566}e\u{16b}eing b\u{fb}sing singing axes i\u{1e61}",
+            "\u{101}g\u{1d556}ing singeing tingeing q\u{1d566}e\u{16b}eing b\u{fb}sing singing axes i\u{1e61}",
         ),
         (
             "snapshot-0232",
@@ -167,27 +167,27 @@ fn pinned_python_complete_zero_threshold_annotation_outputs_match() {
         (
             "context-curated-017",
             "walks boxes baked baking studies studied stopped stopping plays tying WALKED BAKING STuDiED",
-            "w\u{e3}lks box\u{117}\u{1e61} b\u{101}k\u{1d556}\u{1e0b} b\u{101}king st\u{fb}d\u{129}\u{1d556}\u{1e61} st\u{fb}d\u{129}\u{1d556}d stopp\u{1d556}\u{1e0b} stopping pl\u{101}y\u{1e61} t\u{233}ing W\u{c3}LK\u{1d53c}\u{1e0a} B\u{100}KING ST\u{fb}D\u{129}\u{1d53c}D",
+            "w\u{e3}lks box\u{117}\u{1e61} b\u{101}k\u{1d556}\u{1e0b} b\u{101}king st\u{fb}di\u{1d556}\u{1e61} st\u{fb}di\u{1d556}d stopp\u{1d556}\u{1e0b} stopping pl\u{101}y\u{1e61} t\u{233}ing W\u{c3}LK\u{1d53c}\u{1e0a} B\u{100}KING ST\u{fb}Di\u{1d53c}D",
         ),
         (
             "context-curated-018",
             "ageing aging singeing singing tingeing tinging queueing queuing busing bussing axes is",
-            "\u{101}g\u{117}ing \u{101}ging singeing singing tingeing tinging q\u{1d566}e\u{16b}eing q\u{1d566}e\u{16b}ing b\u{fb}sing b\u{fb}ssing axes i\u{1e61}",
+            "\u{101}g\u{1d556}ing \u{101}ging singeing singing tingeing tinging q\u{1d566}e\u{16b}eing q\u{1d566}e\u{16b}ing b\u{fb}sing b\u{fb}ssing axes i\u{1e61}",
         ),
         (
             "context-curated-019",
             "dies dying lies lying ties tying cries crying tries trying copied copying studies studying",
-            "d\u{12b}\u{1d556}\u{1e61} d\u{233}ing l\u{12b}\u{1d556}\u{1e61} l\u{233}ing t\u{12b}\u{1d556}\u{1e61} t\u{233}ing cr\u{12b}\u{1d556}\u{1e61} cr\u{233}ing tr\u{12b}\u{1d556}\u{1e61} tr\u{233}ing cop\u{129}\u{1d556}d cop\u{1e8f}ing st\u{fb}d\u{129}\u{1d556}\u{1e61} st\u{fb}d\u{1e8f}ing",
+            "d\u{12b}\u{1d556}\u{1e61} d\u{233}ing l\u{12b}\u{1d556}\u{1e61} l\u{233}ing t\u{12b}\u{1d556}\u{1e61} t\u{233}ing cr\u{12b}\u{1d556}\u{1e61} cr\u{233}ing tr\u{12b}\u{1d556}\u{1e61} tr\u{233}ing copi\u{1d556}d cop\u{1e8f}ing st\u{fb}di\u{1d556}\u{1e61} st\u{fb}d\u{1e8f}ing",
         ),
         (
             "context-curated-020",
             "hoping hopping planned planning visited visiting preferred preferring travelled traveling",
-            "h\u{14d}ping hopping plann\u{1d556}d planning vi\u{1e61}it\u{117}d vi\u{1e61}iting pre\u{30a}fe\u{30a}rr\u{1d556}d pr\u{117}fe\u{30a}rring trave\u{30a}lled trave\u{30a}ling",
+            "h\u{14d}ping hopping plann\u{1d556}d planning vi\u{1e61}it\u{117}d vi\u{1e61}iting pr\u{117}fe\u{30a}rr\u{1d556}d pr\u{117}fe\u{30a}rring trave\u{30a}lled trave\u{30a}ling",
         ),
         (
             "context-curated-021",
             "buses BUSES BuSeS fixes FIXES glasses heroes potatoes goes does passes washes watches quizzes",
-            "b\u{fb}s\u{117}\u{1e61} B\u{db}S\u{116}\u{1e60} B\u{fb}S\u{117}\u{1e60} fix\u{117}\u{1e61} FIX\u{116}\u{1e60} glass\u{1d556}\u{1e61} h\u{113}r\u{14d}\u{1d556}\u{1e61} po\u{30a}t\u{101}t\u{14d}\u{1d556}\u{1e61} g\u{14d}\u{1d556}\u{1e61} d\u{f4}\u{1d556}\u{1e61} pass\u{117}\u{1e61} w\u{e3}sh\u{117}\u{1e61} w\u{e3}tch\u{117}\u{1e61} [quizzes]",
+            "b\u{fb}s\u{117}\u{1e61} B\u{db}S\u{116}\u{1e60} B\u{fb}S\u{117}\u{1e60} fix\u{117}\u{1e61} FIX\u{116}\u{1e60} gl\u{e0}ss\u{117}\u{1e61} h\u{113}r\u{14d}\u{1d556}\u{1e61} po\u{30a}t\u{101}t\u{14d}\u{1d556}\u{1e61} g\u{14d}\u{1d556}\u{1e61} d\u{f4}\u{1d556}\u{1e61} pass\u{117}\u{1e61} w\u{e3}sh\u{117}\u{1e61} w\u{e3}tch\u{117}\u{1e61} [quizzes]",
         ),
         (
             "context-curated-022",

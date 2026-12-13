@@ -20,9 +20,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from reference import (BASELINE, ROOT, LIB_ROOT, canonical, installed, main_error,
                        no_restore, require, require_baseline, sha256)
 
-SOURCE = ROOT / "tests/fixtures/python-api-v1.json"
-SOURCE_SHA256 = "6b0eebaef3c8f414e1c65a56dd82949a155981cd41d24fb69c9564f54af3f0b1"
-BASELINE_SHA256 = "9891742574b4c3c5ef5e420cb17d380094601803cddfc73e55062b7fccd54f01"
+SOURCE = ROOT / "tests/fixtures/python-api-1.0.0.json"
+SOURCE_SHA256 = "47a1eb728048f79bff852a758448f4b14c70c744216c0216c74d24f5b0ec600b"
+BASELINE_SHA256 = "e483eece73275a41ab3664a43a6e9798305ecab66ef2125235017a08481f5eed"
 P0_IDS = ("snapshot-0217", "snapshot-0220", "snapshot-0235", "snapshot-0241", "snapshot-0250")
 HELPER_TARGET = LIB_ROOT / "src/annotation_vectors.rs"
 PUBLIC_TARGET = LIB_ROOT / "tests/annotation_vectors.rs"
