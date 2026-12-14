@@ -1,6 +1,7 @@
 """Guard archive identities, paths, file modes and pinned notice payloads."""
 from pathlib import Path
 import io
+import json
 import stat
 import struct
 import sys
@@ -72,12 +73,31 @@ class BinaryArchiveGuards(unittest.TestCase):
             package.materials(WINDOWS)
 
     def test_target_specific_license_closure(self):
+        value = package.catalog()
+        self.assertEqual(value["excluded_optional_library_resources"], ["meaning.bin", "categories.bin"])
+        self.assertEqual(value["unresolved_provenance"],
+                         ["Pinned Frequency List source supplies no independent license text"])
         for target in package.SLUGS:
             files = package.materials(target)
             libc = [name for name in files if "libc-0.2.190" in name]
             self.assertEqual(bool(libc), target.startswith("aarch64"))
             self.assertIn("licenses/rust-1.93.1/COPYRIGHT-library.html", files)
-            self.assertIn("licenses/ECDICT/LICENSE", files)
+            self.assertNotIn("licenses/ECDICT/LICENSE", files)
+            self.assertNotIn("sources/UPSTREAM-SOURCES.md", files)
+            cli_sources = json.loads(files["sources/SOURCES.json"])
+            self.assertEqual(set(cli_sources["resources"]), {"lexicon.bin", "frequency.bin"})
+            lib_manifest = json.loads((package.ROOT / "crates/lingose/data/manifest.json").read_bytes())
+            for name in ("lexicon.bin", "frequency.bin"):
+                self.assertEqual(cli_sources["resources"][name]["sha256"], lib_manifest["resources"][name]["sha256"])
+                self.assertEqual(cli_sources["resources"][name]["bytes"], lib_manifest["resources"][name]["bytes"])
+
+    def test_core_only_binary_guard_rejects_leaked_optional_payloads(self):
+        package.native.check_core_only_binary(b"header LNGIDX01 clean")
+        with self.assertRaisesRegex(RuntimeError, "missing core"):
+            package.native.check_core_only_binary(b"no lexicon")
+        for leaked in (b"LNGCAT01", b"LNGMNG01", b"OXFORD_3000", b"COCA_20000"):
+            with self.subTest(leaked=leaked), self.assertRaisesRegex(RuntimeError, "exclude optional"):
+                package.native.check_core_only_binary(b"LNGIDX01 " + leaked)
 
     def test_binary_header_detects_machine_and_rejects_truncation(self):
         data = bytearray(512)

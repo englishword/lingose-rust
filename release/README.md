@@ -66,5 +66,7 @@ Rust/Cargo 1.85 or newer can install the CLI with
 
 Project license: LICENSE (CC BY 4.0). Read SOURCES.md and the included source,
 Unicode, Rust standard-library and per-crate notices. Third-party works retain
-their own licenses. The preserved Frequency List/category provenance gaps are
-listed in SOURCES.md; inclusion of notices is not a new permission grant.
+their own licenses. This CLI binary excludes the library's optional `categories`
+(`kind`) and `meaning` (`ECDICT`) datasets. The remaining Frequency List
+provenance gap is listed in SOURCES.md; inclusion of notices is not a new
+permission grant.

@@ -139,6 +139,118 @@ def decode(data, *, kind=None, versions=None):
     return entries, categories, frequency
 
 
+def _check_companion_header(data, *, magic, versions):
+    require(isinstance(data, (bytes, bytearray, memoryview)), "Image must be bytes")
+    data = bytes(data)
+    require(len(data) >= 112, "Truncated companion header")
+    require(data[:8] == magic, "Invalid companion magic")
+    (version, string_count, entry_count, label_count, member_count, frequency_count,
+     pool_bytes, lexicon_schema, frequency_schema, algorithm) = struct.unpack_from("<10I", data, 8)
+    require((version, lexicon_schema, frequency_schema, algorithm) == SUPPORTED,
+            "Unsupported companion format/schema/algorithm version")
+    if versions is not None:
+        if isinstance(versions, dict):
+            versions = (versions.get("lexicon_data_version"), versions.get("frequency_data_version"))
+        require(isinstance(versions, (tuple, list)) and len(versions) == 2,
+                "Expected two data versions")
+        require(all(isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value)
+                    for value in versions), "Expected hexadecimal data versions")
+        require(data[48:80].hex() == versions[0] and data[80:112].hex() == versions[1],
+                "Incompatible companion source data version")
+    return data, (string_count, entry_count, label_count, member_count, frequency_count, pool_bytes)
+
+
+def _decode_string_pool(data, string_count, pool_start, pool_bytes):
+    offsets = struct.unpack_from(f"<{string_count + 1}I", data, 112)
+    require(offsets[0] == 0 and offsets[-1] == pool_bytes, "Invalid string pool boundary")
+    require(all(left <= right <= pool_bytes for left, right in zip(offsets, offsets[1:])),
+            "String pool offsets are not monotonic or in bounds")
+    strings = []
+    previous = None
+    for begin, end in zip(offsets, offsets[1:]):
+        raw = data[pool_start + begin:pool_start + end]
+        require(previous is None or previous < raw, "Strings are not unique UTF-8 byte sorted")
+        try:
+            strings.append(raw.decode("utf-8", errors="strict"))
+        except UnicodeDecodeError as error:
+            raise ReferenceError("Invalid UTF-8 in string pool") from error
+        previous = raw
+    return strings
+
+
+def decode_meaning(data, *, entry_count=None, versions=None):
+    """Decode a companion LNGMNG01 v1 meaning image."""
+    data, (string_count, count, label_count, member_count, frequency_count, pool_bytes) = _check_companion_header(
+        data, magic=b"LNGMNG01", versions=versions
+    )
+    require(label_count == member_count == frequency_count == 0,
+            "Meaning resource contains non-meaning sections")
+    if entry_count is not None:
+        require(count == entry_count, "Meaning entry count differs from core lexicon")
+    row_start = 112 + (string_count + 1) * 4
+    pool_start = row_start + count * 8
+    require(pool_start + pool_bytes == len(data), "Invalid meaning section lengths")
+    strings = _decode_string_pool(data, string_count, pool_start, pool_bytes)
+
+    def optional_text(identifier):
+        if identifier == NULL:
+            return None
+        require(identifier < string_count, "Meaning string ID out of bounds")
+        return strings[identifier]
+
+    meanings = []
+    for index in range(count):
+        en_id, zh_id = struct.unpack_from("<2I", data, row_start + index * 8)
+        meanings.append((optional_text(en_id), optional_text(zh_id)))
+    return meanings
+
+
+def decode_categories(data, *, entries=None, versions=None):
+    """Decode a companion LNGCAT01 v1 category image."""
+    data, (string_count, count, label_count, member_count, frequency_count, pool_bytes) = _check_companion_header(
+        data, magic=b"LNGCAT01", versions=versions
+    )
+    require(frequency_count == 0, "Category resource contains frequency section")
+    require(label_count <= 32, "Category bitmap exceeds 32 labels")
+    if entries is not None:
+        require(count == len(entries), "Category entry count differs from core lexicon")
+    bits_start = 112 + (string_count + 1) * 4
+    label_start = bits_start + count * 4
+    member_start = label_start + label_count * 12
+    pool_start = member_start + member_count * 4
+    require(pool_start + pool_bytes == len(data), "Invalid category section lengths")
+    strings = _decode_string_pool(data, string_count, pool_start, pool_bytes)
+    entry_bits = list(struct.unpack_from(f"<{count}I", data, bits_start))
+    valid_bits = (1 << label_count) - 1
+    require(all((bits & ~valid_bits) == 0 for bits in entry_bits), "Unregistered category bitmap bit")
+
+    categories = []
+    reconstructed_bits = [0] * count
+    seen_labels = set()
+    next_member = 0
+    for ordinal in range(label_count):
+        label_id, begin, length = struct.unpack_from("<3I", data, label_start + ordinal * 12)
+        require(label_id < string_count, "Category label string ID out of bounds")
+        label = strings[label_id]
+        require(label != "" and "\x00" not in label and label not in seen_labels,
+                "Empty, invalid or duplicate classification label")
+        require(begin == next_member and length <= member_count - begin,
+                "Category member ranges overlap, have gaps or exceed section")
+        seen_labels.add(label)
+        next_member += length
+        positions = struct.unpack_from(f"<{length}I", data, member_start + begin * 4)
+        require(all(position < count for position in positions), "Category entry ID out of bounds")
+        require(len(set(positions)) == length, "Duplicate category member")
+        words = []
+        for position in positions:
+            reconstructed_bits[position] |= 1 << ordinal
+            words.append(entries[position][0] if entries is not None else position)
+        categories.append((label, words))
+    require(next_member == member_count, "Unreferenced category member records")
+    require(entry_bits == reconstructed_bits, "Category member lists and entry bitmaps disagree")
+    return entry_bits, categories
+
+
 def _unique_object(pairs):
     result = {}
     for key, value in pairs:
@@ -258,21 +370,32 @@ def verify(directory):
     require(tuple(manifest.get(key) for key in ("lexicon_data_version", "frequency_data_version")) == versions,
             "Manifest source data versions differ")
     require(manifest.get("runtime_data_version") == info["data_version"], "Manifest runtime_data_version differs")
-    require(set(manifest.get("resources", {})) == {"lexicon.bin", "frequency.bin"}, "Unexpected resource inventory")
-    images = []
-    for name, kind in (("lexicon.bin", "lexicon"), ("frequency.bin", "frequency")):
-        path = directory / "data" / name
+    require(set(manifest.get("resources", {})) == {"lexicon.bin", "meaning.bin", "categories.bin", "frequency.bin"},
+            "Unexpected resource inventory")
+
+    def check_counts(name, raw):
         identity = manifest["resources"][name]
-        _identity(path, identity)
-        raw = path.read_bytes()
-        result = decode(raw, kind=kind, versions=versions)
         header = struct.unpack_from("<10I", raw, 8)
         actual = dict(zip(("strings", "entries", "labels", "members", "frequency_words", "pool_bytes"), header[1:7]))
         require(all(type(identity.get(key)) is int and identity[key] == value for key, value in actual.items()),
                 f"Manifest resource counts differ: {name}")
-        images.append(result)
-    entries, categories, _ = images[0]
-    frequency = images[1][2]
+
+    raw_files = {}
+    for name in ("lexicon.bin", "meaning.bin", "categories.bin", "frequency.bin"):
+        path = directory / "data" / name
+        _identity(path, manifest["resources"][name])
+        raw = path.read_bytes()
+        check_counts(name, raw)
+        raw_files[name] = raw
+
+    core_entries, core_categories, _ = decode(raw_files["lexicon.bin"], kind="lexicon", versions=versions)
+    require(core_categories == [] and all(row[6] is None and row[7] is None and row[8] == 0 for row in core_entries),
+            "Core lexicon.bin must exclude meanings and categories")
+    meanings = decode_meaning(raw_files["meaning.bin"], entry_count=len(core_entries), versions=versions)
+    entry_bits, categories = decode_categories(raw_files["categories.bin"], entries=core_entries, versions=versions)
+    entries = [row[:6] + [en, zh, bits, row[9]]
+               for row, (en, zh), bits in zip(core_entries, meanings, entry_bits)]
+    frequency = decode(raw_files["frequency.bin"], kind="frequency", versions=versions)[2]
     require(manifest.get("category_lengths") == {label: len(words) for label, words in categories},
             "Manifest category lengths differ")
     require(manifest.get("annotation_states") == dict(Counter(str(row[9]) for row in entries)),
@@ -303,7 +426,7 @@ def check_metadata(directory, manifest, baseline):
     def identical(actual, expected, message):
         require(canonical(actual) == canonical(expected), message)
 
-    for key, expected in (("exporter_version", 2), ("max_skip_top", 5062),
+    for key, expected in (("exporter_version", 3), ("max_skip_top", 5062),
                           ("null_string_id", NULL), ("reference_version", REFERENCE_VERSION)):
         identical(manifest.get(key), expected, f"Manifest metadata differs: {key}")
     input_identities = {
@@ -330,17 +453,25 @@ def check_metadata(directory, manifest, baseline):
     _identity(directory / "data/UPSTREAM-SOURCES.md", baseline["fingerprints"]["licenses"]["SOURCES.md"])
     _identity(ROOT / "LICENSE", baseline["fingerprints"]["licenses"]["LICENSE"])
     resource_sources = sources.get("resources", {})
-    require(set(resource_sources) == {"lexicon.bin", "frequency.bin"}, "Source resource inventory differs")
-    for name in ("lexicon", "frequency"):
+    require(set(resource_sources) == {"lexicon.bin", "meaning.bin", "categories.bin", "frequency.bin"},
+            "Source resource inventory differs")
+    for name in ("lexicon", "meaning", "categories", "frequency"):
         identical(resource_sources[name + ".bin"].get("source_identity"),
                   input_identities["resources"]["runtime.sqlite"], f"Source resource identity differs: {name}")
-    lexicon = resource_sources["lexicon.bin"]
-    identical(lexicon.get("runtime_info"), baseline["runtime"]["runtime_info"],
-              "Source runtime_info metadata differs")
-    require(set(lexicon.get("fields", {})) == {"ipa", "ips/ism/root_lemma", "ipsm", "meaning_en", "meaning_zh", "categories"},
-            "Source field attribution inventory differs")
-    require(all(isinstance(value, str) and value for value in lexicon["fields"].values()),
-            "Missing source field attribution")
+    for name, expected_fields in (("lexicon.bin", {"ipa", "ips/ism/root_lemma", "ipsm"}),
+                                  ("meaning.bin", {"meaning_en", "meaning_zh"}),
+                                  ("categories.bin", {"categories"})):
+        resource = resource_sources[name]
+        identical(resource.get("runtime_info"), baseline["runtime"]["runtime_info"],
+                  f"Source runtime_info metadata differs: {name}")
+        require(set(resource.get("fields", {})) == expected_fields,
+                f"Source field attribution inventory differs: {name}")
+        require(all(isinstance(value, str) and value for value in resource["fields"].values()),
+                f"Missing source field attribution: {name}")
+        require(isinstance(resource.get("feature_scope"), str) and resource["feature_scope"],
+                f"Missing feature_scope: {name}")
+    require(isinstance(resource_sources["frequency.bin"].get("feature_scope"), str)
+            and resource_sources["frequency.bin"]["feature_scope"], "Missing feature_scope: frequency.bin")
     info = baseline["runtime"]["runtime_info"]
     identical(resource_sources["frequency.bin"].get("metadata"),
               {"frequency_data_version": info["frequency_data_version"], "frequency_max_rank": info["frequency_max_rank"]},
@@ -367,25 +498,37 @@ def check_metadata(directory, manifest, baseline):
     no_absolute_paths(sources)
     no_absolute_paths(manifest)
 
-    expected = {"FORMAT_VERSION": ("u32", 1), "LEXICON_SCHEMA_VERSION": ("u32", 1),
-                "FREQUENCY_SCHEMA_VERSION": ("u32", 1), "IPSM_ALGORITHM_VERSION": ("u32", 1),
-                "MAX_SKIP_TOP": ("u32", 5062)}
+    expected = {"FORMAT_VERSION": (None, "u32", 1), "LEXICON_SCHEMA_VERSION": (None, "u32", 1),
+                "FREQUENCY_SCHEMA_VERSION": (None, "u32", 1), "IPSM_ALGORITHM_VERSION": (None, "u32", 1),
+                "MAX_SKIP_TOP": (None, "u32", 5062)}
     for prefix in ("LEXICON", "FREQUENCY"):
-        expected[prefix + "_DATA_VERSION"] = ("&str", manifest[prefix.lower() + "_data_version"])
+        expected[prefix + "_DATA_VERSION"] = (None, "&str", manifest[prefix.lower() + "_data_version"])
         identity = manifest["resources"][prefix.lower() + ".bin"]
-        expected[prefix + "_SHA256"] = ("&str", identity["sha256"])
+        expected[prefix + "_SHA256"] = (None, "&str", identity["sha256"])
         for key in ("bytes", "strings", "entries", "labels", "members", "frequency_words", "pool_bytes"):
-            expected[prefix + "_" + key.upper()] = ("usize", identity[key])
+            expected[prefix + "_" + key.upper()] = (None, "usize", identity[key])
+    meaning_id = manifest["resources"]["meaning.bin"]
+    expected["MEANING_SHA256"] = ("meaning", "&str", meaning_id["sha256"])
+    for key in ("bytes", "strings", "entries", "pool_bytes"):
+        expected["MEANING_" + key.upper()] = ("meaning", "usize", meaning_id[key])
+    cat_id = manifest["resources"]["categories.bin"]
+    expected["CATEGORIES_SHA256"] = ("categories", "&str", cat_id["sha256"])
+    for key in ("bytes", "strings", "entries", "labels", "members", "pool_bytes"):
+        expected["CATEGORIES_" + key.upper()] = ("categories", "usize", cat_id[key])
     constants = {}
     declarations = "\n".join(line for line in (directory / "src/data_meta.rs").read_text(encoding="utf-8").splitlines()
                              if line.strip() and not line.lstrip().startswith("//")).split(";")
     require(declarations[-1].strip() == "", "Generated Rust metadata lacks final semicolon")
     for declaration in declarations[:-1]:
-        match = re.fullmatch(r'\s*pub\(crate\)\s+const\s+([A-Z0-9_]+)\s*:\s*(u32|usize|&str)\s*=\s*([0-9]+|"[0-9a-f]+")\s*', declaration)
+        match = re.fullmatch(
+            r'\s*(?:#\[cfg\(feature\s*=\s*"([a-z]+)"\)\]\s*)?'
+            r'pub\(crate\)\s+const\s+([A-Z0-9_]+)\s*:\s*(u32|usize|&str)\s*=\s*([0-9]+|"[0-9a-f]+")\s*',
+            declaration,
+        )
         require(match is not None, "Unexpected generated Rust metadata syntax")
-        name, kind, value = match.groups()
+        feature, name, kind, value = match.groups()
         require(name not in constants, "Duplicate generated Rust metadata constant")
-        constants[name] = (kind, json.loads(value))
+        constants[name] = (feature, kind, json.loads(value))
     identical(constants, expected, "Generated Rust expected identities differ")
 
 

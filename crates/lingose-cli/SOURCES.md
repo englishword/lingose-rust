@@ -2,16 +2,19 @@
 
 Original Lingose data and notation by **ZHAN Xianjue**, [lingose.com](https://lingose.com/), licensed under [CC BY 4.0](LICENSE).
 
-## Sources
+## Sources bundled in `lingose-cli`
+
+`lingose-cli` depends on `lingose` with `default-features = false` (core lexicon
+only). The CLI executable bundles only the core pronunciation, morphology,
+root-lemma and frequency resources below; it physically excludes the library's
+optional `categories` (`kind` external vocabulary lists) and `meaning` (`ECDICT`)
+datasets.
 
 | Data | Source |
 | --- | --- |
 | `IPA` | Generated using [Phonemizer](https://github.com/bootphon/phonemizer) and [eSpeak NG](https://github.com/espeak-ng/espeak-ng). |
-| `IPS`, `ISM`, `rank`, `root_lemma` | Original Lingose data. |
+| `IPS`, `ISM`, `root_lemma` | Original Lingose data. |
 | `IPSM` | Derived from IPS and ISM using Lingose notation. |
-| `kind` | Primarily original Lingose data; some labels were rebuilt with reference to external vocabulary lists. |
-| `meaning_en` | Adapted from [ECDICT](https://github.com/skywind3000/ECDICT) with extensive rewriting. |
-| `meaning_zh` | Translated from the English meanings. |
 | Frequency data | [Frequency List](https://frequencylist.com/) by Fabien Snauwaert. |
 
 Verified local tool versions: **Phonemizer 3.3.0**, **eSpeak NG 1.52.0**.
@@ -20,14 +23,15 @@ Verified local tool versions: **Phonemizer 3.3.0**, **eSpeak NG 1.52.0**.
 
 - **Phonemizer:** Mathieu Bernard and Hadrien Titeux, [JOSS 6(68), 3958 (2021)](https://doi.org/10.21105/joss.03958). [Software license](https://github.com/bootphon/phonemizer#licence).
 - **eSpeak NG:** the eSpeak NG contributors, based on Jonathan Duddington's eSpeak. [Software license](https://github.com/espeak-ng/espeak-ng/blob/master/COPYING).
-- **ECDICT:** Copyright (c) 2025 Linwei. [MIT license](https://github.com/skywind3000/ECDICT/blob/master/LICENSE).
 
 Third-party works retain their own licenses.
 
 ## CLI software dependencies
 
-The CLI calls `lingose` **1.0.0**, which owns all bundled data, Unicode tables,
-queries and annotation. Retain the
+The CLI calls `lingose` **1.0.0** with `default-features = false`, which owns the
+bundled core lexicon (`data/lexicon.bin`), frequency index (`data/frequency.bin`),
+Unicode tables, queries and annotation, while excluding `data/meaning.bin` and
+`data/categories.bin`. Retain the
 [library's data and software notices](https://github.com/englishword/lingose-rust/blob/main/crates/lingose/SOURCES.md),
 including the Frequency List credit to **Fabien Snauwaert** and the recorded lack
 of a separate Frequency List license text. The project CC BY 4.0 declaration

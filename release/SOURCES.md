@@ -3,39 +3,45 @@
 Original Lingose data and notation by **ZHAN Xianjue (詹先觉)**,
 https://lingose.com/, licensed under [CC BY 4.0](LICENSE).
 
-The original pinned [upstream notice](sources/UPSTREAM-SOURCES.md), its
-[license](sources/LICENSE) and [source record](sources/SOURCES.json) are preserved
-byte-for-byte. They credit Phonemizer 3.3.0, eSpeak NG 1.52.0, ECDICT, and
-**Frequency List by Fabien Snauwaert**, https://frequencylist.com/.
+The bundled [CLI data-source record](sources/SOURCES.json) and
+[data license](sources/LICENSE) document the exact datasets compiled into this
+executable. `lingose-cli` builds the `lingose` library with
+`default-features = false`, so this binary includes **only** the core
+pronunciation/morphology/root-lemma lexicon (`lexicon.bin`) and frequency index
+(`frequency.bin`); it physically excludes the library's optional `categories`
+(`kind` external vocabulary lists) and `meaning` (`ECDICT`) datasets.
 Phonemizer/eSpeak executables and the Python source/review databases are not
 distributed with these binaries.
 
 ## Data and Unicode
 
-- IPA was generated with Phonemizer/eSpeak NG; IPS, ISM and root-lemma data are
-  original Lingose work, and IPSM derives from the selected IPS/ISM.
-- English meanings adapt ECDICT with extensive rewriting; Chinese meanings are
-  translated from the English meanings. The supplemental full
-  [ECDICT MIT license](licenses/ECDICT/LICENSE) preserves Copyright (c) 2025 Linwei.
-  Its separately recorded source commit is the license snapshot, not proof of
-  the original dictionary snapshot's revision.
+- `IPA` was generated with Phonemizer 3.3.0 (Mathieu Bernard and Hadrien Titeux,
+  JOSS 6(68), 3958 (2021), https://github.com/bootphon/phonemizer#licence) and
+  eSpeak NG 1.52.0 (the eSpeak NG contributors, based on Jonathan Duddington's
+  eSpeak, https://github.com/espeak-ng/espeak-ng/blob/master/COPYING). Their
+  executables and source databases are not bundled.
+- `IPS`, `ISM` and `root_lemma` are original Lingose work (CC BY 4.0); `IPSM`
+  derives from the selected `IPS` and `ISM`.
+- Optional library `meaning` (`ECDICT`) and `categories` (`kind`) datasets are
+  not compiled into or distributed with this CLI binary.
 - Unicode-derived tables retain [Unicode License V3](licenses/unicode/LICENSE.txt)
   and Copyright © 1991-2026 Unicode, Inc.
-- The fixed reference supplies no separate Frequency List license text. Some
-  external category lists lack per-label source/license records. These remain
-  unresolved provenance gaps; Lingose's CC BY 4.0 does not relicense third-party
-  material or resolve them. Formal publication requires the separate release
-  preflight to review their disposition.
+- Frequency data credits **Frequency List by Fabien Snauwaert**,
+  https://frequencylist.com/. The fixed reference supplies no separate
+  Frequency List license text; this provenance gap remains recorded pending
+  replacement with a permissively licensed frequency dataset. Lingose's
+  CC BY 4.0 does not relicense third-party material or resolve this gap.
 
 ## Software
 
-The binary calls the Lingose 1.0.0 library. Its enabled Cargo dependency graph
-and exact versions, features, registry checksums, license fields and full license
-file paths are recorded in manifest.json. Each dependency keeps its own
-copyright notice and license text under `licenses/crates/NAME-VERSION/`.
-Dual-license notices are preserved together, without replacing distinct authors
-with one generic MIT license. Build-only `version_check` is included in the
-inventory; that does not assert its code is linked into the runtime.
+The binary calls the Lingose 1.0.0 library (`default-features = false`). Its
+enabled Cargo dependency graph and exact versions, features, registry checksums,
+license fields and full license file paths are recorded in manifest.json. Each
+dependency keeps its own copyright notice and license text under
+`licenses/crates/NAME-VERSION/`. Dual-license notices are preserved together,
+without replacing distinct authors with one generic MIT license. Build-only
+`version_check` is included in the inventory; that does not assert its code is
+linked into the runtime.
 
 The Rust 1.93.1 distribution's full
 [standard-library copyright/license aggregate](licenses/rust-1.93.1/COPYRIGHT-library.html)

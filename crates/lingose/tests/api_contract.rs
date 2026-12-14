@@ -15,16 +15,18 @@ fn public_signatures_own_results_and_support_all_annotation_thresholds() {
         lingose::ipsm,
         lingose::IPSM,
     ];
-    let optional: [OptionalFieldQuery; 4] = [
-        lingose::ism,
-        lingose::ISM,
-        lingose::root_lemma,
-        lingose::meaning,
-    ];
+    let optional: [OptionalFieldQuery; 3] = [lingose::ism, lingose::ISM, lingose::root_lemma];
+    #[cfg(feature = "meaning")]
+    let meaning_default: OptionalFieldQuery = lingose::meaning;
+    #[cfg(feature = "meaning")]
     let meaning: fn(&str, &str) -> Result<Option<String>> = lingose::meaning_with_lang;
+    #[cfg(feature = "categories")]
     let kind: fn(&str) -> Result<bool> = lingose::kind;
+    #[cfg(feature = "categories")]
     let kind_with_label: fn(&str, &str) -> Result<bool> = lingose::kind_with_label;
+    #[cfg(feature = "categories")]
     let word_lists: [fn() -> Result<Vec<String>>; 2] = [lingose::kind_list, lingose::labels];
+    #[cfg(feature = "categories")]
     let kind_list: fn(&str) -> Result<Vec<String>> = lingose::kind_list_with_label;
     let annotate: fn(&str) -> Result<String> = lingose::annotate_ips;
     let annotate_skip: fn(&str, i64) -> Result<String> = lingose::annotate_ips_skip;
@@ -36,15 +38,25 @@ fn public_signatures_own_results_and_support_all_annotation_thresholds() {
         for query in optional {
             assert!(query(word).is_ok());
         }
-        assert!(meaning(word, "en").is_ok());
-        assert!(meaning(word, "zh").is_ok());
-        assert!(kind(word).is_ok());
-        assert!(kind_with_label(word, "CET4").is_ok());
+        #[cfg(feature = "meaning")]
+        {
+            assert!(meaning_default(word).is_ok());
+            assert!(meaning(word, "en").is_ok());
+            assert!(meaning(word, "zh").is_ok());
+        }
+        #[cfg(feature = "categories")]
+        {
+            assert!(kind(word).is_ok());
+            assert!(kind_with_label(word, "CET4").is_ok());
+        }
     }
-    for query in word_lists {
-        assert!(query().is_ok());
+    #[cfg(feature = "categories")]
+    {
+        for query in word_lists {
+            assert!(query().is_ok());
+        }
+        assert!(kind_list("CET4").is_ok());
     }
-    assert!(kind_list("CET4").is_ok());
     for text in ["", "中文 123 e\u{0301}", "Abandon the book."] {
         assert!(annotate(text).is_ok());
         assert!(annotate_skip(text, 0).is_ok());
@@ -118,10 +130,16 @@ fn every_word_entry_point_rejects_invalid_content() {
     assert_invalid_word(lingose::ipsm);
     assert_invalid_word(lingose::IPSM);
     assert_invalid_word(lingose::root_lemma);
-    assert_invalid_word(lingose::meaning);
-    assert_invalid_word(|word| lingose::meaning_with_lang(word, "zh"));
-    assert_invalid_word(lingose::kind);
-    assert_invalid_word(|word| lingose::kind_with_label(word, "CET4"));
+    #[cfg(feature = "meaning")]
+    {
+        assert_invalid_word(lingose::meaning);
+        assert_invalid_word(|word| lingose::meaning_with_lang(word, "zh"));
+    }
+    #[cfg(feature = "categories")]
+    {
+        assert_invalid_word(lingose::kind);
+        assert_invalid_word(|word| lingose::kind_with_label(word, "CET4"));
+    }
 }
 
 #[test]
@@ -159,57 +177,64 @@ fn word_boundaries_match_python_whitespace_without_normalizing_text() {
     }
 }
 
+#[cfg(any(feature = "meaning", feature = "categories"))]
 #[test]
 fn word_validation_precedes_language_and_label_processing() {
-    assert!(matches!(
-        lingose::meaning_with_lang(" apple", "ZH"),
-        Err(Error::InvalidArgument {
-            parameter: "word",
-            ..
-        })
-    ));
-    for lang in ["", "EN", "ZH", " en", "zh ", "fr", "en\0"] {
+    #[cfg(feature = "meaning")]
+    {
         assert!(matches!(
-            lingose::meaning_with_lang("zzzzunknownword", lang),
+            lingose::meaning_with_lang(" apple", "ZH"),
             Err(Error::InvalidArgument {
-                parameter: "lang",
+                parameter: "word",
                 ..
             })
         ));
-    }
-    assert!(matches!(
-        lingose::kind_with_label(" apple", "not-a-label"),
-        Err(Error::InvalidArgument {
-            parameter: "word",
-            ..
-        })
-    ));
-    for label in [
-        "",
-        "not-a-label",
-        "cet4",
-        "CET4 ",
-        " CET4",
-        "CET4\0",
-        "COLLINS",
-        "Band",
-    ] {
-        for word in ["apple", "unknownwordzz"] {
+        for lang in ["", "EN", "ZH", " en", "zh ", "fr", "en\0"] {
             assert!(matches!(
-                lingose::kind_with_label(word, label),
+                lingose::meaning_with_lang("zzzzunknownword", lang),
+                Err(Error::InvalidArgument {
+                    parameter: "lang",
+                    ..
+                })
+            ));
+        }
+    }
+    #[cfg(feature = "categories")]
+    {
+        assert!(matches!(
+            lingose::kind_with_label(" apple", "not-a-label"),
+            Err(Error::InvalidArgument {
+                parameter: "word",
+                ..
+            })
+        ));
+        for label in [
+            "",
+            "not-a-label",
+            "cet4",
+            "CET4 ",
+            " CET4",
+            "CET4\0",
+            "COLLINS",
+            "Band",
+        ] {
+            for word in ["apple", "unknownwordzz"] {
+                assert!(matches!(
+                    lingose::kind_with_label(word, label),
+                    Err(Error::InvalidArgument {
+                        parameter: "label",
+                        ..
+                    })
+                ));
+            }
+            assert!(matches!(
+                lingose::kind_list_with_label(label),
                 Err(Error::InvalidArgument {
                     parameter: "label",
                     ..
                 })
             ));
         }
-        assert!(matches!(
-            lingose::kind_list_with_label(label),
-            Err(Error::InvalidArgument {
-                parameter: "label",
-                ..
-            })
-        ));
     }
 }
 
@@ -248,15 +273,19 @@ fn default_functions_and_case_aliases_share_their_entry_points() {
     assert_eq!(lingose::ips("apple"), lingose::IPS("apple"));
     assert_eq!(lingose::ism("apple"), lingose::ISM("apple"));
     assert_eq!(lingose::ipsm("apple"), lingose::IPSM("apple"));
+    #[cfg(feature = "meaning")]
     assert_eq!(
         lingose::meaning("apple"),
         lingose::meaning_with_lang("apple", "en")
     );
-    assert_eq!(
-        lingose::kind("apple"),
-        lingose::kind_with_label("apple", "CET4")
-    );
-    assert_eq!(lingose::kind_list(), lingose::kind_list_with_label("CET4"));
+    #[cfg(feature = "categories")]
+    {
+        assert_eq!(
+            lingose::kind("apple"),
+            lingose::kind_with_label("apple", "CET4")
+        );
+        assert_eq!(lingose::kind_list(), lingose::kind_list_with_label("CET4"));
+    }
     assert_eq!(
         lingose::annotate_ips("apple"),
         lingose::annotate_ips_skip("apple", 0)
@@ -274,13 +303,17 @@ fn simple_queries_return_empty_unknowns_and_independent_owned_values() {
     for query in [lingose::ipa, lingose::IPS, lingose::ipsm] {
         assert_eq!(query("unknownwordzz").unwrap(), Vec::<String>::new());
     }
-    for query in [lingose::ism, lingose::root_lemma, lingose::meaning] {
+    for query in [lingose::ism, lingose::root_lemma] {
         assert_eq!(query("unknownwordzz").unwrap(), None);
     }
-    assert_eq!(
-        lingose::meaning_with_lang("unknownwordzz", "zh").unwrap(),
-        None
-    );
+    #[cfg(feature = "meaning")]
+    {
+        assert_eq!(lingose::meaning("unknownwordzz").unwrap(), None);
+        assert_eq!(
+            lingose::meaning_with_lang("unknownwordzz", "zh").unwrap(),
+            None
+        );
+    }
     let input = String::from("apple");
     let mut result = lingose::IPA(&input).unwrap();
     let saved = result.clone();
@@ -288,10 +321,13 @@ fn simple_queries_return_empty_unknowns_and_independent_owned_values() {
     result[0].clear();
     result.push("caller owned".into());
     assert_eq!(lingose::IPA("apple").unwrap(), saved);
-    let mut meaning = lingose::meaning("apple").unwrap().unwrap();
-    let saved = meaning.clone();
-    meaning.clear();
-    assert_eq!(lingose::meaning("apple").unwrap(), Some(saved));
+    #[cfg(feature = "meaning")]
+    {
+        let mut meaning = lingose::meaning("apple").unwrap().unwrap();
+        let saved = meaning.clone();
+        meaning.clear();
+        assert_eq!(lingose::meaning("apple").unwrap(), Some(saved));
+    }
 }
 
 #[test]
@@ -305,7 +341,9 @@ fn concurrent_public_queries_return_identical_results() {
                     lingose::ism("running"),
                     lingose::IPSM("running"),
                     lingose::root_lemma("running"),
+                    #[cfg(feature = "meaning")]
                     lingose::meaning("apple"),
+                    #[cfg(feature = "meaning")]
                     lingose::meaning_with_lang("apple", "zh"),
                 )
             })
@@ -318,6 +356,7 @@ fn concurrent_public_queries_return_identical_results() {
     assert!(results.iter().all(|result| result == &results[0]));
 }
 
+#[cfg(feature = "categories")]
 #[test]
 fn category_results_are_owned_and_safe_for_concurrent_callers() {
     let label = String::from("CET4");

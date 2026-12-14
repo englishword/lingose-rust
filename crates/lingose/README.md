@@ -43,12 +43,15 @@ let _: fn(&str, i64) -> lingose::Result<String> = lingose::annotate_ips_with_ski
 ```
 
 All word queries, category lists and plain-text IPS annotation are implemented.
-The checkout embeds **50,335 word entries**, **24 categories** and a frequency
-index with **10,620 word keys**. All required lexicon data is bundled, cargo
-dependencies must be available before an offline build.
+The default build (`meaning` and `categories` features enabled) embeds **50,335
+word entries**, **24 categories** and a frequency index with **10,620 word keys**.
+With `default-features = false`, only the core pronunciation/morphology/root-lemma
+lexicon and frequency index are embedded (omitting `meaning.bin` and
+`categories.bin`). All required lexicon data is bundled; Cargo dependencies must
+be available before an offline build.
 
-The two resources are validated and indexed once on first use, then shared
-across calls and threads.
+Resources are validated and indexed lazily on first use, then shared across
+calls and threads.
 
 IPA is phonetic transcription; IPS marks pronunciation on the spelling; ISM
 divides a word into morphemes; IPSM combines IPS with ISM. Learn more at

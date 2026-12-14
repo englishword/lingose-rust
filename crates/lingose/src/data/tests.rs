@@ -186,7 +186,7 @@ fn lexicon_fixture(fixture: Fixture) -> super::Lexicon {
     let words = (0..image.counts().entries)
         .map(|index| (image.word(index), index))
         .collect();
-    super::Lexicon { image, words }
+    super::Lexicon::from_inline(image, words)
 }
 
 fn frequency_fixture(fixture: Fixture) -> super::Frequency {
@@ -207,6 +207,7 @@ fn frequency_matching_rejects_non_ascii_keys_without_corrupting_the_wire_parser(
     ));
 }
 
+#[cfg(feature = "categories")]
 #[path = "category_tests.rs"]
 mod category_tests;
 
@@ -219,6 +220,7 @@ mod annotation_context_vectors;
 #[path = "annotation_frequency_vectors.rs"]
 mod annotation_frequency_vectors;
 
+#[cfg(all(feature = "meaning", feature = "categories"))]
 #[path = "p41_query_fixture_tests.rs"]
 mod p41_query_fixture_tests;
 

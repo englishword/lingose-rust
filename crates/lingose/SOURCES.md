@@ -4,15 +4,15 @@ Original Lingose data and notation by **ZHAN Xianjue**, [lingose.com](https://li
 
 ## Sources
 
-| Data | Source |
-| --- | --- |
-| `IPA` | Generated using [Phonemizer](https://github.com/bootphon/phonemizer) and [eSpeak NG](https://github.com/espeak-ng/espeak-ng). |
-| `IPS`, `ISM`, `rank`, `root_lemma` | Original Lingose data. |
-| `IPSM` | Derived from IPS and ISM using Lingose notation. |
-| `kind` | Primarily original Lingose data; some labels were rebuilt with reference to external vocabulary lists. |
-| `meaning_en` | Adapted from [ECDICT](https://github.com/skywind3000/ECDICT) with extensive rewriting. |
-| `meaning_zh` | Translated from the English meanings. |
-| Frequency data | [Frequency List](https://frequencylist.com/) by Fabien Snauwaert. |
+| Data | Feature scope | Source |
+| --- | --- | --- |
+| `IPA` | Core (bundled in library & `lingose-cli`) | Generated using [Phonemizer](https://github.com/bootphon/phonemizer) and [eSpeak NG](https://github.com/espeak-ng/espeak-ng). |
+| `IPS`, `ISM`, `rank`, `root_lemma` | Core (bundled in library & `lingose-cli`) | Original Lingose data. |
+| `IPSM` | Core (bundled in library & `lingose-cli`) | Derived from IPS and ISM using Lingose notation. |
+| Frequency data | Core (bundled in library & `lingose-cli`) | [Frequency List](https://frequencylist.com/) by Fabien Snauwaert. |
+| `meaning_en` | Optional `meaning` feature (default in library; excluded from `lingose-cli`) | Adapted from [ECDICT](https://github.com/skywind3000/ECDICT) with extensive rewriting. |
+| `meaning_zh` | Optional `meaning` feature (default in library; excluded from `lingose-cli`) | Translated from the English meanings. |
+| `kind` | Optional `categories` feature (default in library; excluded from `lingose-cli`) | Primarily original Lingose data; some labels were rebuilt with reference to external vocabulary lists. |
 
 Verified local tool versions: **Phonemizer 3.3.0**, **eSpeak NG 1.52.0**.
 
@@ -33,9 +33,12 @@ databases are not required at runtime. No Python review/source database is shipp
 
 The fixed source record names Frequency List by **Fabien Snauwaert** but does not
 provide a separate Frequency List license text. This provenance gap remains
-recorded; some external category lists also lack per-label source/license
-records. Lingose's CC BY 4.0 declaration does not relicense third-party material
-or resolve these gaps.
+recorded; some external category lists in the optional `categories` feature
+(`data/categories.bin`) also lack per-label source/license records. `lingose-cli`
+builds `lingose` with `default-features = false`, physically excluding
+`data/categories.bin` (`kind`) and `data/meaning.bin` (`ECDICT`) from the CLI
+executable. Lingose's CC BY 4.0 declaration does not relicense third-party
+material or resolve these gaps.
 
 The query and annotation Unicode tables derive from the pinned CPython 3.12 /
 Unicode 15.0 behavior. Preserve the bundled [Unicode License V3](third_party/unicode/LICENSE.txt),

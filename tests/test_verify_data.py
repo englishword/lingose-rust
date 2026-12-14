@@ -15,7 +15,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from reference import ReferenceError, LIB_ROOT
-from verify_data import NULL, ROOT, _identity, check_metadata, decode, read_json
+from verify_data import NULL, ROOT, _identity, check_metadata, decode, decode_categories, decode_meaning, read_json
 
 VERSIONS = ("11" * 32, "22" * 32)
 
@@ -189,6 +189,46 @@ class IndependentDecodeTests(unittest.TestCase):
                 self.rejected(changed_u32(raw, position, value))
         for word in (b"", b"Apple", b"a\x00"):
             self.rejected(wire((word,), frequency=((0, 1),)))
+
+    def test_companion_meaning_and_category_corruption_fixtures_are_rejected(self):
+        # Valid companion meaning image
+        m_strings = (b"a\nb", "苹果".encode())
+        m_pool = b"".join(m_strings)
+        m_offsets = (0, len(m_strings[0]), len(m_pool))
+        m_raw = b"".join((
+            b"LNGMNG01",
+            struct.pack("<10I", 1, 2, 2, 0, 0, 0, len(m_pool), 1, 1, 1),
+            bytes.fromhex(VERSIONS[0]), bytes.fromhex(VERSIONS[1]),
+            struct.pack("<3I", *m_offsets),
+            struct.pack("<4I", 0, NULL, NULL, 1),
+            m_pool,
+        ))
+        self.assertEqual(decode_meaning(m_raw, entry_count=2, versions=VERSIONS), [("a\nb", None), (None, "苹果")])
+        with self.assertRaisesRegex(ReferenceError, "magic"):
+            decode_meaning(b"LNGIDX01" + m_raw[8:], entry_count=2, versions=VERSIONS)
+        with self.assertRaisesRegex(ReferenceError, "entry count"):
+            decode_meaning(m_raw, entry_count=3, versions=VERSIONS)
+        with self.assertRaisesRegex(ReferenceError, "out of bounds"):
+            decode_meaning(changed_u32(m_raw, 112 + 12, 2), entry_count=2, versions=VERSIONS)
+        # Valid companion categories image
+        c_pool = b"CET4"
+        c_raw = b"".join((
+            b"LNGCAT01",
+            struct.pack("<10I", 1, 1, 2, 1, 1, 0, len(c_pool), 1, 1, 1),
+            bytes.fromhex(VERSIONS[0]), bytes.fromhex(VERSIONS[1]),
+            struct.pack("<2I", 0, len(c_pool)),
+            struct.pack("<2I", 0, 1),
+            struct.pack("<3I", 0, 0, 1),
+            struct.pack("<I", 1),
+            c_pool,
+        ))
+        self.assertEqual(decode_categories(c_raw, entries=[["a"], ["b"]], versions=VERSIONS), ([0, 1], [("CET4", ["b"])]))
+        with self.assertRaisesRegex(ReferenceError, "magic"):
+            decode_categories(b"LNGIDX01" + c_raw[8:], entries=[["a"], ["b"]], versions=VERSIONS)
+        with self.assertRaisesRegex(ReferenceError, "bitmaps"):
+            decode_categories(changed_u32(c_raw, 112 + 8, 1), entries=[["a"], ["b"]], versions=VERSIONS)
+        with self.assertRaisesRegex(ReferenceError, "entry ID"):
+            decode_categories(changed_u32(c_raw, 112 + 8 + 8 + 12, 2), entries=[["a"], ["b"]], versions=VERSIONS)
 
 
 class MetadataGuards(unittest.TestCase):

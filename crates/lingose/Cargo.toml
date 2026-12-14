@@ -18,6 +18,8 @@ include = [
     "/LICENSE",
     "/SOURCES.md",
     "/data/lexicon.bin",
+    "/data/meaning.bin",
+    "/data/categories.bin",
     "/data/frequency.bin",
     "/data/manifest.json",
     "/data/SOURCES.json",
@@ -28,8 +30,25 @@ include = [
     "/docs/distribution-provenance.json",
 ]
 
+[features]
+default = ["meaning", "categories"]
+meaning = []
+categories = []
+
 [dependencies]
 sha2 = "0.10.9"
+
+[[example]]
+name = "query"
+required-features = ["meaning", "categories"]
+
+[[test]]
+name = "query_vectors"
+required-features = ["meaning"]
+
+[[test]]
+name = "category_vectors"
+required-features = ["categories"]
 
 [lints.rust]
 unsafe_code = "forbid"

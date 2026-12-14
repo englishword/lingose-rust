@@ -61,20 +61,24 @@ fn p41_all_joint_resource_failures_preserve_precedence_after_both_caches_fail() 
                 assert_eq!(annotate(text, 1).unwrap_err(), frequency_error);
                 assert_eq!(annotate(text, 5062).unwrap_err(), frequency_error);
             }
-            assert_eq!(
-                crate::category::kind_from("unknownwordzz", "invalid label", || resources
-                    .lexicon())
-                .unwrap_err(),
-                lexicon_error
-            );
-            assert_eq!(
-                crate::category::list_from("invalid label", || resources.lexicon()).unwrap_err(),
-                lexicon_error
-            );
-            assert_eq!(
-                crate::category::labels_from(|| resources.lexicon()).unwrap_err(),
-                lexicon_error
-            );
+            #[cfg(feature = "categories")]
+            {
+                assert_eq!(
+                    crate::category::kind_from("unknownwordzz", "invalid label", || resources
+                        .lexicon())
+                    .unwrap_err(),
+                    lexicon_error
+                );
+                assert_eq!(
+                    crate::category::list_from("invalid label", || resources.lexicon())
+                        .unwrap_err(),
+                    lexicon_error
+                );
+                assert_eq!(
+                    crate::category::labels_from(|| resources.lexicon()).unwrap_err(),
+                    lexicon_error
+                );
+            }
             // Input validation still precedes previously cached failures.
             assert!(matches!(
                 annotate("the\0", -1),

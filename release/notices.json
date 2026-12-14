@@ -10,16 +10,6 @@
         "repository_path": "crates/lingose-cli/LICENSE"
       }
     },
-    "licenses/ECDICT/LICENSE": {
-      "snapshot": "release/notices/licenses/ECDICT/LICENSE",
-      "bytes": 1063,
-      "sha256": "f8552dd246f61a4e064569eae6194a01c6b3d63b03bf27c6ca863593c549ed0f",
-      "origin": {
-        "url": "https://raw.githubusercontent.com/skywind3000/ECDICT/bc015ed2e24a7abef49fc6dbbb7fe32c1dadaf8b/LICENSE",
-        "commit": "bc015ed2e24a7abef49fc6dbbb7fe32c1dadaf8b",
-        "scope": "Supplemental MIT text for retained upstream ECDICT attribution; not proof of original dataset snapshot revision"
-      }
-    },
     "licenses/crates/anstyle-1.0.14/LICENSE-APACHE": {
       "snapshot": "release/notices/licenses/crates/anstyle-1.0.14/LICENSE-APACHE",
       "bytes": 11358,
@@ -456,29 +446,19 @@
     },
     "sources/SOURCES.json": {
       "snapshot": "release/notices/sources/SOURCES.json",
-      "bytes": 3573,
-      "sha256": "3906328cbbae294d6d4da703818f0d91506e7c5496c5b4a79cdaeeb0a429f359",
+      "bytes": 3705,
+      "sha256": "48245be9013eb72491895b44f53bade74804bc3f208fba454d9e791248274817",
       "origin": {
-        "repository_path": "crates/lingose/data/SOURCES.json"
-      }
-    },
-    "sources/UPSTREAM-SOURCES.md": {
-      "snapshot": "release/notices/sources/UPSTREAM-SOURCES.md",
-      "bytes": 1445,
-      "sha256": "0a6f50b3f175d54b70b4ab0311493307f377703614a3c97ac8d91b17db7727b5",
-      "origin": {
-        "repository_path": "crates/lingose/data/UPSTREAM-SOURCES.md"
+        "scope": "CLI-scoped data-source record for lingose default-features = false (core lexicon.bin + frequency.bin; excludes meaning.bin and categories.bin)"
       }
     }
   },
   "common_files": [
     "LICENSE",
-    "licenses/ECDICT/LICENSE",
     "licenses/rust-1.93.1/COPYRIGHT-library.html",
     "licenses/unicode/LICENSE.txt",
     "sources/LICENSE",
-    "sources/SOURCES.json",
-    "sources/UPSTREAM-SOURCES.md"
+    "sources/SOURCES.json"
   ],
   "packages": {
     "anstyle-1.0.14": {
@@ -1227,8 +1207,11 @@
     ]
   },
   "unresolved_provenance": [
-    "Pinned Frequency List source supplies no independent license text",
-    "Some category lists lack per-label source/license records"
+    "Pinned Frequency List source supplies no independent license text"
   ],
-  "license_scope": "Byte-preserved available notices, not a new license grant or blanket redistribution approval"
+  "excluded_optional_library_resources": [
+    "meaning.bin",
+    "categories.bin"
+  ],
+  "license_scope": "Byte-preserved available notices for lingose-cli (default-features = false), excluding optional meaning.bin and categories.bin; not a new license grant or blanket redistribution approval"
 }

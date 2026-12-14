@@ -39,22 +39,22 @@
     "White": 847,
     "Yellow": 2876
   },
-  "exporter_version": 2,
+  "exporter_version": 3,
   "format_version": 1,
   "frequency_data_version": "b6b9e367024c584afd814a8eac80a1f7abfa4b0cdbaa9ff20e810a28c34d0f09",
   "frequency_schema": 1,
   "generated_files": {
     "data/SOURCES.json": {
-      "bytes": 3573,
-      "sha256": "3906328cbbae294d6d4da703818f0d91506e7c5496c5b4a79cdaeeb0a429f359"
+      "bytes": 5962,
+      "sha256": "785db3423e7af63d512e87486b8ba7c9e050bccb17f3ccabe333c28a29aee34f"
     },
     "data/UPSTREAM-SOURCES.md": {
       "bytes": 1445,
       "sha256": "0a6f50b3f175d54b70b4ab0311493307f377703614a3c97ac8d91b17db7727b5"
     },
     "src/data_meta.rs": {
-      "bytes": 1532,
-      "sha256": "fa6035caffeb22309f3aa1a1e934065f726b9520257f8900ebf612ec60db400e"
+      "bytes": 2617,
+      "sha256": "a6c59940f0231322406bd21ede731c429f761b13d1a9f5598689ce5bd90a8eeb"
     }
   },
   "input_identities": {
@@ -102,6 +102,16 @@
   "ordering": "Original UTF-8 bytes; labels in configured order; category lists in pinned Python business order",
   "reference_version": "1.0.0",
   "resources": {
+    "categories.bin": {
+      "bytes": 1041012,
+      "entries": 50335,
+      "frequency_words": 0,
+      "labels": 24,
+      "members": 209759,
+      "pool_bytes": 136,
+      "sha256": "5bb27170343c32d6f4429de84759f8133a5595210986ec5b9d07dc1edb49558a",
+      "strings": 24
+    },
     "frequency.bin": {
       "bytes": 200272,
       "entries": 0,
@@ -113,14 +123,24 @@
       "strings": 10620
     },
     "lexicon.bin": {
-      "bytes": 10305083,
+      "bytes": 5509912,
       "entries": 50335,
       "frequency_words": 0,
-      "labels": 24,
-      "members": 209759,
-      "pool_bytes": 6164175,
-      "sha256": "afd4578d40f369064a5b3f7463e8ad471239de1502ec4fe6c084b677c2e8f239",
-      "strings": 322017
+      "labels": 0,
+      "members": 0,
+      "pool_bytes": 2562276,
+      "sha256": "936b100f4a8c939938a1e9aba0454cdc9ca3d410aea636f6eadc7e2dcc38b6e3",
+      "strings": 233530
+    },
+    "meaning.bin": {
+      "bytes": 4358411,
+      "entries": 50335,
+      "frequency_words": 0,
+      "labels": 0,
+      "members": 0,
+      "pool_bytes": 3601763,
+      "sha256": "269db06b847c26e73388cddaa6dc05788ed55bd04b14877db8c5b3ed293a6a54",
+      "strings": 88463
     }
   },
   "runtime_data_version": "6b8230f818a7f34d0f98552466d45ede2b21696708b5d38904534e29b7e6702e"

@@ -187,7 +187,9 @@ def verify_contents(files, target, revision):
     require(manifest["notice_catalog_sha256"] == record((ROOT / "release/notices.json").read_bytes())["sha256"],
             "Notice catalog identity differs")
     require(manifest["rust_version"] == value["rust_version"]
-            and manifest["unresolved_provenance"] == value["unresolved_provenance"], "License/toolchain scope differs")
+            and manifest["unresolved_provenance"] == value["unresolved_provenance"]
+            and manifest["excluded_optional_library_resources"] == value["excluded_optional_library_resources"],
+            "License/toolchain scope differs")
     require(manifest["dependencies"] == dependencies(value, target), "Archive dependency inventory differs")
     expected = materials(target)
     name = binary_name(target)
@@ -198,6 +200,7 @@ def verify_contents(files, target, revision):
             require(manifest["files"][path] == {**record(content), "mode": mode}, f"Payload identity differs: {path}")
         if path in expected:
             require(content == expected[path], f"Required notice/instructions differ: {path}")
+    native.check_core_only_binary(files[name][0])
     metadata = inspect_binary(files[name][0])
     architecture = "aarch64" if target.startswith("aarch64") else "x86_64"
     binary_format = "PE" if "windows" in target else "ELF" if "linux" in target else "Mach-O"
@@ -237,6 +240,7 @@ def package(args):
     manifest = {"version": VERSION, "target": args.target, "root": stem(args.target), "revision": revision,
                 "rust_version": value["rust_version"], "notice_catalog_sha256": record((ROOT / "release/notices.json").read_bytes())["sha256"],
                 "dependencies": dependencies(value, args.target), "unresolved_provenance": value["unresolved_provenance"],
+                "excluded_optional_library_resources": value["excluded_optional_library_resources"],
                 "binary": {"file": name, **record(binary), **inspect_binary(binary)},
                 "files": {name: {**record(data), "mode": mode} for name, (data, mode) in sorted(files.items())}}
     files["manifest.json"] = json_bytes(manifest), 0o644

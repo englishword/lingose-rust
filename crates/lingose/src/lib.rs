@@ -1,7 +1,15 @@
-#![doc = include_str!("../README.md")]
+#![cfg_attr(
+    all(feature = "meaning", feature = "categories"),
+    doc = include_str!("../README.md")
+)]
+#![cfg_attr(
+    not(all(feature = "meaning", feature = "categories")),
+    doc = "Offline English lexicon for the IPSM Approach (core pronunciation, morphology, root lemma and IPS annotation). Enable the default `meaning` and `categories` features for full APIs."
+)]
 
 mod annotation;
 mod annotation_unicode;
+#[cfg(feature = "categories")]
 mod category;
 mod data;
 mod data_meta;
@@ -66,6 +74,7 @@ pub fn root_lemma(word: &str) -> Result<Option<String>> {
 /// Returns the original English meaning for `word`.
 ///
 /// Equivalent to [`meaning_with_lang`] with `lang = "en"`.
+#[cfg(feature = "meaning")]
 pub fn meaning(word: &str) -> Result<Option<String>> {
     meaning_with_lang(word, "en")
 }
@@ -75,6 +84,7 @@ pub fn meaning(word: &str) -> Result<Option<String>> {
 /// Word validation precedes language validation and resource loading. Returns
 /// `None` when unknown or unavailable; preserves original Unicode and newlines.
 /// Uses the same matching rules as [`ipa`].
+#[cfg(feature = "meaning")]
 pub fn meaning_with_lang(word: &str, lang: &str) -> Result<Option<String>> {
     query::meaning(word, lang)
 }
@@ -82,6 +92,7 @@ pub fn meaning_with_lang(word: &str, lang: &str) -> Result<Option<String>> {
 /// Returns whether `word` belongs to `CET4`.
 ///
 /// Equivalent to [`kind_with_label`] with `label = "CET4"`.
+#[cfg(feature = "categories")]
 pub fn kind(word: &str) -> Result<bool> {
     kind_with_label(word, "CET4")
 }
@@ -91,6 +102,7 @@ pub fn kind(word: &str) -> Result<bool> {
 /// Validates `word`, loads the lexicon, then validates the exact category label
 /// before lookup. Unknown words and unavailable or false membership return
 /// `false`. Uses the same word matching rules as [`ipa`].
+#[cfg(feature = "categories")]
 pub fn kind_with_label(word: &str, label: &str) -> Result<bool> {
     category::kind(word, label)
 }
@@ -98,6 +110,7 @@ pub fn kind_with_label(word: &str, label: &str) -> Result<bool> {
 /// Returns the complete ordered `CET4` word list.
 ///
 /// Equivalent to [`kind_list_with_label`] with `label = "CET4"`.
+#[cfg(feature = "categories")]
 pub fn kind_list() -> Result<Vec<String>> {
     kind_list_with_label("CET4")
 }
@@ -107,6 +120,7 @@ pub fn kind_list() -> Result<Vec<String>> {
 /// Preserves the saved Python root/rank/word business order and original word
 /// keys. Loads the lexicon before validating the label; registered empty
 /// categories return an empty list. The result owns its strings.
+#[cfg(feature = "categories")]
 pub fn kind_list_with_label(label: &str) -> Result<Vec<String>> {
     category::list(label)
 }
@@ -116,6 +130,7 @@ pub fn kind_list_with_label(label: &str) -> Result<Vec<String>> {
 /// Returns owned strings from the validated lexicon, in configuration order.
 /// Only boolean categories are registered; attributes such as `COLLINS` and
 /// `Band` are excluded.
+#[cfg(feature = "categories")]
 pub fn labels() -> Result<Vec<String>> {
     category::labels()
 }

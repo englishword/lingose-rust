@@ -51,7 +51,10 @@ fn main() -> lingose::Result<()> {
 | `annotate_ips_skip(text: &str, skip_top: i64) -> Result<String>` | 显式频率阈值 |
 
 另外以 `pub use` 导出 `IPA`、`IPS`、`ISM`、`IPSM`，直接指向各小写函数，
-不要求开启 feature。共 18 个公共函数入口；`Error` 和 `Result<T>` 从 crate 根部导出。
+默认特性（`default = ["meaning", "categories"]`）下完整导出全部 18 个公共函数入口；
+`Error` 和 `Result<T>` 从 crate 根部导出。禁用默认特性（`default-features = false`，
+`lingose-cli` 采用此配置）时仅编译核心发音/构词/词根查询与文本标注，不打包
+`meaning.bin` 与 `categories.bin`。
 
 ## 返回值与匹配规则
 

@@ -121,7 +121,7 @@ class ExportProjectionTests(unittest.TestCase):
             self.projection()
 
     def test_binary_roundtrip_preserves_empty_null_unicode_and_all_states(self):
-        from verify_data import decode
+        from verify_data import decode, decode_categories, decode_meaning
         value = self.projection()
         versions = ("11" * 32, "22" * 32)
         image, _ = encode(value.entries, value.labels, value.lists, [], versions)
@@ -129,6 +129,20 @@ class ExportProjectionTests(unittest.TestCase):
         self.assertEqual(entries, value.entries)
         self.assertEqual(categories, [(label, [entries[index][0] for index in members])
                                       for label, members in zip(value.labels, value.lists)])
+        core_entries = [[row[0], row[1], row[2], row[3], row[4], row[5], None, None, 0, row[9]]
+                        for row in value.entries]
+        core_img, _ = encode(core_entries, [], [], [], versions)
+        decoded_core, decoded_core_cats, _ = decode(core_img, kind="lexicon", versions=versions)
+        self.assertEqual(decoded_core, core_entries)
+        self.assertEqual(decoded_core_cats, [])
+        meaning_img, _ = export_data.encode_meaning(value.entries, versions)
+        self.assertEqual(decode_meaning(meaning_img, entry_count=len(core_entries), versions=versions),
+                         [(row[6], row[7]) for row in value.entries])
+        cat_img, _ = export_data.encode_categories(value.entries, value.labels, value.lists, versions)
+        bits, decoded_cats = decode_categories(cat_img, entries=decoded_core, versions=versions)
+        self.assertEqual(bits, [row[8] for row in value.entries])
+        self.assertEqual(decoded_cats, [(label, [entries[index][0] for index in members])
+                                        for label, members in zip(value.labels, value.lists)])
         image, _ = encode([], [], [], value.frequency, versions)
         self.assertEqual(decode(image, kind="frequency", versions=versions)[2], [tuple(row) for row in value.frequency])
 

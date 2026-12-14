@@ -33,6 +33,7 @@ pub(crate) fn python_whitespace(character: char) -> bool {
     )
 }
 
+#[cfg(any(feature = "meaning", test))]
 pub(crate) fn language(lang: &str) -> Result<()> {
     if !matches!(lang, "en" | "zh") {
         return Err(Error::InvalidArgument {

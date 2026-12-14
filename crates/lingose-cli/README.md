@@ -87,8 +87,10 @@ unavailable fields stop fallback. Unknown words succeed with empty arrays and
 nulls; invalid arguments and resource failures are errors. Word arguments must
 be nonempty, contain no NUL and have no surrounding Python whitespace.
 
-CLI queries omit meanings, categories and other auxiliary fields. All library
-APIs remain available through the
+CLI queries omit meanings, categories and other auxiliary fields; the CLI builds
+`lingose` with `default-features = false` so optional `meaning` (`ECDICT`) and
+`categories` (`kind`) datasets are physically excluded from the CLI binary. All
+library APIs remain available through the
 [library guide](https://github.com/englishword/lingose-rust/blob/main/crates/lingose/README.md).
 
 ## Annotate text or a file

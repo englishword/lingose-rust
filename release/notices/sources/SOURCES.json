@@ -1,10 +1,14 @@
 {
   "author": "ZHAN Xianjue",
+  "excluded_optional_library_resources": [
+    "meaning.bin (optional library feature: meaning / ECDICT)",
+    "categories.bin (optional library feature: categories / kind external vocabulary lists)"
+  ],
   "format_version": 1,
   "homepage": "https://lingose.com/",
   "license": "CC-BY-4.0",
   "license_file": "LICENSE",
-  "notice_scope": "Preserves pinned upstream assertions and links, not a new license grant. Third-party works retain their licenses; no separate frequency-list license text is supplied by the pinned reference.",
+  "notice_scope": "CLI-scoped data-source record for lingose-cli (built with lingose default-features = false). Only core lexicon.bin and frequency.bin are compiled into the CLI executable; optional meaning.bin and categories.bin are physically excluded. Third-party works retain their licenses; no separate frequency-list license text is supplied by the pinned reference.",
   "reference": {
     "baseline_sha256": "e483eece73275a41ab3664a43a6e9798305ecab66ef2125235017a08481f5eed",
     "distribution": "lingose",
@@ -15,10 +19,13 @@
   "resources": {
     "frequency.bin": {
       "adaptation": "Exact Python-lowercase tokens and minimum original NUMBER, including phrases/punctuation and gaps",
+      "bytes": 200272,
+      "feature_scope": "core (bundled in lingose-cli)",
       "metadata": {
         "frequency_data_version": "b6b9e367024c584afd814a8eac80a1f7abfa4b0cdbaa9ff20e810a28c34d0f09",
         "frequency_max_rank": 5062
       },
+      "sha256": "4134f7acb8b42fe06f8e6390f97fa01f19d22094a46c3455acc155680177aa74",
       "source": "Frequency List by Fabien Snauwaert, https://frequencylist.com/ (via installed Lingose 1.0.0 runtime.sqlite)",
       "source_identity": {
         "bytes": 16244736,
@@ -26,14 +33,13 @@
       }
     },
     "lexicon.bin": {
-      "adaptation": "Effective adopted public fields, annotation state and ordered category membership; UTF-8 v1 binary projection",
+      "adaptation": "Core adopted public fields (word, IPA, IPS, ISM, IPSM, root_lemma) and annotation state; UTF-8 v1 binary projection excluding meanings and categories",
+      "bytes": 5509912,
+      "feature_scope": "core (bundled in lingose-cli)",
       "fields": {
-        "categories": "Primarily original Lingose data; some labels rebuilt with external vocabulary lists",
         "ipa": "Phonemizer 3.3.0 and eSpeak NG 1.52.0 generated IPA",
         "ips/ism/root_lemma": "Original Lingose data",
-        "ipsm": "Stored selected Lingose derivation with valid IPS/ISM dependencies; not recalculated",
-        "meaning_en": "Adapted from ECDICT with extensive rewriting",
-        "meaning_zh": "Translated from the English meanings"
+        "ipsm": "Stored selected Lingose derivation with valid IPS/ISM dependencies; not recalculated"
       },
       "runtime_info": {
         "data_version": "6b8230f818a7f34d0f98552466d45ede2b21696708b5d38904534e29b7e6702e",
@@ -45,6 +51,7 @@
         "projection_version": 1,
         "singleton": 1
       },
+      "sha256": "936b100f4a8c939938a1e9aba0454cdc9ca3d410aea636f6eadc7e2dcc38b6e3",
       "source": "Installed Lingose 1.0.0 runtime.sqlite precomputed read-only snapshot",
       "source_identity": {
         "bytes": 16244736,
@@ -64,20 +71,9 @@
       "name": "eSpeak NG"
     },
     {
-      "credit": "Copyright (c) 2025 Linwei",
-      "license": "MIT",
-      "license_reference": "https://github.com/skywind3000/ECDICT/blob/master/LICENSE",
-      "name": "ECDICT"
-    },
-    {
       "credit": "Fabien Snauwaert",
       "license_reference": "https://frequencylist.com/",
       "name": "Frequency List"
     }
-  ],
-  "upstream_notices": {
-    "bytes": 1445,
-    "file": "data/UPSTREAM-SOURCES.md",
-    "sha256": "0a6f50b3f175d54b70b4ab0311493307f377703614a3c97ac8d91b17db7727b5"
-  }
+  ]
 }

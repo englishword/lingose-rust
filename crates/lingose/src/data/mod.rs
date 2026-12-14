@@ -5,6 +5,12 @@ use std::sync::OnceLock;
 
 use crate::{Result, data_meta as meta};
 
+#[cfg(feature = "categories")]
+use image::CategoriesImage;
+#[cfg(any(feature = "meaning", feature = "categories"))]
+use image::CompanionExpected;
+#[cfg(feature = "meaning")]
+use image::MeaningImage;
 use image::{Counts, Expected, Image, Kind, corrupt};
 
 mod image;
@@ -12,6 +18,10 @@ mod image;
 pub(crate) use image::{AnnotationState, Field};
 
 static LEXICON_BYTES: &[u8] = include_bytes!("../../data/lexicon.bin");
+#[cfg(feature = "meaning")]
+static MEANING_BYTES: &[u8] = include_bytes!("../../data/meaning.bin");
+#[cfg(feature = "categories")]
+static CATEGORIES_BYTES: &[u8] = include_bytes!("../../data/categories.bin");
 static FREQUENCY_BYTES: &[u8] = include_bytes!("../../data/frequency.bin");
 
 const LEXICON_EXPECTED: Expected<'static> = Expected {
@@ -26,6 +36,36 @@ const LEXICON_EXPECTED: Expected<'static> = Expected {
         members: meta::LEXICON_MEMBERS,
         frequency_words: meta::LEXICON_FREQUENCY_WORDS,
         pool_bytes: meta::LEXICON_POOL_BYTES,
+    },
+};
+#[cfg(feature = "meaning")]
+const MEANING_EXPECTED: CompanionExpected<'static> = CompanionExpected {
+    resource: "meaning",
+    magic: b"LNGMNG01",
+    sha256: meta::MEANING_SHA256,
+    bytes: meta::MEANING_BYTES,
+    counts: Counts {
+        strings: meta::MEANING_STRINGS,
+        entries: meta::MEANING_ENTRIES,
+        labels: 0,
+        members: 0,
+        frequency_words: 0,
+        pool_bytes: meta::MEANING_POOL_BYTES,
+    },
+};
+#[cfg(feature = "categories")]
+const CATEGORIES_EXPECTED: CompanionExpected<'static> = CompanionExpected {
+    resource: "categories",
+    magic: b"LNGCAT01",
+    sha256: meta::CATEGORIES_SHA256,
+    bytes: meta::CATEGORIES_BYTES,
+    counts: Counts {
+        strings: meta::CATEGORIES_STRINGS,
+        entries: meta::CATEGORIES_ENTRIES,
+        labels: meta::CATEGORIES_LABELS,
+        members: meta::CATEGORIES_MEMBERS,
+        frequency_words: 0,
+        pool_bytes: meta::CATEGORIES_POOL_BYTES,
     },
 };
 const FREQUENCY_EXPECTED: Expected<'static> = Expected {
@@ -43,13 +83,74 @@ const FREQUENCY_EXPECTED: Expected<'static> = Expected {
     },
 };
 
+#[cfg(feature = "categories")]
+pub(crate) enum CategoryView<'a> {
+    Split(&'a Image<'static>, &'a CategoriesImage<'static>),
+    #[cfg(test)]
+    Inline(&'a Image<'static>),
+}
+
+#[cfg(feature = "categories")]
+impl<'a> CategoryView<'a> {
+    pub(crate) fn label_count(&self) -> usize {
+        match self {
+            Self::Split(_, categories) => categories.counts().labels,
+            #[cfg(test)]
+            Self::Inline(image) => image.counts().labels,
+        }
+    }
+
+    pub(crate) fn label(&self, ordinal: usize) -> &'a str {
+        match self {
+            Self::Split(_, categories) => categories.label(ordinal),
+            #[cfg(test)]
+            Self::Inline(image) => image.label(ordinal),
+        }
+    }
+
+    pub(crate) fn kind(&self, index: usize, ordinal: usize) -> bool {
+        match self {
+            Self::Split(_, categories) => categories.kind(index, ordinal),
+            #[cfg(test)]
+            Self::Inline(image) => image.kind(index, ordinal),
+        }
+    }
+
+    pub(crate) fn members(&self, ordinal: usize) -> Vec<String> {
+        match self {
+            Self::Split(image, categories) => categories
+                .member_indices(ordinal)
+                .map(|index| image.word(index).to_owned())
+                .collect(),
+            #[cfg(test)]
+            Self::Inline(image) => image.members(ordinal).map(str::to_owned).collect(),
+        }
+    }
+}
+
 pub(crate) struct Lexicon {
     pub(crate) image: Image<'static>,
     words: HashMap<&'static str, usize>,
+    #[cfg(feature = "meaning")]
+    meaning_bytes: Option<&'static [u8]>,
+    #[cfg(feature = "meaning")]
+    meaning: OnceLock<Result<MeaningImage<'static>>>,
+    #[cfg(feature = "categories")]
+    categories_bytes: Option<&'static [u8]>,
+    #[cfg(feature = "categories")]
+    categories: OnceLock<Result<CategoriesImage<'static>>>,
+    #[cfg(all(test, feature = "meaning"))]
+    meaning_attempts: std::sync::atomic::AtomicUsize,
+    #[cfg(all(test, feature = "categories"))]
+    categories_attempts: std::sync::atomic::AtomicUsize,
 }
 
 impl Lexicon {
-    fn load(bytes: &'static [u8]) -> Result<Self> {
+    fn load(
+        bytes: &'static [u8],
+        #[cfg(feature = "meaning")] meaning_bytes: Option<&'static [u8]>,
+        #[cfg(feature = "categories")] categories_bytes: Option<&'static [u8]>,
+    ) -> Result<Self> {
         let image = Image::parse(bytes, LEXICON_EXPECTED)?;
         let mut words = HashMap::new();
         words
@@ -58,7 +159,42 @@ impl Lexicon {
         for index in 0..image.counts().entries {
             words.insert(image.word(index), index);
         }
-        Ok(Self { image, words })
+        Ok(Self {
+            image,
+            words,
+            #[cfg(feature = "meaning")]
+            meaning_bytes,
+            #[cfg(feature = "meaning")]
+            meaning: OnceLock::new(),
+            #[cfg(feature = "categories")]
+            categories_bytes,
+            #[cfg(feature = "categories")]
+            categories: OnceLock::new(),
+            #[cfg(all(test, feature = "meaning"))]
+            meaning_attempts: std::sync::atomic::AtomicUsize::new(0),
+            #[cfg(all(test, feature = "categories"))]
+            categories_attempts: std::sync::atomic::AtomicUsize::new(0),
+        })
+    }
+
+    #[cfg(test)]
+    pub(crate) fn from_inline(image: Image<'static>, words: HashMap<&'static str, usize>) -> Self {
+        Self {
+            image,
+            words,
+            #[cfg(feature = "meaning")]
+            meaning_bytes: None,
+            #[cfg(feature = "meaning")]
+            meaning: OnceLock::new(),
+            #[cfg(feature = "categories")]
+            categories_bytes: None,
+            #[cfg(feature = "categories")]
+            categories: OnceLock::new(),
+            #[cfg(all(test, feature = "meaning"))]
+            meaning_attempts: std::sync::atomic::AtomicUsize::new(0),
+            #[cfg(all(test, feature = "categories"))]
+            categories_attempts: std::sync::atomic::AtomicUsize::new(0),
+        }
     }
 
     pub(crate) fn find_exact(&self, word: &str) -> Option<usize> {
@@ -71,6 +207,82 @@ impl Lexicon {
         self.find_exact(word).or_else(|| {
             crate::query_case::lower_variant(word).and_then(|lower| self.find_exact(&lower))
         })
+    }
+
+    #[cfg(feature = "meaning")]
+    pub(crate) fn meaning(&self) -> Result<Option<&MeaningImage<'static>>> {
+        let Some(bytes) = self.meaning_bytes else {
+            return Ok(None);
+        };
+        let image = cached(&self.meaning, || {
+            #[cfg(test)]
+            self.meaning_attempts
+                .fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+            let parsed = MeaningImage::parse(bytes, MEANING_EXPECTED)?;
+            if parsed.counts().entries != self.image.counts().entries {
+                return Err(corrupt(
+                    "meaning",
+                    "meaning entry count disagrees with core lexicon",
+                ));
+            }
+            Ok(parsed)
+        })?;
+        Ok(Some(image))
+    }
+
+    #[cfg(feature = "meaning")]
+    pub(crate) fn meaning_field(
+        &self,
+        index: Option<usize>,
+        is_zh: bool,
+    ) -> Result<Option<&'static str>> {
+        // Load companion meaning resource even when the word is unknown so a
+        // corrupt or incompatible table is never masked as Ok(None).
+        if let Some(meaning) = self.meaning()? {
+            return Ok(index.and_then(|row| meaning.field(row, is_zh)));
+        }
+        let field = if is_zh {
+            Field::MeaningZh
+        } else {
+            Field::MeaningEn
+        };
+        Ok(index.and_then(|row| self.image.field(row, field)))
+    }
+
+    #[cfg(feature = "categories")]
+    pub(crate) fn categories(&self) -> Result<Option<&CategoriesImage<'static>>> {
+        let Some(bytes) = self.categories_bytes else {
+            return Ok(None);
+        };
+        let image = cached(&self.categories, || {
+            #[cfg(test)]
+            self.categories_attempts
+                .fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+            let parsed = CategoriesImage::parse(bytes, CATEGORIES_EXPECTED)?;
+            if parsed.counts().entries != self.image.counts().entries {
+                return Err(corrupt(
+                    "categories",
+                    "category entry count disagrees with core lexicon",
+                ));
+            }
+            Ok(parsed)
+        })?;
+        Ok(Some(image))
+    }
+
+    #[cfg(feature = "categories")]
+    pub(crate) fn category_view(&self) -> Result<CategoryView<'_>> {
+        if let Some(categories) = self.categories()? {
+            return Ok(CategoryView::Split(&self.image, categories));
+        }
+        #[cfg(test)]
+        {
+            Ok(CategoryView::Inline(&self.image))
+        }
+        #[cfg(not(test))]
+        {
+            unreachable!("production lexicon always carries categories bytes when enabled")
+        }
     }
 }
 
@@ -118,6 +330,10 @@ pub(crate) struct AnnotationResources<'a> {
 
 struct Resources {
     lexicon_bytes: &'static [u8],
+    #[cfg(feature = "meaning")]
+    meaning_bytes: Option<&'static [u8]>,
+    #[cfg(feature = "categories")]
+    categories_bytes: Option<&'static [u8]>,
     frequency_bytes: &'static [u8],
     lexicon: OnceLock<Result<Lexicon>>,
     frequency: OnceLock<Result<Frequency>>,
@@ -131,6 +347,10 @@ impl Resources {
     const fn new(lexicon_bytes: &'static [u8], frequency_bytes: &'static [u8]) -> Self {
         Self {
             lexicon_bytes,
+            #[cfg(feature = "meaning")]
+            meaning_bytes: Some(MEANING_BYTES),
+            #[cfg(feature = "categories")]
+            categories_bytes: Some(CATEGORIES_BYTES),
             frequency_bytes,
             lexicon: OnceLock::new(),
             frequency: OnceLock::new(),
@@ -141,12 +361,39 @@ impl Resources {
         }
     }
 
+    #[cfg(all(test, any(feature = "meaning", feature = "categories")))]
+    const fn with_companions(
+        lexicon_bytes: &'static [u8],
+        #[cfg(feature = "meaning")] meaning_bytes: Option<&'static [u8]>,
+        #[cfg(feature = "categories")] categories_bytes: Option<&'static [u8]>,
+        frequency_bytes: &'static [u8],
+    ) -> Self {
+        Self {
+            lexicon_bytes,
+            #[cfg(feature = "meaning")]
+            meaning_bytes,
+            #[cfg(feature = "categories")]
+            categories_bytes,
+            frequency_bytes,
+            lexicon: OnceLock::new(),
+            frequency: OnceLock::new(),
+            lexicon_attempts: std::sync::atomic::AtomicUsize::new(0),
+            frequency_attempts: std::sync::atomic::AtomicUsize::new(0),
+        }
+    }
+
     fn lexicon(&self) -> Result<&Lexicon> {
         cached(&self.lexicon, || {
             #[cfg(test)]
             self.lexicon_attempts
                 .fetch_add(1, std::sync::atomic::Ordering::SeqCst);
-            Lexicon::load(self.lexicon_bytes)
+            Lexicon::load(
+                self.lexicon_bytes,
+                #[cfg(feature = "meaning")]
+                self.meaning_bytes,
+                #[cfg(feature = "categories")]
+                self.categories_bytes,
+            )
         })
     }
 

@@ -6,9 +6,12 @@ use std::sync::{Arc, Barrier};
 use std::thread;
 use std::time::Instant;
 
+#[cfg(all(feature = "meaning", feature = "categories"))]
 use sha2::{Digest, Sha256};
 
-use super::image::{AnnotationState, Field};
+#[cfg(all(feature = "meaning", feature = "categories"))]
+use super::image::AnnotationState;
+use super::image::Field;
 use super::*;
 use crate::Error;
 
@@ -187,6 +190,7 @@ fn simple_query_validates_before_loading_and_propagates_cached_resource_errors()
     }
 }
 
+#[cfg(feature = "categories")]
 #[test]
 fn category_queries_validate_word_then_resource_then_label_without_frequency() {
     let mut incompatible = LEXICON_BYTES.to_vec();
@@ -242,6 +246,7 @@ fn category_queries_validate_word_then_resource_then_label_without_frequency() {
     assert_eq!(attempts(&resources), (1, 0));
 }
 
+#[cfg(feature = "categories")]
 #[test]
 fn category_public_membership_matches_complete_lists_for_every_exact_word() {
     let lexicon = crate::data::lexicon().unwrap();
@@ -262,7 +267,103 @@ fn category_public_membership_matches_complete_lists_for_every_exact_word() {
         }
         assert!(!crate::kind_with_label("unknownwordzz", &label).unwrap());
     }
-    assert_eq!(total, crate::data_meta::LEXICON_MEMBERS);
+    assert_eq!(total, crate::data_meta::CATEGORIES_MEMBERS);
+}
+
+#[cfg(feature = "meaning")]
+#[test]
+fn meaning_companion_is_lazy_cached_and_propagates_errors_for_unknown_words() {
+    let mut incompatible = MEANING_BYTES.to_vec();
+    incompatible[8..12].copy_from_slice(&999_u32.to_le_bytes());
+    let incompatible: &'static [u8] = Box::leak(incompatible.into_boxed_slice());
+    for (bad, expect_version) in [(&b"broken meaning"[..], false), (incompatible, true)] {
+        let resources = Resources::with_companions(
+            LEXICON_BYTES,
+            Some(bad),
+            #[cfg(feature = "categories")]
+            Some(CATEGORIES_BYTES),
+            FREQUENCY_BYTES,
+        );
+        // Core queries succeed without touching the broken meaning companion.
+        assert!(
+            crate::query::value_from("apple", Field::Ips, None, || resources.lexicon()).is_ok()
+        );
+        let lex = resources.lexicon().unwrap();
+        assert_eq!(lex.meaning_attempts.load(Ordering::SeqCst), 0);
+        for word in ["unknownwordzz", "apple", "Apple"] {
+            let error = crate::query::value_from(word, Field::MeaningEn, Some("en"), || {
+                resources.lexicon()
+            })
+            .unwrap_err();
+            if expect_version {
+                assert!(matches!(
+                    error,
+                    Error::IncompatibleDataVersion {
+                        resource: "meaning",
+                        ..
+                    }
+                ));
+            } else {
+                assert!(matches!(
+                    error,
+                    Error::Data {
+                        resource: "meaning",
+                        ..
+                    }
+                ));
+            }
+        }
+        assert_eq!(lex.meaning_attempts.load(Ordering::SeqCst), 1);
+    }
+}
+
+#[cfg(feature = "categories")]
+#[test]
+fn categories_companion_is_lazy_cached_and_propagates_errors_before_label_validation() {
+    let mut incompatible = CATEGORIES_BYTES.to_vec();
+    incompatible[8..12].copy_from_slice(&999_u32.to_le_bytes());
+    let incompatible: &'static [u8] = Box::leak(incompatible.into_boxed_slice());
+    for (bad, expect_version) in [(&b"broken categories"[..], false), (incompatible, true)] {
+        let resources = Resources::with_companions(
+            LEXICON_BYTES,
+            #[cfg(feature = "meaning")]
+            Some(MEANING_BYTES),
+            Some(bad),
+            FREQUENCY_BYTES,
+        );
+        // Core queries succeed without touching the broken categories companion.
+        assert!(
+            crate::query::value_from("apple", Field::Ips, None, || resources.lexicon()).is_ok()
+        );
+        let lex = resources.lexicon().unwrap();
+        assert_eq!(lex.categories_attempts.load(Ordering::SeqCst), 0);
+        for label in ["CET4", "not-a-label"] {
+            let error = crate::category::kind_from("unknownwordzz", label, || resources.lexicon())
+                .unwrap_err();
+            if expect_version {
+                assert!(matches!(
+                    error,
+                    Error::IncompatibleDataVersion {
+                        resource: "categories",
+                        ..
+                    }
+                ));
+            } else {
+                assert!(matches!(
+                    error,
+                    Error::Data {
+                        resource: "categories",
+                        ..
+                    }
+                ));
+            }
+            assert_eq!(
+                crate::category::list_from(label, || resources.lexicon()).unwrap_err(),
+                error
+            );
+        }
+        assert_eq!(lex.categories_attempts.load(Ordering::SeqCst), 1);
+    }
 }
 
 #[test]
@@ -435,15 +536,19 @@ fn exact_index_retains_every_precise_key_and_borrows_resource_strings() {
             Field::Ism,
             Field::Ipsm,
             Field::RootLemma,
-            Field::MeaningEn,
-            Field::MeaningZh,
         ] {
             if let Some(value) = lexicon.image.field(index, field) {
                 let address = value.as_ptr() as usize;
                 assert!(start <= address && address + value.len() <= end);
             }
         }
+        // Core lexicon.bin must never embed meanings or category bitmaps.
+        assert_eq!(lexicon.image.field(index, Field::MeaningEn), None);
+        assert_eq!(lexicon.image.field(index, Field::MeaningZh), None);
+        assert_eq!(lexicon.image.bits(index), 0);
     }
+    assert_eq!(lexicon.image.counts().labels, 0);
+    assert_eq!(lexicon.image.counts().members, 0);
     assert_ne!(lexicon.find_exact("May"), lexicon.find_exact("may"));
     assert!(lexicon.find_exact("APPLE").is_none());
     assert!(lexicon.find_exact("unknownwordzz").is_none());
@@ -504,11 +609,12 @@ fn shared_special_frequency_index_has_python_priority_and_original_numbers() {
     assert_eq!(attempts(&resources), (0, 1));
 }
 
+#[cfg(all(feature = "meaning", feature = "categories"))]
 #[test]
 fn complete_decoded_logical_content_matches_the_independent_p2_1_identity() {
     // This stream identity was established by the independent Python decoder,
-    // not computed by the Rust parser under test. Include every field/state,
-    // every ordered category member and every original frequency NUMBER.
+    // not computed by the Rust parser under test. Reconstruct the exact same
+    // logical stream from core lexicon + meaning + categories + frequency.
     fn number(digest: &mut Sha256, value: usize) {
         digest.update(u32::try_from(value).unwrap().to_le_bytes());
     }
@@ -521,54 +627,62 @@ fn complete_decoded_logical_content_matches_the_independent_p2_1_identity() {
         }
     }
     let resources = Resources::new(LEXICON_BYTES, FREQUENCY_BYTES);
-    let images = [
-        &resources.lexicon().unwrap().image,
-        &resources.frequency().unwrap().image,
-    ];
+    let lexicon = resources.lexicon().unwrap();
+    let meaning = lexicon.meaning().unwrap().unwrap();
+    let categories = lexicon.categories().unwrap().unwrap();
+    let frequency = &resources.frequency().unwrap().image;
     let mut digest = Sha256::new();
-    for image in images {
-        let counts = image.counts();
-        for value in [
-            counts.entries,
-            counts.labels,
-            counts.members,
-            counts.frequency_words,
+
+    // Combined logical lexicon stream (matches original monolithic P2.1 digest).
+    let lex_entries = lexicon.image.counts().entries;
+    let cat_counts = categories.counts();
+    for value in [lex_entries, cat_counts.labels, cat_counts.members, 0] {
+        number(&mut digest, value);
+    }
+    for index in 0..lex_entries {
+        text(&mut digest, Some(lexicon.image.word(index)));
+        for field in [
+            Field::Ipa,
+            Field::Ips,
+            Field::Ism,
+            Field::Ipsm,
+            Field::RootLemma,
         ] {
-            number(&mut digest, value);
+            text(&mut digest, lexicon.image.field(index, field));
         }
-        for index in 0..counts.entries {
-            text(&mut digest, Some(image.word(index)));
-            for field in [
-                Field::Ipa,
-                Field::Ips,
-                Field::Ism,
-                Field::Ipsm,
-                Field::RootLemma,
-                Field::MeaningEn,
-                Field::MeaningZh,
-            ] {
-                text(&mut digest, image.field(index, field));
-            }
-            digest.update(image.bits(index).to_le_bytes());
-            let state: u32 = match image.annotation_state(index) {
-                AnnotationState::Blocked => 0,
-                AnnotationState::Fallback => 1,
-                AnnotationState::Available => 2,
-            };
-            digest.update(state.to_le_bytes());
+        text(&mut digest, meaning.field(index, false));
+        text(&mut digest, meaning.field(index, true));
+        digest.update(categories.bits(index).to_le_bytes());
+        let state: u32 = match lexicon.image.annotation_state(index) {
+            AnnotationState::Blocked => 0,
+            AnnotationState::Fallback => 1,
+            AnnotationState::Available => 2,
+        };
+        digest.update(state.to_le_bytes());
+    }
+    for ordinal in 0..cat_counts.labels {
+        text(&mut digest, Some(categories.label(ordinal)));
+        let members: Vec<_> = categories.member_indices(ordinal).collect();
+        number(&mut digest, members.len());
+        for entry_index in members {
+            text(&mut digest, Some(lexicon.image.word(entry_index)));
         }
-        for ordinal in 0..counts.labels {
-            text(&mut digest, Some(image.label(ordinal)));
-            number(&mut digest, image.members(ordinal).count());
-            for word in image.members(ordinal) {
-                text(&mut digest, Some(word));
-            }
-        }
-        for index in 0..counts.frequency_words {
-            let (word, rank) = image.frequency(index);
-            text(&mut digest, Some(word));
-            digest.update(rank.to_le_bytes());
-        }
+    }
+
+    // Frequency stream.
+    let freq_counts = frequency.counts();
+    for value in [
+        freq_counts.entries,
+        freq_counts.labels,
+        freq_counts.members,
+        freq_counts.frequency_words,
+    ] {
+        number(&mut digest, value);
+    }
+    for index in 0..freq_counts.frequency_words {
+        let (word, rank) = frequency.frequency(index);
+        text(&mut digest, Some(word));
+        digest.update(rank.to_le_bytes());
     }
     assert_eq!(
         format!("{:x}", digest.finalize()),

@@ -157,6 +157,71 @@ def encode(entries, labels, lists, frequency, versions):
     return bytes(output), counts
 
 
+def encode_meaning(entries, versions):
+    """Encode companion meaning table (LNGMNG01 v1), indexed 1:1 with core lexicon entries."""
+    strings = {value for row in entries for value in (row[6], row[7]) if value is not None}
+    require(all(type(value) is str for value in strings), "Meaning strings must be text")
+    strings = sorted(strings, key=lambda value: value.encode("utf-8"))
+    indices = {value: index for index, value in enumerate(strings)}
+    pool = bytearray()
+    offsets = [0]
+    for value in strings:
+        pool.extend(value.encode("utf-8"))
+        offsets.append(len(pool))
+    counts = dict(strings=len(strings), entries=len(entries), labels=0,
+                  members=0, frequency_words=0, pool_bytes=len(pool))
+    require(all(0 <= value < NULL for value in counts.values()), "v1 u32 capacity exceeded")
+    header = [1, len(strings), len(entries), 0, 0, 0, len(pool), 1, 1, 1]
+    output = bytearray(b"LNGMNG01" + struct.pack("<10I", *header))
+    for version in versions:
+        require(len(version) == 64 and set(version) <= set("0123456789abcdef"), "Invalid source data version")
+        output.extend(bytes.fromhex(version))
+    require(len(output) == 112, "v1 header length changed")
+    output.extend(struct.pack(f"<{len(offsets)}I", *offsets))
+    for row in entries:
+        require(len(row) == 10, "Invalid entry record length")
+        output.extend(struct.pack("<2I",
+                                  NULL if row[6] is None else indices[row[6]],
+                                  NULL if row[7] is None else indices[row[7]]))
+    output.extend(pool)
+    return bytes(output), counts
+
+
+def encode_categories(entries, labels, lists, versions):
+    """Encode companion category table (LNGCAT01 v1), indexed 1:1 with core lexicon entries."""
+    require(len(labels) == len(lists) <= 32, "Label/list count mismatch")
+    strings = set(labels)
+    require(all(type(value) is str for value in strings), "Category label strings must be text")
+    strings = sorted(strings, key=lambda value: value.encode("utf-8"))
+    indices = {value: index for index, value in enumerate(strings)}
+    pool = bytearray()
+    offsets = [0]
+    for value in strings:
+        pool.extend(value.encode("utf-8"))
+        offsets.append(len(pool))
+    members = [member for values in lists for member in values]
+    counts = dict(strings=len(strings), entries=len(entries), labels=len(labels),
+                  members=len(members), frequency_words=0, pool_bytes=len(pool))
+    require(all(0 <= value < NULL for value in counts.values()), "v1 u32 capacity exceeded")
+    header = [1, len(strings), len(entries), len(labels), len(members), 0, len(pool), 1, 1, 1]
+    output = bytearray(b"LNGCAT01" + struct.pack("<10I", *header))
+    for version in versions:
+        require(len(version) == 64 and set(version) <= set("0123456789abcdef"), "Invalid source data version")
+        output.extend(bytes.fromhex(version))
+    require(len(output) == 112, "v1 header length changed")
+    output.extend(struct.pack(f"<{len(offsets)}I", *offsets))
+    for row in entries:
+        require(len(row) == 10 and type(row[8]) is int, "Invalid entry bitmap type")
+        output.extend(struct.pack("<I", row[8]))
+    start = 0
+    for label, values in zip(labels, lists):
+        output.extend(struct.pack("<3I", indices[label], start, len(values)))
+        start += len(values)
+    output.extend(struct.pack(f"<{len(members)}I", *members))
+    output.extend(pool)
+    return bytes(output), counts
+
+
 def identity(value):
     return {"bytes": len(value), "sha256": hashlib.sha256(value).hexdigest()}
 
@@ -190,6 +255,7 @@ def sources(baseline):
         "reference": reference_meta,
         "resources": {
             "lexicon.bin": {
+                "feature_scope": "core (always bundled, including lingose-cli)",
                 "source": "Installed Lingose 1.0.0 runtime.sqlite precomputed read-only snapshot",
                 "source_identity": runtime_identity,
                 "runtime_info": info,
@@ -197,13 +263,32 @@ def sources(baseline):
                     "ipa": "Phonemizer 3.3.0 and eSpeak NG 1.52.0 generated IPA",
                     "ips/ism/root_lemma": "Original Lingose data",
                     "ipsm": "Stored selected Lingose derivation with valid IPS/ISM dependencies; not recalculated",
+                },
+                "adaptation": "Core adopted public fields (word, IPA, IPS, ISM, IPSM, root_lemma) and annotation state; UTF-8 v1 binary projection excluding meanings and categories",
+            },
+            "meaning.bin": {
+                "feature_scope": "optional feature: meaning (enabled by default in lingose library; excluded from lingose-cli)",
+                "source": "Installed Lingose 1.0.0 runtime.sqlite precomputed read-only snapshot",
+                "source_identity": runtime_identity,
+                "runtime_info": info,
+                "fields": {
                     "meaning_en": "Adapted from ECDICT with extensive rewriting",
                     "meaning_zh": "Translated from the English meanings",
+                },
+                "adaptation": "Companion English/Chinese meaning table aligned 1:1 with core lexicon entries; UTF-8 LNGMNG01 v1 binary projection",
+            },
+            "categories.bin": {
+                "feature_scope": "optional feature: categories (enabled by default in lingose library; excluded from lingose-cli)",
+                "source": "Installed Lingose 1.0.0 runtime.sqlite precomputed read-only snapshot",
+                "source_identity": runtime_identity,
+                "runtime_info": info,
+                "fields": {
                     "categories": "Primarily original Lingose data; some labels rebuilt with external vocabulary lists",
                 },
-                "adaptation": "Effective adopted public fields, annotation state and ordered category membership; UTF-8 v1 binary projection",
+                "adaptation": "Companion boolean category bitmaps and ordered member lists aligned 1:1 with core lexicon entries; UTF-8 LNGCAT01 v1 binary projection",
             },
             "frequency.bin": {
+                "feature_scope": "core (always bundled, including lingose-cli)",
                 "source": "Frequency List by Fabien Snauwaert, https://frequencylist.com/ (via installed Lingose 1.0.0 runtime.sqlite)",
                 "source_identity": runtime_identity,
                 "metadata": {
@@ -222,7 +307,7 @@ def sources(baseline):
              "license_reference": "https://github.com/skywind3000/ECDICT/blob/master/LICENSE"},
             {"name": "Frequency List", "credit": "Fabien Snauwaert", "license_reference": "https://frequencylist.com/"},
         ],
-        "notice_scope": "Preserves pinned upstream assertions and links, not a new license grant. Third-party works retain their licenses; no separate frequency-list license text is supplied by the pinned reference.",
+        "notice_scope": "Preserves pinned upstream assertions and links, not a new license grant. Third-party works retain their licenses; no separate frequency-list license text is supplied by the pinned reference. The lingose-cli binary builds lingose with default-features = false and excludes meaning.bin and categories.bin.",
     }, licenses["SOURCES.md"].read_bytes()
 
 
@@ -240,6 +325,18 @@ def rust_constants(resources, versions):
         lines.append(f'pub(crate) const {prefix}_SHA256: &str = "{metadata["sha256"]}";')
         for key in ("bytes", "strings", "entries", "labels", "members", "frequency_words", "pool_bytes"):
             lines.append(f"pub(crate) const {prefix}_{key.upper()}: usize = {metadata[key]};")
+    meaning = resources["meaning.bin"]
+    lines.append('#[cfg(feature = "meaning")]')
+    lines.append(f'pub(crate) const MEANING_SHA256: &str = "{meaning["sha256"]}";')
+    for key in ("bytes", "strings", "entries", "pool_bytes"):
+        lines.append('#[cfg(feature = "meaning")]')
+        lines.append(f"pub(crate) const MEANING_{key.upper()}: usize = {meaning[key]};")
+    categories = resources["categories.bin"]
+    lines.append('#[cfg(feature = "categories")]')
+    lines.append(f'pub(crate) const CATEGORIES_SHA256: &str = "{categories["sha256"]}";')
+    for key in ("bytes", "strings", "entries", "labels", "members", "pool_bytes"):
+        lines.append('#[cfg(feature = "categories")]')
+        lines.append(f"pub(crate) const CATEGORIES_{key.upper()}: usize = {categories[key]};")
     formatted = []
     for line in lines:
         if len(line) > 100 and " = " in line:
@@ -253,17 +350,26 @@ def rust_constants(resources, versions):
 def build_artifacts(projection, baseline):
     info = baseline["runtime"]["runtime_info"]
     versions = (info["lexicon_data_version"], info["frequency_data_version"])
-    lexicon, lex_counts = encode(projection.entries, projection.labels, projection.lists, [], versions)
+    core_entries = [[row[0], row[1], row[2], row[3], row[4], row[5], None, None, 0, row[9]]
+                    for row in projection.entries]
+    lexicon, lex_counts = encode(core_entries, [], [], [], versions)
+    meaning, meaning_counts = encode_meaning(projection.entries, versions)
+    categories, cat_counts = encode_categories(projection.entries, projection.labels, projection.lists, versions)
     frequency, freq_counts = encode([], [], [], projection.frequency, versions)
     resources = {"lexicon.bin": {**lex_counts, **identity(lexicon)},
+                 "meaning.bin": {**meaning_counts, **identity(meaning)},
+                 "categories.bin": {**cat_counts, **identity(categories)},
                  "frequency.bin": {**freq_counts, **identity(frequency)}}
     provenance, notices = sources(baseline)
-    artifacts = {"data/lexicon.bin": lexicon, "data/frequency.bin": frequency,
+    artifacts = {"data/lexicon.bin": lexicon,
+                 "data/meaning.bin": meaning,
+                 "data/categories.bin": categories,
+                 "data/frequency.bin": frequency,
                  "data/SOURCES.json": json_text(provenance).encode("utf-8"),
                  "data/UPSTREAM-SOURCES.md": notices,
                  "src/data_meta.rs": rust_constants(resources, versions)}
     manifest = {
-        "format_version": 1, "exporter_version": 2, "lexicon_schema": 1, "frequency_schema": 1,
+        "format_version": 1, "exporter_version": 3, "lexicon_schema": 1, "frequency_schema": 1,
         "ipsm_algorithm": 1, "max_skip_top": 5062,
         "runtime_data_version": info["data_version"],
         "lexicon_data_version": versions[0], "frequency_data_version": versions[1],
@@ -336,11 +442,13 @@ def main():
     require(directory == LIB_ROOT or directory.is_relative_to(ROOT / ".local"), "Export root must be the library crate or project .local")
     artifacts = guarded_artifacts()
     # Validate independently before writing, including all structural invariants.
-    from verify_data import decode
+    from verify_data import decode, decode_categories, decode_meaning
     baseline = json.loads(BASELINE.read_text(encoding="utf-8"))
     info = baseline["runtime"]["runtime_info"]
     versions = (info["lexicon_data_version"], info["frequency_data_version"])
-    decode(artifacts["data/lexicon.bin"], kind="lexicon", versions=versions)
+    entries, _, _ = decode(artifacts["data/lexicon.bin"], kind="lexicon", versions=versions)
+    decode_meaning(artifacts["data/meaning.bin"], entry_count=len(entries), versions=versions)
+    decode_categories(artifacts["data/categories.bin"], entries=entries, versions=versions)
     decode(artifacts["data/frequency.bin"], kind="frequency", versions=versions)
     persist_all(directory, artifacts, args.write)
     manifest = json.loads(artifacts["data/manifest.json"])

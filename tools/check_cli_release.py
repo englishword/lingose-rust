@@ -26,6 +26,22 @@ TARGETS = {
 }
 TEXT = "Abandon the book."
 ANNOTATED = "\u00c5bando\u030an \u1e6bhe\u030a book."
+FORBIDDEN_CLI_MARKERS = (
+    b"LNGCAT01",
+    b"LNGMNG01",
+    b"OXFORD_3000",
+    b"OXFORD_5000",
+    b"COCA_20000",
+    b"CET4_CET6",
+    b"fruit with red or yellow or green skin and sweet to tart crisp whitish flesh",
+)
+
+
+def check_core_only_binary(data: bytes) -> None:
+    """Fail closed if optional meaning/categories payloads appear in the CLI executable."""
+    require(b"LNGIDX01" in data, "CLI binary missing core LNGIDX01 resource header")
+    for marker in FORBIDDEN_CLI_MARKERS:
+        require(marker not in data, f"CLI binary must exclude optional dataset marker: {marker!r}")
 
 
 def identity(path):
@@ -206,6 +222,7 @@ def main():
         candidate = destination / "candidate" / name
         candidate.parent.mkdir()
         shutil.copy2(executable, candidate)
+        check_core_only_binary(candidate.read_bytes())
         report["binary"] = {"file": f"candidate/{name}", **identity(candidate)}
         smoke(candidate, report, save)
         require(inputs() == report["inputs"], "Build inputs changed during verification")

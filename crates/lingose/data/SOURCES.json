@@ -4,7 +4,7 @@
   "homepage": "https://lingose.com/",
   "license": "CC-BY-4.0",
   "license_file": "LICENSE",
-  "notice_scope": "Preserves pinned upstream assertions and links, not a new license grant. Third-party works retain their licenses; no separate frequency-list license text is supplied by the pinned reference.",
+  "notice_scope": "Preserves pinned upstream assertions and links, not a new license grant. Third-party works retain their licenses; no separate frequency-list license text is supplied by the pinned reference. The lingose-cli binary builds lingose with default-features = false and excludes meaning.bin and categories.bin.",
   "reference": {
     "baseline_sha256": "e483eece73275a41ab3664a43a6e9798305ecab66ef2125235017a08481f5eed",
     "distribution": "lingose",
@@ -13,8 +13,31 @@
   },
   "repository": "https://github.com/englishword/lingose-rust",
   "resources": {
+    "categories.bin": {
+      "adaptation": "Companion boolean category bitmaps and ordered member lists aligned 1:1 with core lexicon entries; UTF-8 LNGCAT01 v1 binary projection",
+      "feature_scope": "optional feature: categories (enabled by default in lingose library; excluded from lingose-cli)",
+      "fields": {
+        "categories": "Primarily original Lingose data; some labels rebuilt with external vocabulary lists"
+      },
+      "runtime_info": {
+        "data_version": "6b8230f818a7f34d0f98552466d45ede2b21696708b5d38904534e29b7e6702e",
+        "format_version": 1,
+        "frequency_data_version": "b6b9e367024c584afd814a8eac80a1f7abfa4b0cdbaa9ff20e810a28c34d0f09",
+        "frequency_max_rank": 5062,
+        "ipsm_algorithm_version": "1",
+        "lexicon_data_version": "a71cace592c49197b83ea1d56dfac6830b4e4603f72d43223cfed820cfb500a1",
+        "projection_version": 1,
+        "singleton": 1
+      },
+      "source": "Installed Lingose 1.0.0 runtime.sqlite precomputed read-only snapshot",
+      "source_identity": {
+        "bytes": 16244736,
+        "sha256": "6dd0148958ea149cea1a71849a619d78b6c560fbd9fd58c34c79ad87b08d455e"
+      }
+    },
     "frequency.bin": {
       "adaptation": "Exact Python-lowercase tokens and minimum original NUMBER, including phrases/punctuation and gaps",
+      "feature_scope": "core (always bundled, including lingose-cli)",
       "metadata": {
         "frequency_data_version": "b6b9e367024c584afd814a8eac80a1f7abfa4b0cdbaa9ff20e810a28c34d0f09",
         "frequency_max_rank": 5062
@@ -26,12 +49,33 @@
       }
     },
     "lexicon.bin": {
-      "adaptation": "Effective adopted public fields, annotation state and ordered category membership; UTF-8 v1 binary projection",
+      "adaptation": "Core adopted public fields (word, IPA, IPS, ISM, IPSM, root_lemma) and annotation state; UTF-8 v1 binary projection excluding meanings and categories",
+      "feature_scope": "core (always bundled, including lingose-cli)",
       "fields": {
-        "categories": "Primarily original Lingose data; some labels rebuilt with external vocabulary lists",
         "ipa": "Phonemizer 3.3.0 and eSpeak NG 1.52.0 generated IPA",
         "ips/ism/root_lemma": "Original Lingose data",
-        "ipsm": "Stored selected Lingose derivation with valid IPS/ISM dependencies; not recalculated",
+        "ipsm": "Stored selected Lingose derivation with valid IPS/ISM dependencies; not recalculated"
+      },
+      "runtime_info": {
+        "data_version": "6b8230f818a7f34d0f98552466d45ede2b21696708b5d38904534e29b7e6702e",
+        "format_version": 1,
+        "frequency_data_version": "b6b9e367024c584afd814a8eac80a1f7abfa4b0cdbaa9ff20e810a28c34d0f09",
+        "frequency_max_rank": 5062,
+        "ipsm_algorithm_version": "1",
+        "lexicon_data_version": "a71cace592c49197b83ea1d56dfac6830b4e4603f72d43223cfed820cfb500a1",
+        "projection_version": 1,
+        "singleton": 1
+      },
+      "source": "Installed Lingose 1.0.0 runtime.sqlite precomputed read-only snapshot",
+      "source_identity": {
+        "bytes": 16244736,
+        "sha256": "6dd0148958ea149cea1a71849a619d78b6c560fbd9fd58c34c79ad87b08d455e"
+      }
+    },
+    "meaning.bin": {
+      "adaptation": "Companion English/Chinese meaning table aligned 1:1 with core lexicon entries; UTF-8 LNGMNG01 v1 binary projection",
+      "feature_scope": "optional feature: meaning (enabled by default in lingose library; excluded from lingose-cli)",
+      "fields": {
         "meaning_en": "Adapted from ECDICT with extensive rewriting",
         "meaning_zh": "Translated from the English meanings"
       },

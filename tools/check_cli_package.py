@@ -57,7 +57,7 @@ def cli_inputs():
     manifest = tomllib.loads((CLI / "Cargo.toml").read_text(encoding="utf-8"))
     require(manifest["package"]["name"] == "lingose-cli" and
             manifest["package"]["version"] == "1.0.0", "Wrong CLI candidate")
-    require(manifest["dependencies"]["lingose"] == {"version": "1.0.0", "path": "../lingose"},
+    require(manifest["dependencies"]["lingose"] == {"version": "1.0.0", "path": "../lingose", "default-features": False},
             "CLI library dependency changed")
     names = {"Cargo.toml"}
     for pattern in manifest["package"]["include"]:
@@ -83,7 +83,8 @@ def check_includes(files):
             require(resolved in files, f"Rust include escapes package: {name}: {target}")
             targets.append({"source": name, "target": resolved})
     require({row["target"] for row in targets} ==
-            {"README.md", "data/lexicon.bin", "data/frequency.bin"}, "Unexpected Rust includes")
+            {"README.md", "data/lexicon.bin", "data/meaning.bin", "data/categories.bin", "data/frequency.bin"},
+            "Unexpected Rust includes")
     return targets
 
 
@@ -142,7 +143,7 @@ def main():
               "source_strategy": "Byte-checked workspace snapshot without .git; no VCS metadata fabricated",
               "boundaries": ["Windows x86_64 MSVC only", "CLI is a local path candidate, no CLI .crate",
                              "no registry consumer/install", "no upload or GitHub Release",
-                             "Frequency List and external category provenance gaps remain"]}
+                             "CLI excludes optional meaning/categories; Frequency List provenance gap remains"]}
     tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
     protected = {name: identity(ROOT / name) for name in tracked if name and (ROOT / name).is_file()}
     report["tracked_inputs_before"] = protected
@@ -197,7 +198,8 @@ def main():
         files, links = audit.audit_archive(saved)
         budget = json.loads((ROOT / "docs/performance-budget.json").read_bytes())["limits"]
         require(saved.stat().st_size <= budget["packaged_crate_bytes"] <= 10_000_000, "Compressed budget exceeded")
-        raw = sum(len(files[name]) for name in ("data/lexicon.bin", "data/frequency.bin"))
+        raw = sum(len(files[name]) for name in ("data/lexicon.bin", "data/meaning.bin",
+                                                "data/categories.bin", "data/frequency.bin"))
         require(raw <= budget["raw_runtime_resources_bytes"], "Raw runtime budget exceeded")
         report["archive"] = {"path": saved.relative_to(ROOT).as_posix(), **identity(saved),
                              "files": {name: audit.identity(data) for name, data in sorted(files.items())},
@@ -289,6 +291,11 @@ def main():
                                    ("cli", isolated / f"{label}-install/bin/lingose.exe")):
                 destination = runtime / f"{label}-{kind}.exe"
                 copy_checked(original, destination)
+            cli_bytes = (runtime / f"{label}-cli.exe").read_bytes()
+            require(b"LNGIDX01" in cli_bytes, "CLI binary missing core lexicon/frequency image")
+            for forbidden in (b"LNGCAT01", b"LNGMNG01", b"OXFORD_3000", b"OXFORD_5000", b"COCA_20000",
+                              b"CET4_CET6", b"fruit with red or yellow or green skin and sweet to tart crisp whitish flesh"):
+                require(forbidden not in cli_bytes, f"CLI binary leaked excluded optional payload: {forbidden!r}")
             binaries.append((label, runtime / f"{label}-cli.exe"))
         run("packaged-library-tests", ["cargo", "test", "--offline", "--locked", "--all-features"], package, clean)
         run("packaged-library-doc", ["cargo", "doc", "--offline", "--locked", "--no-deps", "--all-features"], package, clean)

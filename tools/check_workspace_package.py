@@ -23,8 +23,9 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 LIB_ROOT = REPO_ROOT / "crates/lingose"
 REQUIRED = {
     "README.md", "LICENSE", "SOURCES.md", "data/lexicon.bin",
-    "data/frequency.bin", "data/manifest.json", "data/SOURCES.json",
-    "data/UPSTREAM-SOURCES.md", "data/LICENSE", "third_party/unicode/LICENSE.txt",
+    "data/meaning.bin", "data/categories.bin", "data/frequency.bin",
+    "data/manifest.json", "data/SOURCES.json", "data/UPSTREAM-SOURCES.md",
+    "data/LICENSE", "third_party/unicode/LICENSE.txt",
     "docs/rust-api.md", "docs/distribution-provenance.json",
 }
 GENERATED = {"Cargo.toml.orig", ".cargo_vcs_info.json"}
