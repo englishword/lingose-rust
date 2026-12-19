@@ -1,0 +1,483 @@
+{
+  "annotation_context_coverage": {
+    "context_separator_inputs": 3112,
+    "morph_candidate_inputs": 3034,
+    "morph_candidate_tuples": 5109,
+    "public_assertions": 134,
+    "public_curated": 51,
+    "public_p0": 16,
+    "python_whitespace_scalars": 29,
+    "stem_predicate_inputs": 1018,
+    "wire_assertions": 47,
+    "wire_p0": 13,
+    "wire_specs": 20
+  },
+  "annotation_coverage": {
+    "accepted_scalar_bases": 298,
+    "base_inputs": 497,
+    "case_inputs": 1024,
+    "public_assertions": 30,
+    "public_curated": 10,
+    "public_p0": 5,
+    "scanner_inputs": 83
+  },
+  "annotation_frequency_coverage": {
+    "frequency_keys": 12048,
+    "p0_dynamic_type_errors_outside_rust_domain": [
+      [
+        "snapshot-0262",
+        "invalid-text"
+      ],
+      [
+        "snapshot-0263",
+        "invalid-text"
+      ],
+      [
+        "snapshot-0265",
+        "invalid-threshold"
+      ],
+      [
+        "snapshot-0266",
+        "invalid-threshold"
+      ],
+      [
+        "snapshot-0267",
+        "invalid-threshold"
+      ],
+      [
+        "snapshot-0269",
+        "keyword-only"
+      ]
+    ],
+    "prefix_inputs": 656,
+    "public_assertions": 192,
+    "public_cases": 164,
+    "public_p0_successes": 54,
+    "public_p0_value_errors": 2,
+    "special_keys": 0,
+    "wire_cases": 232,
+    "wire_p0": 24,
+    "wire_resource_p0": 3,
+    "wire_specs": 6
+  },
+  "annotation_generators": {
+    "generate_annotation_context_vectors.py": {
+      "bytes": 23086,
+      "sha256": "b3500e3ed55fa39ad65ee43c3c87126cb4ab3169c2674773c4beee2821621ab8"
+    },
+    "generate_annotation_frequency_vectors.py": {
+      "bytes": 25726,
+      "sha256": "351eed8e01a77ca37514c36531d1d1d69d90ca582ae2fb02a4c05d5cbd8bef89"
+    },
+    "generate_annotation_unicode.py": {
+      "bytes": 6533,
+      "sha256": "7840ddbb651ade073a1bb6a5218273adaef9d3f70b98da9587938e59f026819e"
+    },
+    "generate_annotation_vectors.py": {
+      "bytes": 15476,
+      "sha256": "d7ada57499eca75273e46b002560c4c86beac40073c27faa8f9b63dad4288d8b"
+    }
+  },
+  "annotation_unicode": {
+    "compiler_unicode": "Never consulted; no Unicode runtime dependency or MSRV change",
+    "counts": {
+      "accepted_base_scalars": 243,
+      "accepted_mark_scalars": 9,
+      "property_ranges": 1106,
+      "scalars": 1112064
+    },
+    "digest_format": "Ascending scalar: u32 LE codepoint, u8 flags (isalnum=1, isalpha=2, category M=4), u8 accepted NFD ASCII base or zero, u8 accepted NFD-mark predicate; when base nonzero, lower then upper as u32 LE UTF-8 length and UTF-8 bytes",
+    "format_version": 1,
+    "generator": {
+      "bytes": 6425,
+      "path": "tools/generate_annotation_unicode.py",
+      "sha256": "934a137b4ece5c07811a03f7ee66ad10f52261da8e7ee9e3d80ae93fb381be9f"
+    },
+    "license": "third_party/unicode/LICENSE.txt",
+    "nfd_scope": "Freeze Python 3.12/UCD 15 scanner properties and IPS-domain NFD/casing.\n\nNo general-purpose normalizer is shipped: a cluster is accepted only if its\nfirst scalar decomposes to ASCII plus permitted marks and every subsequent\nscalar decomposes solely to permitted marks. Reordering cannot change this\npredicate. Original clusters, not their decompositions, are cased and emitted.\n",
+    "provenance": {
+      "baseline": {
+        "bytes": 54162,
+        "path": "docs/reference-baseline.json",
+        "sha256": "9891742574b4c3c5ef5e420cb17d380094601803cddfc73e55062b7fccd54f01"
+      },
+      "installed_annotation": {
+        "bytes": 14266,
+        "path": "D:\\Python\\Python312\\Lib\\site-packages\\lingose\\annotation.py",
+        "sha256": "76355b9a0d71882f8407640740865529744e8eb9c6400081a0f764188bd4cbfc"
+      },
+      "installed_query": {
+        "bytes": 15574,
+        "path": "D:\\Python\\Python312\\Lib\\site-packages\\lingose\\query.py",
+        "sha256": "df4fc1c12c769b17918c056cb19570a79536991590926601b57dbb682e0c86b4"
+      },
+      "python": {
+        "executable": "D:\\Python\\Python312\\python.exe",
+        "implementation": "cpython",
+        "unicode_version": "15.0.0",
+        "version": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]"
+      },
+      "unicode_license": {
+        "bytes": 1995,
+        "copied_to": "third_party/unicode/LICENSE.txt",
+        "name": "Unicode License V3",
+        "reference_checkout": {
+          "head": "27e6cce8cf968f1ce1bf246670c2c4a428d464dc",
+          "path": "../lingose-typescript",
+          "status": [
+            " M tasks/handoff.md",
+            " M tasks/todo.md",
+            "?? docs/release-operation.md"
+          ]
+        },
+        "reference_path": "../lingose-typescript/tools/unicode/LICENSE.txt",
+        "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+        "source_manifest": {
+          "bytes": 619,
+          "path": "../lingose-typescript/tools/unicode/sources.json",
+          "sha256": "3f2e6724d3a56a7b6440475eee8ebb4334fc399d04dfee8067f29bf320db9571"
+        },
+        "url": "https://www.unicode.org/license.txt"
+      }
+    },
+    "scalar_sha256": "a9163d15442bfb25bcdda2f63ad2af30a0bcfe9ca1026c9add06a4093b8f5e78",
+    "tables": {
+      "bytes": 40416,
+      "path": "src/annotation_unicode_tables.rs",
+      "sha256": "e4d8b1df32139b34044947b87ab1fb7ba375bd0e5e633ef259e8655be01e9d8b"
+    },
+    "unicode_version": "15.0.0"
+  },
+  "build_arguments": [
+    "cargo",
+    "test",
+    "--offline",
+    "--locked",
+    "--release",
+    "--all-features",
+    "-p",
+    "lingose",
+    "--lib",
+    "--tests",
+    "--no-run",
+    "--message-format=json"
+  ],
+  "cargo": "cargo 1.93.1 (083ac5135 2025-12-15)",
+  "category_coverage": {
+    "complete_list_checks": 25,
+    "default_label": "CET4",
+    "distinct_ordered_members": 209759,
+    "exact_membership_checks": 1208040,
+    "labels": 24
+  },
+  "copy_directory": "E:\\git\\claude\\words\\lingose-rust\\.local\\queries-p4_1-07hkuvsk",
+  "independent_error_fixture_coverage": {
+    "p0_query_category_cases": 14,
+    "payload_sha256": "f0e3ee7a6e71f61c67cbad08dce1db25160ebe4ebb6286924e4444c6d03a626e",
+    "rare_cases": 197,
+    "rare_states": 10,
+    "records": [
+      44,
+      66
+    ],
+    "suites": 2
+  },
+  "inputs": {
+    "Cargo.lock": {
+      "bytes": 5797,
+      "sha256": "0efe3f28c66bcc4abd73216f841547328cf764743787b66afcd1d998215e1174"
+    },
+    "Cargo.toml": {
+      "bytes": 240,
+      "sha256": "2c7d78c0cb89af8501739a315db12692f4141b8c70815a6fcdbad0dab7cb253b"
+    },
+    "crates/lingose-cli/Cargo.toml": {
+      "bytes": 819,
+      "sha256": "9857e535d587043845ab4d4f58cc59089e4857d510dc616bb78b56a2de2ab97b"
+    },
+    "crates/lingose-cli/src/main.rs": {
+      "bytes": 12647,
+      "sha256": "201a048f02a7627110ccdd5b0c2ab70845551aca8f35281d2f1f70585f17d624"
+    },
+    "crates/lingose/Cargo.toml": {
+      "bytes": 1322,
+      "sha256": "5af36ce99d746c6a302ee92a2ad7b2eb4753901eb3eb0e75cbf66a1e5fcded54"
+    },
+    "crates/lingose/LICENSE": {
+      "bytes": 17023,
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744"
+    },
+    "crates/lingose/README.md": {
+      "bytes": 12203,
+      "sha256": "b8aac0babf8e0e4014d2d2c32d92d7b7655c5c715e8dc80d606b4356f998b4f2"
+    },
+    "crates/lingose/SOURCES.md": {
+      "bytes": 6044,
+      "sha256": "ee285461cc08f6e0e3f4a4e1b4b1888e40f1d95f91387aede57462a4e4ef838d"
+    },
+    "crates/lingose/data/categories.bin": {
+      "bytes": 1041012,
+      "sha256": "152d2bfaf80c8340260ff50e639b20fe58b145e155da6fb0872bdbcf937fd505"
+    },
+    "crates/lingose/data/frequency.bin": {
+      "bytes": 232696,
+      "sha256": "c4ae83a5cbd1230bc078f27d1cb00d0e400cca334c90d297de8fe27696d2f3c5"
+    },
+    "crates/lingose/data/lexicon.bin": {
+      "bytes": 5509912,
+      "sha256": "1696a96b8ab5e55470131e96cb1b8a198e3ce5129c48aef8ccee163a5926c898"
+    },
+    "crates/lingose/data/meaning.bin": {
+      "bytes": 4358411,
+      "sha256": "07aa7cb620cb2d32c3edcd79ac30be305298ddda70425bff0e2956f8a0b489fc"
+    },
+    "crates/lingose/examples/annotate.rs": {
+      "bytes": 414,
+      "sha256": "59e6d564a33328edbcc7dbe6e3145bdd75ebef0e6f0c99a5d6f9233ef4441c5a"
+    },
+    "crates/lingose/examples/query.rs": {
+      "bytes": 871,
+      "sha256": "56bc274599ea0f67fb7ebbd8195e7aaae04136e385614ce29ec1e6ebf704cb98"
+    },
+    "crates/lingose/src/annotation.rs": {
+      "bytes": 19775,
+      "sha256": "f73bfc0178dc0a0f51bdd0dd1f058f35ea70c9c49e57e43b65fa3b20e28f1247"
+    },
+    "crates/lingose/src/annotation_context_vectors.rs": {
+      "bytes": 321810,
+      "sha256": "c4822f296f94989005fbe24c3607e8a18e7bd7776f9cff7dbcbb18e996294458"
+    },
+    "crates/lingose/src/annotation_frequency_vectors.rs": {
+      "bytes": 24615,
+      "sha256": "3fe2ab1def5eefe96fb03c6e2e5479eeaa9b2466453a7211fb2ded1bdd3994b3"
+    },
+    "crates/lingose/src/annotation_unicode.rs": {
+      "bytes": 3734,
+      "sha256": "b034600f78e828ec83d0237006620acaaeddd3b3267043715b310ff1949c8d94"
+    },
+    "crates/lingose/src/annotation_unicode_tables.rs": {
+      "bytes": 40416,
+      "sha256": "e4d8b1df32139b34044947b87ab1fb7ba375bd0e5e633ef259e8655be01e9d8b"
+    },
+    "crates/lingose/src/annotation_vectors.rs": {
+      "bytes": 65657,
+      "sha256": "11924461cc466fc1d11f52cdc9d58002fe7b43e2fdfa2b97edb769975b0404af"
+    },
+    "crates/lingose/src/category.rs": {
+      "bytes": 1707,
+      "sha256": "e094bd4726e88df3e08b0cb67300de66fd1341117afc700776110459fcf6ba93"
+    },
+    "crates/lingose/src/data/annotation_context_vectors.rs": {
+      "bytes": 37586,
+      "sha256": "544f4694b9e56b2ede7f94734081606339e37f11cfe9eb77ad3f51404b9c38d7"
+    },
+    "crates/lingose/src/data/annotation_frequency_vectors.rs": {
+      "bytes": 89723,
+      "sha256": "bbbb13015d33ce7447731cf0d0d4dcd651b4495d94cbf94c76f1d1e3ecc9667c"
+    },
+    "crates/lingose/src/data/annotation_tests.rs": {
+      "bytes": 3391,
+      "sha256": "8e93e245faeb836c09853a1e91a8a7c8a91b4c381e50525d6e50cc198bd138cf"
+    },
+    "crates/lingose/src/data/cache_tests.rs": {
+      "bytes": 26795,
+      "sha256": "17b32d2c7350cf0394def28c3a0cc1bb02a50f7f058ef64c98b5adfcc09d0e22"
+    },
+    "crates/lingose/src/data/category_tests.rs": {
+      "bytes": 4243,
+      "sha256": "25c1b13cb2a75371978726a5fa3f0e4972edb2c4d395db6c88328cb909263918"
+    },
+    "crates/lingose/src/data/image.rs": {
+      "bytes": 26440,
+      "sha256": "3d0d66c32daeb7af1aa492a2e4d97fa5f4c89ac6178ae997903813ec9eb90bfe"
+    },
+    "crates/lingose/src/data/mod.rs": {
+      "bytes": 15178,
+      "sha256": "52c8460140543283f8703f4f5807ff527578612a3cd3ccebf39e9f2bbc834965"
+    },
+    "crates/lingose/src/data/p41_joint_error_tests.rs": {
+      "bytes": 5205,
+      "sha256": "abf15b054223a4c1e2fd3e5403ce493a2a9b55edafb6d312ab8a7b69d50f00de"
+    },
+    "crates/lingose/src/data/p41_query_fixture_tests.rs": {
+      "bytes": 62352,
+      "sha256": "96d11e2d1e59a4d2f19ae6a5935e0954911759b638657c6b35b4362d1d10d725"
+    },
+    "crates/lingose/src/data/tests.rs": {
+      "bytes": 24604,
+      "sha256": "afa2d860d823b5adb3ea488d79ab1a0b6ead301e3ed37287b50a4dae5aed8507"
+    },
+    "crates/lingose/src/data_meta.rs": {
+      "bytes": 2617,
+      "sha256": "01ee4e9234213278e54aea277d10db4843450cb9053eacfa3aa5fa04f4da59fc"
+    },
+    "crates/lingose/src/error.rs": {
+      "bytes": 2127,
+      "sha256": "73a3a3a1c0252486dfbf1ee9011d73ceb23e60151bf00199cf1a4be47e9c630f"
+    },
+    "crates/lingose/src/lib.rs": {
+      "bytes": 5727,
+      "sha256": "1858de827b558d98a94b411772ee1cca3b0bae877bc57d41471fa0ed8779bfe0"
+    },
+    "crates/lingose/src/query.rs": {
+      "bytes": 1598,
+      "sha256": "949e3cc6654ec848a803c539a7ef1a72372db8bd528abb64d7c62e0af48f15b4"
+    },
+    "crates/lingose/src/query_case.rs": {
+      "bytes": 5074,
+      "sha256": "5a9743208f383053676062490ebc53da17f7ef33aea8428a46940fe409a4dce7"
+    },
+    "crates/lingose/src/query_case_tables.rs": {
+      "bytes": 52751,
+      "sha256": "dfd2ddcd44b945da3231194f3db956129c478a54b75506d70514908f2be1d20e"
+    },
+    "crates/lingose/src/validation.rs": {
+      "bytes": 1663,
+      "sha256": "4b2d629ec52857ac81fd8db867b3fbbc5490f03161af686739db9890bd7f915c"
+    },
+    "crates/lingose/tests/annotation_context_vectors.rs": {
+      "bytes": 19467,
+      "sha256": "5ab2d22e55d393b5152b1ea1d9f838b28ab2474dc2c89d1a56626705e022397c"
+    },
+    "crates/lingose/tests/annotation_frequency_vectors.rs": {
+      "bytes": 39082,
+      "sha256": "26bb06148221fc6a9cb0b2dd51ae4926f569da8b11f6835c5f4a2f33692aeb1f"
+    },
+    "crates/lingose/tests/annotation_vectors.rs": {
+      "bytes": 3910,
+      "sha256": "97e4c35c85678104302d42d6c37be49f1162e128e4fb5695243eb06244f6e2c9"
+    },
+    "crates/lingose/tests/api_contract.rs": {
+      "bytes": 13469,
+      "sha256": "0d4e00c4d3037b0d8520988fd7459b7639db97b96bc04d08673285a35dd40e0c"
+    },
+    "crates/lingose/tests/category_vectors.rs": {
+      "bytes": 23383,
+      "sha256": "990006028d74d5743ad8a1bd93684da94b215f8bc4be4a27e9c5e99c98f68cd4"
+    },
+    "crates/lingose/tests/query_vectors.rs": {
+      "bytes": 11286,
+      "sha256": "23e5858dc808307431dcd1b93821fed17fe3bb7d0503ed5156b287c05e4ef623"
+    },
+    "crates/lingose/third_party/google-books-ngram/CC-BY-3.0.txt": {
+      "bytes": 19467,
+      "sha256": "e6bc9e9c474700b708f568bac9e5a8a9bcb2b1dad53442f5ba449fcb848b8e76"
+    },
+    "crates/lingose/third_party/unicode/LICENSE.txt": {
+      "bytes": 1995,
+      "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+    },
+    "tools/check_queries.py": {
+      "bytes": 11241,
+      "sha256": "818fe55900887689bbef79a157d11395277a4c95ba09e73b94fbf6ecd8a21b32"
+    },
+    "tools/generate_error_vectors.py": {
+      "bytes": 12540,
+      "sha256": "4fa181a9387ee4bd2177cdffcb766471adac1118df6f46088d921bc2d55383e7"
+    }
+  },
+  "installed_reference_unchanged": true,
+  "joint_resource_error_coverage": {
+    "cached_lexicon_frequency_data_version_combinations": 4,
+    "fully_skipped_english_main_error_variants": 2
+  },
+  "outputs": {
+    "annotation_context_vectors": "running 1 test\ntest pinned_python_complete_zero_threshold_annotation_outputs_match ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s",
+    "annotation_frequency_vectors": "running 2 tests\ntest pinned_python_value_errors_map_to_invalid_arguments ... ok\ntest pinned_python_snapshot_and_real_frequency_outputs_match ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+    "annotation_vectors": "running 1 test\ntest pinned_python_direct_annotation_outputs_match_public_default_and_zero_threshold ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+    "api_contract": "running 12 tests\ntest annotation_checks_threshold_before_text_nul ... ok\ntest every_word_entry_point_rejects_invalid_content ... ok\ntest errors_support_standard_thread_safe_error_handling ... ok\ntest word_boundaries_match_python_whitespace_without_normalizing_text ... ok\ntest word_validation_precedes_language_and_label_processing ... ok\ntest annotations_are_owned_and_concurrent_and_have_a_separate_case_policy ... ok\ntest frequency_annotations_are_owned_clamped_and_safe_for_concurrent_callers ... ok\ntest simple_queries_return_empty_unknowns_and_independent_owned_values ... ok\ntest concurrent_public_queries_return_identical_results ... ok\ntest default_functions_and_case_aliases_share_their_entry_points ... ok\ntest public_signatures_own_results_and_support_all_annotation_thresholds ... ok\ntest category_results_are_owned_and_safe_for_concurrent_callers ... ok\n\ntest result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s",
+    "category_vectors": "running 5 tests\ntest canonical_list_serializer_matches_independent_python_json_fixtures ... ok\ntest p0_snapshot_membership_values_and_errors_match_python ... ok\ntest p0_snapshot_invalid_list_labels_match_python ... ok\ntest p0_snapshot_labels_match_python_configuration_order ... ok\ntest p0_snapshot_complete_ordered_lists_match_python ... ok\n\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s",
+    "lingose": "running 83 tests\ntest data::cache_tests::cold_process_loader_probe ... ignored, loader-only release measurement in fresh processes via tools/check_loader.py\ntest annotation::context_vectors::pinned_python_context_separator_includes_all_29_whitespace_characters ... ok\ntest annotation::context_vectors::pinned_python_stem_predicates_match_spelling_rules ... ok\ntest annotation::vectors::pinned_python_cluster_bases_cover_all_accepted_scalars_and_invalid_marks ... ok\ntest annotation::vectors::pinned_python_case_alignment_preserves_clusters_and_input_punctuation ... ok\ntest annotation::frequency_vectors::pinned_python_literal_ignorecase_prefix_and_lower_membership_match ... ok\ntest annotation::vectors::pinned_python_scanner_uses_utf8_byte_ranges ... ok\ntest data::cache_tests::concurrent_initialization_failure_is_cached_and_cloned_as_an_error ... ok\ntest annotation::context_vectors::pinned_python_morph_candidates_match_all_sorted_candidates ... ok\ntest data::cache_tests::nonzero_annotation_reports_frequency_before_lexicon_and_caches_each_failure ... ok\ntest data::cache_tests::shared_types_are_send_and_sync ... ok\ntest data::cache_tests::shared_special_frequency_index_has_python_priority_and_original_numbers ... ok\ntest data::cache_tests::incompatible_version_failure_is_cached_without_becoming_a_missing_word ... ok\ntest data::cache_tests::simple_query_validates_before_loading_and_propagates_cached_resource_errors ... ok\ntest data::cache_tests::frequency_search_preserves_exact_spelling_and_inclusive_original_thresholds ... ok\ntest data::p41_joint_error_tests::p41_fully_skipped_english_still_reports_main_data_or_version_error ... ok\ntest data::tests::annotation_context_vectors::pinned_python_apostrophe_first_prefix_blocked ... ok\ntest data::tests::annotation_context_vectors::pinned_python_apostrophe_first_prefix_fallback ... ok\ntest data::tests::annotation_context_vectors::pinned_python_apostrophe_first_prefix_malformed ... ok\ntest data::p41_joint_error_tests::p41_all_joint_resource_failures_preserve_precedence_after_both_caches_fail ... ok\ntest data::tests::annotation_context_vectors::pinned_python_apostrophe_prefers_nt_prefix_and_cuts_unicode_scalars ... ok\ntest data::tests::annotation_context_vectors::pinned_python_inflection_buses_absent_first ... ok\ntest data::tests::annotation_context_vectors::pinned_python_inflection_buses_absent_second ... ok\ntest data::tests::annotation_context_vectors::pinned_python_inflection_buses_blocked_first ... ok\ntest data::tests::annotation_context_vectors::pinned_python_inflection_buses_blocked_second ... ok\ntest data::tests::annotation_context_vectors::pinned_python_inflection_buses_both_fallback ... ok\ntest data::tests::annotation_context_vectors::pinned_python_inflection_buses_both_malformed ... ok\ntest data::tests::annotation_context_vectors::pinned_python_inflection_buses_different_outputs ... ok\ntest data::tests::annotation_context_vectors::pinned_python_inflection_buses_fallback_first ... ok\ntest data::tests::annotation_context_vectors::pinned_python_inflection_buses_fallback_second ... ok\ntest data::tests::annotation_context_vectors::pinned_python_inflection_buses_malformed_first ... ok\ntest data::tests::annotation_context_vectors::pinned_python_inflection_buses_same_outputs ... ok\ntest data::tests::annotation_context_vectors::pinned_python_inflection_buses_malformed_second ... ok\ntest data::tests::annotation_context_vectors::pinned_python_inflection_candidate_first_existing_variant ... ok\ntest data::tests::annotation_context_vectors::pinned_python_inflection_projection_keeps_clusters_and_spelling ... ok\ntest data::tests::annotation_context_vectors::pinned_python_p0_complete_fixture ... ok\ntest data::tests::annotation_context_vectors::pinned_python_saved_states_precede_context_and_fallback ... ok\ntest data::tests::annotation_frequency_vectors::pinned_python_frequency_precedes_saved_states_and_all_fallbacks ... ok\ntest data::tests::annotation_frequency_vectors::pinned_python_p0_complete_frequency_fixture ... ok\ntest data::tests::annotation_frequency_vectors::pinned_python_resource_fixture_outcomes_match ... ok\ntest data::tests::annotation_frequency_vectors::pinned_python_frequency_uses_saved_inflection_keys_without_stem_expansion ... ok\ntest data::tests::annotation_frequency_vectors::pinned_python_special_longest_consumption_membership_and_context ... ok\ntest data::tests::annotation_frequency_vectors::pinned_python_special_patterns_are_literal_escaped_ascii ... ok\ntest data::tests::annotation_tests::direct_annotation_stops_at_first_existing_variant_and_keeps_all_other_bytes ... ok\ntest data::tests::category_tests::category_queries_preserve_registry_order_empty_classes_and_exact_membership ... ok\ntest data::tests::category_tests::category_queries_support_all_32_bits_and_a_zero_label_registry ... ok\ntest data::tests::annotation_frequency_vectors::pinned_python_special_python_unicode_neighbor_boundaries ... ok\ntest data::tests::every_truncation_and_huge_section_count_returns_error_without_panicking ... ok\ntest data::tests::fixture_frequency_keeps_raw_number_gaps_phrases_and_punctuation ... ok\ntest data::tests::fixture_preserves_null_empty_unicode_states_and_business_order ... ok\ntest data::tests::fixture_supports_all_32_category_bits_and_scalar_order ... ok\ntest data::tests::frequency_matching_rejects_non_ascii_keys_without_corrupting_the_wire_parser ... ok\ntest data::cache_tests::annotation_caps_the_threshold_before_the_resource_request ... ok\ntest data::tests::incompatible_versions_take_precedence_over_the_changed_hash ... ok\ntest data::cache_tests::unused_resources_and_skip_zero_obey_the_annotation_loading_policy ... ok\ntest data::tests::p41_query_fixture_tests::p41_independent_unavailable_state_fixtures ... ok\ntest data::tests::p41_query_fixture_tests::p41_fixed_p0_query_category_fixtures ... ok\ntest data::tests::pinned_identity_checks_length_hash_and_each_expected_count ... ok\ntest data::tests::rejects_bad_magic_extra_bytes_and_cross_resource_sections ... ok\ntest data::tests::rejects_invalid_entry_references_spelling_order_and_annotation_states ... ok\ntest data::cache_tests::real_annotation_frequency_loading_errors_precede_skips_and_are_cached ... ok\ntest data::cache_tests::sixteen_threads_share_one_initialization_and_identical_borrowed_outputs ... ok\ntest data::tests::rejects_invalid_pool_boundaries_utf8_and_string_order ... ok\ntest data::tests::rejects_frequency_bad_keys_numbers_duplicates_and_order ... ok\ntest data::tests::rejects_label_range_member_and_bitmap_disagreement ... ok\ntest data::cache_tests::real_resources_are_independent_lazy_and_reused_without_rebuilding ... ok\ntest data::tests::simple_query_preserves_independent_projection_empty_text_and_original_bytes ... ok\ntest data::tests::simple_query_exact_entries_block_lowercase_even_with_unavailable_fields ... ok\ntest query_case::tests::accepted_queries_cannot_trigger_contextual_final_sigma ... ok\ntest query_case::tests::fallback_predicate_is_first_uppercase_and_no_later_uppercase ... ok\ntest query_case::tests::full_lowercase_preserves_python_titlecase_expansion_and_uppercase_properties ... ok\ntest query_case::tests::post_baseline_unicode_assignments_keep_the_unicode_15_behavior ... ok\ntest data::cache_tests::annotation_uses_real_scanner_before_resources_and_propagates_errors ... ok\ntest data::tests::single_byte_mutations_never_panic_even_with_recomputed_identities ... ok\ntest data::cache_tests::category_queries_validate_word_then_resource_then_label_without_frequency ... ok\ntest data::cache_tests::exact_index_retains_every_precise_key_and_borrows_resource_strings ... ok\ntest data::cache_tests::categories_companion_is_lazy_cached_and_propagates_errors_before_label_validation ... ok\ntest data::cache_tests::meaning_companion_is_lazy_cached_and_propagates_errors_for_unknown_words ... ok\ntest query_case::tests::every_scalar_matches_the_pinned_python_uppercase_and_lowercase_digest ... ok\ntest data::cache_tests::complete_decoded_logical_content_matches_the_independent_p2_1_identity ... ok\ntest annotation_unicode::tests::every_scalar_matches_python_scanning_nfd_predicate_and_accepted_casing ... ok\ntest data::cache_tests::category_public_membership_matches_complete_lists_for_every_exact_word ... ok\ntest data::tests::annotation_tests::repeated_apostrophe_tails_use_heap_frames_and_do_not_change_shared_queries ... ok\n\ntest result: ok. 82 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.47s",
+    "query_vectors": "running 1 test\ntest p0_snapshot_simple_queries_match_python ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s"
+  },
+  "p0_fixture": {
+    "bytes": 118358,
+    "sha256": "47a1eb728048f79bff852a758448f4b14c70c744216c0216c74d24f5b0ec600b"
+  },
+  "p0_simple_query_assertions": 112,
+  "phase": "P4.1",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "runtime_inputs": [
+    "annotation_vectors-1f178beb96d388e0.exe",
+    "annotation_context_vectors-c66d652df9bb3dd6.exe",
+    "annotation_frequency_vectors-5a4684cc2f4b0d6f.exe",
+    "category_vectors-eed6b2434b2c976d.exe",
+    "query_vectors-e7997856ea84813c.exe",
+    "api_contract-05fbabdd15cc3976.exe",
+    "lingose-d63081b618f619c3.exe"
+  ],
+  "rustc": "rustc 1.93.1 (01f6ddf75 2026-02-11)\nbinary: rustc\ncommit-hash: 01f6ddf7588f42ae2d7eb0a2f21d44e8e96674cf\ncommit-date: 2026-02-11\nhost: x86_64-pc-windows-msvc\nrelease: 1.93.1\nLLVM version: 21.1.8",
+  "scope": "All query/category/annotation regressions and P4.1 independent unavailable-state/P0 query-category fixtures plus joint resource Data/Version failures and cache precedence. Full public differential results are recorded separately in full-differential-verification.json. Not performance acceptance, minimum-version testing, packaged-crate checks or publication.",
+  "unicode": {
+    "artifacts": {
+      "src/query_case_tables.rs": {
+        "bytes": 52751,
+        "sha256": "dfd2ddcd44b945da3231194f3db956129c478a54b75506d70514908f2be1d20e"
+      },
+      "third_party/unicode/LICENSE.txt": {
+        "bytes": 1995,
+        "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+      }
+    },
+    "compiler_unicode": "Rust compiler Unicode properties and casing are never consulted",
+    "counts": {
+      "nonidentity_lowercase_mappings": 1433,
+      "scalars": 1112064,
+      "uppercase_ranges": 651,
+      "uppercase_scalars": 1951
+    },
+    "format_version": 1,
+    "generator": {
+      "bytes": 11187,
+      "path": "tools/generate_query_case.py",
+      "sha256": "23716d0616d641108dff27ccd128f96b6a03b4c0a484972fa50c60f5408166f3"
+    },
+    "lowercase_equivalence": "Python default lower has one language-independent contextual mapping, Final_Sigma. Capital Sigma U+03A3 is Uppercase, so accepted fallback input can contain it only at index zero. Final_Sigma requires a preceding cased character, which is impossible there. Thus per-scalar full lower mappings equal whole-string lower on this accepted input domain. Later titlecase scalars are permitted and must also be lowered.",
+    "provenance": {
+      "baseline": {
+        "bytes": 54162,
+        "path": "docs/reference-baseline.json",
+        "sha256": "9891742574b4c3c5ef5e420cb17d380094601803cddfc73e55062b7fccd54f01"
+      },
+      "installed_query": {
+        "bytes": 15574,
+        "path": "D:\\Python\\Python312\\Lib\\site-packages\\lingose\\query.py",
+        "sha256": "df4fc1c12c769b17918c056cb19570a79536991590926601b57dbb682e0c86b4"
+      },
+      "python": {
+        "executable": "D:\\Python\\Python312\\python.exe",
+        "implementation": "cpython",
+        "unicode_version": "15.0.0",
+        "version": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]"
+      },
+      "unicode_license": {
+        "bytes": 1995,
+        "copied_to": "third_party/unicode/LICENSE.txt",
+        "name": "Unicode License V3",
+        "reference_checkout": {
+          "head": "27e6cce8cf968f1ce1bf246670c2c4a428d464dc",
+          "path": "../lingose-typescript",
+          "status": [
+            " M tasks/handoff.md",
+            " M tasks/todo.md",
+            "?? docs/release-operation.md"
+          ]
+        },
+        "reference_path": "../lingose-typescript/tools/unicode/LICENSE.txt",
+        "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+        "source_manifest": {
+          "bytes": 619,
+          "path": "../lingose-typescript/tools/unicode/sources.json",
+          "sha256": "3f2e6724d3a56a7b6440475eee8ebb4334fc399d04dfee8067f29bf320db9571"
+        },
+        "url": "https://www.unicode.org/license.txt"
+      }
+    },
+    "reproduce": "D:\\Python\\Python312\\python.exe -I -B -X utf8 tools/generate_query_case.py --check",
+    "scalar_digest_format": "For every Unicode scalar in ascending numeric order: u32 little-endian scalar, u8 Python isupper (0/1), u32 little-endian byte length of Python scalar.lower(), then its UTF-8 bytes; surrogates excluded",
+    "scalar_sha256": "82f0038842bd8f142215338cc3b3e04ee7269dbe93dfc6446c3dd926a4068837",
+    "scope": "Simple-query fallback only; no normalization, case folding, locale tailoring, or annotation casing",
+    "selection": "Only first scalar Uppercase and no later scalar Uppercase; return a variant only when the lowered string changes",
+    "unicode_version": "15.0.0"
+  }
+}

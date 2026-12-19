@@ -38,8 +38,9 @@
 
 ## V1.1.4：全量回归、差分、性能与本地打包/发行预检
 
-- [ ] V1.1.4 执行全量 50,335 词差分（含 24 分类与长文本标注）、性能与内存复核、CLI 进程测试、`lingose 1.1.0` 真实 `.crate` 打包与 dry-run、隔离 CLI 候选验证、以及 Windows 本地发行包 `package`/`verify`（含 `check_core_only_binary` 与零未决来源校验）。
-  - 产出：`docs/correctness-regression-verification-1.1.0.json`、`docs/full-differential-verification-1.1.0.json`、`docs/cli-process-verification-1.1.0.json` 及 `.local/` 打包/性能/发行收据（不覆盖历史 `0.2.0`/`1.0.0` 证据）。
+- [x] V1.1.4 执行全量 50,335 词差分（含 24 分类与长文本标注）、性能与内存复核、CLI 进程测试、`lingose 1.1.0` 真实 `.crate` 打包与 dry-run、隔离 CLI 候选验证、以及 Windows 本地发行包 `package`/`verify`（含 `check_core_only_binary` 与零未决来源校验）。
+  - 产出：`docs/correctness-regression-verification-1.1.0.json`、`docs/full-differential-verification-1.1.0.json`、`docs/cli-process-verification-1.1.0.json`；性能报告 `.local/p42-performance-apu05z5z/report.json`；打包收据 `.local/cli43-m0uym230/report.json`；Windows 发行预检 `.local/v110-release-20261219-004606/`（不覆盖历史 `0.2.0`/`1.0.0` 证据）。
+  - 验收：隔离回归 7 二进制通过；全量差分 **1,862,691** 个结果零差异；性能与内存全部固定预算通过（0 失败，100k 词标注 `skip_top=0/1000/5000` 中位 `113.3/131.0/117.7 ms`）；CLI 26 场景 / 182 进程全文一致；`lingose-1.1.0.crate` 44 文件 / `4,038,338` 字节（SHA-256 `93dd4e76...`，`--dry-run` 同字节），原始数据 `11,142,031` 字节（< 12 MB），隔离 18 API + 25 CLI smoke + 二进制剔除检查通过；Windows `lingose-v1.1.0-windows-x86_64.zip` `2,255,702` 字节 / 45 文件（含 `CC-BY-3.0.txt`、`unresolved_provenance: []`、`lingose.exe` `6,569,984` 字节）、`check_core_only_binary` 与 16/16 解压原生运行通过。
 
 ## V1.1.5：GitHub Actions 五平台构建与 MSRV 1.85 验收（需远端推送）
 

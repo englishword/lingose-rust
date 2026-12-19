@@ -2,26 +2,37 @@
 
 ## 当前恢复点
 
-- 活动计划：[todo_winget_compliance.md](todo_winget_compliance.md)（已完成的 `1.0.0` 计划 [todo_1.0.0.md](todo_1.0.0.md) 保持原样）。
-- 针对 [microsoft/winget-pkgs#504965](https://github.com/microsoft/winget-pkgs/pull/504965) 中 `denelon` 的审核意见（WinGet Policy 2.2），已确定采用 **F1 + K1** 方案：
-  - **F1 规格已完成**：已写入 `../frequency-list/TASK.md`（要求用允许商用、衍生与打包再分发的合规词频源替换原 `CC BY-NC-ND 4.0` Frequency List）。
-  - **K1 已全部完成并验证**：`lingose` 已按零重复拆分 `lexicon.bin`（核心 5,509,912 B）+ `meaning.bin`（4,358,411 B，`feature = "meaning"`）+ `categories.bin`（1,041,012 B，`feature = "categories"`）+ `frequency.bin`（200,272 B），`default = ["meaning", "categories"]` 保持库 18 个公共 API 零破坏；`lingose-cli` 已切换为 `default-features = false`，物理剔除 `categories.bin`（`kind`）与 `meaning.bin`（`ECDICT`），并已更新所有声明、CLI-scoped `release/notices/sources/SOURCES.json` 与二进制载荷守卫。
-- **暂未升版、暂未打 tag、暂未推送远端发布**：当前版本仍维持 `1.0.0`（绝不触碰已发布的 `v1.0.0` 资产），待 `../frequency-list/` 完成 F1 并同步 `frequency.bin` 后，再统一升版发布新的不可变版本（如 `v1.0.1` / `v1.1.0`）并更新 WinGet PR #504965。
+- 活动计划：[todo_1.1.0.md](todo_1.1.0.md)（关联 [todo_winget_compliance.md](todo_winget_compliance.md)；已完成的 `1.0.0` / `0.2.0` / `0.1.0` 计划保持原样）。
+- **`1.1.0` 本地同步、合规收口与全量验证（`V1.1.0`–`V1.1.4`）已全部完成**：
+  - 数据基线已同步至本机已安装 Python `lingose 1.1.0`（`runtime.sqlite` SHA-256 `b7b26c53...`，16,318,464 B），采用原厂 CC BY 4.0 `lingose-frequency` Top 5,000 词频表（12,048 词形、0 特殊多词键、`MAX_SKIP_TOP = 5000`，更大 `skip_top` 如 `5062` 仍兼容截断至 `5000`）。
+  - K1 特性拆分保持完整：`lingose` 默认特性 `default = ["meaning", "categories"]` 保留全部 18 个公共 API；`lingose-cli` 以 `default-features = false` 物理排除 `meaning.bin`（ECDICT）与 `categories.bin`（`kind`）。
+  - 随库 crate（`crates/lingose/third_party/google-books-ngram/CC-BY-3.0.txt`）与 CLI 发行归档（`release/notices/licenses/google-books-ngram/CC-BY-3.0.txt`）附带 verbatim CC BY 3.0 原文快照（19,467 B，SHA-256 `e6bc9e9c...`），`release/notices.json` 中 **`unresolved_provenance = []`**，活跃源码/文档/发行通知中已彻底清除旧 `Frequency List` 版权残留。
+- **尚未推送远端或对外发布**：本地 `main` 领先 `origin/main`，尚未执行 `git push`、crates.io 上传、打 `v1.1.0` tag、四渠道清单更新或回复 WinGet PR [microsoft/winget-pkgs#504965](https://github.com/microsoft/winget-pkgs/pull/504965)（绝不触碰已发布的 `v1.0.0` 资产字节）。
 
-## K1 验证状态与关键指纹
+## 1.1.0 验证状态与关键指纹
 
-- `tools/export_data.py --check` & `tools/verify_data.py`：全量 50,335 词 / 7 字段 / 24 分类 / 209,759 成员 / 10,620 频率词与已安装 Python `1.0.0` 零差异；
-  - `lexicon.bin`: 5,509,912 B (`936b100f4a8c939938a1e9aba0454cdc9ca3d410aea636f6eadc7e2dcc38b6e3`)
-  - `meaning.bin`: 4,358,411 B (`269db06b847c26e73388cddaa6dc05788ed55bd04b14877db8c5b3ed293a6a54`)
-  - `categories.bin`: 1,041,012 B (`5bb27170343c32d6f4429de84759f8133a5595210986ec5b9d07dc1edb49558a`)
-  - `frequency.bin`: 200,272 B (`4134f7acb8b42fe06f8e6390f97fa01f19d22094a46c3455acc155680177aa74`，未变)
-- Python 单元测试：`tests/test_*.py` 全部 **107 项通过**。
-- Rust 检查：`cargo fmt --all -- --check`、5 组 `clippy -D warnings`、`cargo doc`（全特性 + `--no-default-features`）、`lingose` 4 种特性组合测试、workspace 全量测试（133 项 + 7 项 doctest）、`lingose-cli` 29 项测试、`differential-probe` 与 `performance-probe` 编译检查全部通过。
-- 打包与二进制载荷审计：
-  - `tools/check_cli_package.py`（`.local/cli43-o7o4sje0/report.json`）：`lingose` `.crate` 4,020,722 B（< 5 MB 预算），原始数据 11,109,607 B（< 12 MB 预算），隔离 `current-cli.exe` 6,537,728 B（较原 ~11.4 MB 减少约 4.9 MB），25 项 CLI smoke 及零泄露检查通过；
-  - `tools/check_cli_release.py` + `tools/package_cli_binary.py package/verify`（`.local/k1-release-20261214-103554/`）：Windows 独立归档 `lingose-v1.0.0-windows-x86_64.zip` 2,237,811 B（44 文件），`excluded_optional_library_resources = ["meaning.bin", "categories.bin"]`，`unresolved_provenance` 仅剩 Frequency List 1 项，`check_core_only_binary`（不含 `LNGCAT01`/`LNGMNG01`/`OXFORD_3000`/`OXFORD_5000`/`COCA_20000`/`CET4_CET6`/ECDICT 释义）与 16 项原生解压运行检查通过。
+- 基线与向量：
+  - `docs/reference-baseline-1.1.0.json`（SHA-256 `7a2e8090...`）、`docs/reference-baseline-1.1.0.md`
+  - `tests/fixtures/python-api-1.1.0.json`（313 项，SHA-256 `b76bad28...`）
+- 导出与独立校验（50,335 词 / 7 字段 / 24 分类 / 209,759 成员 / 12,048 频率词键零差异；独立 Python 逻辑摘要 `4a368a86...`）：
+  - `lexicon.bin`: 5,509,912 B (`1696a96b8ab5e55470131e96cb1b8a198e3ce5129c48aef8ccee163a5926c898`)
+  - `meaning.bin`: 4,358,411 B (`07aa7cb620cb2d32c3edcd79ac30be305298ddda70425bff0e2956f8a0b489fc`)
+  - `categories.bin`: 1,041,012 B (`152d2bfaf80c8340260ff50e639b20fe58b145e155da6fb0872bdbcf937fd505`)
+  - `frequency.bin`: 232,696 B (`c4ae83a5cbd1230bc078f27d1cb00d0e400cca334c90d297de8fe27696d2f3c5`)
+  - 原始资源总计：`11,142,031` B（< 12,000,000 B 预算）
+- 单测与代码检查：107/107 Python 单测、6 个向量生成器 `--check`、`cargo fmt --all -- --check`、5 组 `clippy -D warnings`、双模式 `cargo doc`、四特性组合 `lingose` 测试、workspace 全量测试与 7 项 doctest、两探针编译检查全部通过。
+- 全量差分、性能与 CLI 进程：
+  - `docs/correctness-regression-verification-1.1.0.json`（隔离 7 二进制全通过）
+  - `docs/full-differential-verification-1.1.0.json`（**1,862,691** 完整结果零差异）
+  - `.local/p42-performance-apu05z5z/report.json`（全部固定预算通过，0 失败；冷启中位 25.5 ms，100k 词标注 `0/1000/5000` 中位 113.3/131.0/117.7 ms）
+  - `docs/cli-process-verification-1.1.0.json`（26 场景 / 182 进程全输出匹配）
+- 打包与 Windows 发行归档预检：
+  - `.local/cli43-m0uym230/report.json`：`lingose-1.1.0.crate` 44 文件 / `4,038,338` B（SHA-256 `93dd4e76...`，< 5 MB 预算，`cargo publish -p lingose --dry-run --locked --all-features` 同字节），隔离 18 API + 25 CLI smoke + 核心二进制守卫通过；
+  - `.local/v110-release-20261219-004606/`：`lingose-v1.1.0-windows-x86_64.zip` `2,255,702` B / 45 文件（含 `CC-BY-3.0.txt`、`unresolved_provenance = []`、`lingose.exe` `6,569,984` B），`check_core_only_binary` 与 16/16 解压原生运行通过。
 
 ## 精确下一步
 
-1. 在 `../frequency-list/` 中按照 `../frequency-list/TASK.md` 执行 F1，生成合规、可商用、可衍生再分发的英语词频表及完整来源/许可材料。
-2. F1 完成后，先在 `../lingose-python` 替换频率表并导出新 `runtime.sqlite`，再回到本仓库同步导出新 `frequency.bin`、清空 `release/notices.json` 中的最后一项 `unresolved_provenance`，统一升级版本号发布新不可变版本（如 `v1.0.1` / `v1.1.0`）并更新 WinGet PR #504965。
+待用户确认远端推送与发布后依次执行：
+1. **V1.1.5**：推送 `main`（去掉 `[skip ci]` 或手动触发 `CLI release candidates`），在 GitHub Actions 验收 `MSRV 1.85.0`、五平台原生构建/测试/精简二进制守卫与无源码下载归档运行。
+2. **V1.1.6**：按 `lingose 1.1.0` → crates.io 索引/`docs.rs` → `lingose-cli 1.1.0` 注册表打包/dry-run/发布 → 推送 `v1.1.0` tag 发布五平台公开 GitHub Release → 新增并运行 `tools/check_registry_consumer_110.py` 全量验收。
+3. **V1.1.7**：基于 `v1.1.0` 正式资产更新 Scoop、Homebrew、Chocolatey、WinGet `1.1.0` 清单（保留 `0.2.0`/`1.0.0` 不动），CI 四渠道原生验收、上传 Chocolatey `1.1.0`，并更新与逐条回复 WinGet PR [microsoft/winget-pkgs#504965](https://github.com/microsoft/winget-pkgs/pull/504965)。
