@@ -1,6 +1,19 @@
-# Chocolatey 与 WinGet 手动提交（Lingose 1.0.0 / 0.2.0）
+# Chocolatey 与 WinGet 手动提交（Lingose 1.1.0 / 1.0.0 / 0.2.0）
 
-## 1.0.0 最新状态（2026-12-12）
+## 1.1.0 最新状态（2026-12-19）
+
+- **四渠道原生 CI 验收已全部通过**：[Run #50453465153](https://github.com/englishword/lingose-rust/actions/runs/50453465153)（commit `5e06db6`），Scoop（`lingose/lingose`）与 Homebrew（`englishword/lingose/lingose`）已直接上线 `1.1.0`。
+- **WinGet `1.1.0` 已原位更新社区 PR 并回复审核意见**：[microsoft/winget-pkgs#504965](https://github.com/microsoft/winget-pkgs/pull/504965) 已更新至 `1.1.0` 清单（fork 提交 `b58d8700`，仅包含 `manifests/l/Lingose/Lingose/1.1.0/` 3 份 YAML，`license/cla` 通过），并已发表逐条回复（[comment #7862304685](https://github.com/microsoft/winget-pkgs/pull/504965#issuecomment-7862304685)）说明 `lingose.com/about/` CC BY 4.0 对齐、K1 物理剔除未用数据集、F1 替换为 CC BY 4.0 `lingose-frequency`（附 CC BY 3.0 原文、`unresolved_provenance: []`）及新不可变 Release `v1.1.0`；当前等待微软自动化验证与审核合并。
+- **Chocolatey `1.1.0` 已完成本地打包待用户隐藏密钥上传**：`.local\community-submit-prep\lingose.1.1.0.nupkg`（3,195 字节，SHA-256 `8c5170ad5a58939d80a2058e7528c5ca223fa7951e53663b72f6a054eb5140e8`，纯下载型，无内嵌 exe）已构建并由 CI 验证通过。由于本机 Chocolatey 2.4.3 的 `choco push` 此前持续返回 HTTP 400 且 API key 不得交由代理处理，请在你的本地 PowerShell 运行以下单行命令手动输入隐藏 API key 上传（成功后检查 <https://community.chocolatey.org/packages/lingose/1.1.0>，切勿重复上传）：
+
+```powershell
+Set-Location 'E:\git\claude\words\lingose-rust'
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File '.\tools\push_chocolatey_with_response.ps1'
+```
+
+---
+
+## 1.0.0 历史状态（2026-12-12）
 
 - **四渠道原生 CI 验收已全部通过**：[Run #49057578734](https://github.com/englishword/lingose-rust/actions/runs/49057578734)（commit `6d79b46`），Scoop（`lingose/lingose`）与 Homebrew（`englishword/lingose/lingose`）已直接上线 `1.0.0`。
 - **WinGet `1.0.0` 已提交社区 PR**：[microsoft/winget-pkgs#504965](https://github.com/microsoft/winget-pkgs/pull/504965)（`license/cla` 及步骤 01–07 均已通过，旧 `0.2.0` PR #457881 已附新链接关闭），当前等待微软安装验证与维护者合并入索引。

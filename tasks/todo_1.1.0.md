@@ -56,3 +56,7 @@
 ## V1.1.7：四渠道 1.1.0 更新与 WinGet PR #504965 收口（需用户确认）
 
 - [ ] V1.1.7 基于正式 `v1.1.0` 资产更新 Scoop、Homebrew、Chocolatey、WinGet `1.1.0` 清单（保留 `0.2.0` 与 `1.0.0` 清单不变），完成 CI 原生验收、Chocolatey 1.1.0 上传，并更新/回复 WinGet PR [microsoft/winget-pkgs#504965](https://github.com/microsoft/winget-pkgs/pull/504965)。
+  - [x] 四渠道 `1.1.0` 清单与工具更新（提交 `5e06db6`）：`bucket/lingose.json`、`Formula/lingose.rb`、`packaging/chocolatey/`、`packaging/winget/manifests/l/Lingose/Lingose/1.1.0/`（保留 `0.2.0/` 与 `1.0.0/` 不动）、`.github/workflows/package-channels.yml`、`tools/check_package_channels.py`、`tools/push_chocolatey_with_response.ps1`。本地 `winget validate`、`choco pack`（`.local/community-submit-prep/lingose.1.1.0.nupkg`，3,195 B，SHA-256 `8c5170ad...`，纯下载型）及 107/107 Python 单测通过。
+  - [x] 四渠道原生 CI 验收：`Package channel acceptance` run `50453465153`（`5e06db6`）全部 3 个平台作业（`WinGet then Scoop then Chocolatey`、`Homebrew (macos-15-intel)`、`Homebrew (macos-15)`）全部 `success`；Scoop 与 Homebrew 已上线 `1.1.0`。
+  - [x] WinGet PR #504965 更新与回复：已将 `Prefee/winget-pkgs` 分支快进更新至 `1.1.0` 3 份清单（提交 `b58d8700`，标题更新为 `New package: Lingose.Lingose version 1.1.0`，`license/cla` 通过），并发表逐条回复（`#issuecomment-7862304685`）响应 `denelon` 的两项合规意见；待微软自动化验证及维护者合并。
+  - [ ] Chocolatey `1.1.0` 手动上传与社区状态回填：待用户在本地 PowerShell 运行 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File '.\tools\push_chocolatey_with_response.ps1'` 输入隐藏 API key 上传 `.local\community-submit-prep\lingose.1.1.0.nupkg`（返回 `HTTP 201 Created` 后更新本项并跟踪审核）。

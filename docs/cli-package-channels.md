@@ -1,5 +1,28 @@
 # CLI7 package channels
 
+## 1.1.0 update (2026-12-19)
+
+All four package channels have been updated to the public
+[`v1.1.0` Release](https://github.com/englishword/lingose-rust/releases/tag/v1.1.0)
+(Release ID `488828520`, [receipt](cli-github-release-1.1.0-verification.json),
+`unresolved_provenance: []`, bundling `licenses/google-books-ngram/CC-BY-3.0.txt`
+and physically excluding unused `meaning.bin`/`categories.bin` from `lingose-cli`;
+`v1.0.0` assets remain untouched):
+
+- [Native acceptance run 50453465153](https://github.com/englishword/lingose-rust/actions/runs/50453465153)
+  passed all three jobs on commit `5e06db6c65b232b4d47fe0f847fdbe3f2c23e707`
+  (`WinGet then Scoop then Chocolatey` on `windows-2022`, `Homebrew (macos-15-intel)`,
+  and `Homebrew (macos-15)`).
+
+| Channel | 1.1.0 verified state | Public distribution status |
+| --- | --- | --- |
+| Scoop | Public bucket `bucket/lingose.json` (`1.1.0`), install/shim, 8 smoke checks, notices, `checkver` autoupdate, reinstall/uninstall | Live via custom bucket `lingose/lingose` |
+| Homebrew | Public tap `Formula/lingose.rb` (`1.1.0`, Intel + Apple Silicon), `brew test`, 8 smoke checks per arch, notices, reinstall/uninstall | Live via custom tap `englishword/lingose/lingose` |
+| WinGet | `packaging/winget/manifests/l/Lingose/Lingose/1.1.0/` (`0.2.0/` & `1.0.0/` preserved), client validation, install, 8 smoke checks, notices, uninstall | Updated [microsoft/winget-pkgs#504965](https://github.com/microsoft/winget-pkgs/pull/504965) to `1.1.0` (fork commit `b58d8700`, `license/cla` passed, Policy 2.2 reply posted to `denelon`); awaiting WinGet validation & moderator approval |
+| Chocolatey | `packaging/chocolatey/` (`1.1.0`), real pack (`lingose.1.1.0.nupkg`, 3,195 bytes, SHA-256 `8c5170ad...`, download-only), local-feed install, 8 smoke checks, notices, reinstall/uninstall | `0.2.0` approved (`1.0.0` awaiting moderation); `.local/community-submit-prep/lingose.1.1.0.nupkg` packed and ready for manual hidden-key upload via `tools/push_chocolatey_with_response.ps1` |
+
+---
+
 ## 1.0.0 update (2026-12-12)
 
 All four package channels have been updated to the public

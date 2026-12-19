@@ -19,7 +19,8 @@ CLI executable and standalone release archives. The 50,335-word lexicon, all 18
 default library public APIs and the six-field CLI output contract remain
 unchanged from 1.0.0.
 [GitHub Release v1.1.0](https://github.com/englishword/lingose-rust/releases/tag/v1.1.0)
-provides five platform archives and SHA256SUMS once published.
+provides five verified platform archives and `SHA256SUMS` (Release ID `488828520`,
+[receipt](docs/cli-github-release-1.1.0-verification.json)).
 
 ## Command line
 
@@ -88,11 +89,12 @@ brew tap englishword/lingose https://github.com/englishword/lingose-rust
 brew install englishword/lingose/lingose
 ```
 
-Chocolatey community package `lingose` is approved for `0.2.0`, and `1.0.0` has
-been uploaded (`HTTP 201 Created`) and is awaiting Chocolatey moderation
-(`choco install lingose` will serve `1.0.0` once approved). WinGet `1.0.0` manifests
-have been submitted via [microsoft/winget-pkgs#504965](https://github.com/microsoft/winget-pkgs/pull/504965)
-and await community review and indexing.
+Chocolatey community package `lingose` is approved for `0.2.0` (`1.0.0` awaits
+moderation); `lingose.1.1.0.nupkg` is packed, locally and CI verified, and ready
+for manual community upload (`tools/push_chocolatey_with_response.ps1`). WinGet
+PR [microsoft/winget-pkgs#504965](https://github.com/microsoft/winget-pkgs/pull/504965)
+has been updated to `1.1.0` (`license/cla` passed; Policy 2.2 compliance response
+posted) and awaits automated validation and maintainer review.
 See [channel instructions and acceptance](docs/cli-package-channels.md) for
 runtime requirements, explicit Homebrew trust where required, platform scope,
 maintenance and the current verification status.
@@ -143,20 +145,23 @@ configuration or adjacent source checkout. Resources are validated and indexed
 once, then shared across calls and threads. Only the CLI binary is needed to run
 the built command.
 
-Edition 2024, MSRV 1.85. For `1.0.0`, the workspace passed 131 Rust tests and
-7 doctests locally on Windows x86_64 MSVC (Rust 1.93.1), MSRV `1.85.0` CI checks
-(`clippy -D warnings`, `test`, `test --doc`, `doc` on `ubuntu-24.04`), a full
-differential comparison of 1,862,690 public results against Python Lingose `1.0.0`
-with zero differences, warmed-process release performance budgets, 26 CLI process
-scenarios (182 processes), and five-platform native CI builds plus source-free
-downloaded-archive verification (`v1.0.0` public Release Run `49056754844`,
-[receipt](docs/cli-github-release-1.0.0-verification.json)). Fresh crates.io
-library consumption (`lingose = "=1.0.0"`) and CLI installation
-(`cargo install lingose-cli --version 1.0.0 --locked`) passed online and offline
-on Windows x86_64 alongside 25 scenarios for the public `v1.0.0` Release binary.
-Four-channel native CI acceptance (WinGet, Scoop, Chocolatey, Homebrew on Intel
-and Apple Silicon) passed on Run `49057578734`. Historical `0.2.0` acceptance
-records remain preserved in [workspace acceptance](docs/cli-workspace-acceptance.md),
+Edition 2024, MSRV 1.85. For `1.1.0`, the workspace passed all Rust tests across
+four feature combinations and 7 doctests locally on Windows x86_64 MSVC (Rust
+1.93.1), MSRV `1.85.0` CI checks (`clippy -D warnings`, `test`, `test --doc`,
+`doc` on `ubuntu-24.04`), a full differential comparison of 1,862,691 public
+results against Python Lingose `1.1.0` with zero differences, warmed-process
+release performance budgets, 26 CLI process scenarios (182 processes), and
+five-platform native CI builds plus core-only binary payload guards and
+source-free downloaded-archive verification (`v1.1.0` public Release Run
+`50452285918`, [receipt](docs/cli-github-release-1.1.0-verification.json)).
+Fresh crates.io library consumption (`lingose = "=1.1.0"`, `docs.rs` `doc_status:
+true`) and CLI installation (`cargo install lingose-cli --version 1.1.0 --locked`)
+passed online and offline on Windows x86_64 alongside core-only binary checks and
+25 scenarios for the public `v1.1.0` Release binary. Four-channel native CI
+acceptance (WinGet, Scoop, Chocolatey, Homebrew on Intel and Apple Silicon)
+passed on Run `50453465153`. Historical `1.0.0` and `0.2.0` acceptance records
+remain preserved in [1.0.0 release receipt](docs/cli-github-release-1.0.0-verification.json),
+[workspace acceptance](docs/cli-workspace-acceptance.md),
 [CI verification](docs/cli-release-ci.md), [binary assets](docs/cli-binary-assets.md),
 [publication record](docs/cli-github-release.md) and
 [final acceptance](docs/cli-final-acceptance.md).
