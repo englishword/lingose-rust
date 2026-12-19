@@ -8,7 +8,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 if ([string]::IsNullOrWhiteSpace($PackagePath)) {
-    $PackagePath = Join-Path (Split-Path -Parent $PSScriptRoot) '.local\community-submit-prep\lingose.1.0.0.nupkg'
+    $PackagePath = Join-Path (Split-Path -Parent $PSScriptRoot) '.local\community-submit-prep\lingose.1.1.0.nupkg'
 }
 $endpoint = 'https://push.chocolatey.org/api/v2/package/'
 $packageFile = Get-Item -LiteralPath $PackagePath
@@ -50,7 +50,7 @@ try {
     $client.Timeout = [TimeSpan]::FromSeconds(120)
     $request = [System.Net.Http.HttpRequestMessage]::new([System.Net.Http.HttpMethod]::Put, $endpoint)
     $request.Headers.Add('X-NuGet-ApiKey', $plainKey)
-    $request.Headers.UserAgent.ParseAdd('Lingose-Manual-Package-Upload/1.0.0')
+    $request.Headers.UserAgent.ParseAdd('Lingose-Manual-Package-Upload/1.1.0')
     $fileStream = [System.IO.File]::OpenRead($packageFile.FullName)
     $fileContent = [System.Net.Http.StreamContent]::new($fileStream)
     $fileContent.Headers.ContentType = [System.Net.Http.Headers.MediaTypeHeaderValue]::new('application/octet-stream')

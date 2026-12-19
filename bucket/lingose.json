@@ -1,16 +1,16 @@
 {
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "Offline English word queries and plain-text IPS annotation",
     "homepage": "https://lingose.com/",
     "license": {
         "identifier": "CC-BY-4.0",
-        "url": "https://github.com/englishword/lingose-rust/blob/v1.0.0/LICENSE"
+        "url": "https://github.com/englishword/lingose-rust/blob/v1.1.0/LICENSE"
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/englishword/lingose-rust/releases/download/v1.0.0/lingose-v1.0.0-windows-x86_64.zip",
-            "hash": "b5690f7cda12f424189626d90d0592341edceeafa33c0f7e621231908f6f651b",
-            "extract_dir": "lingose-v1.0.0-windows-x86_64"
+            "url": "https://github.com/englishword/lingose-rust/releases/download/v1.1.0/lingose-v1.1.0-windows-x86_64.zip",
+            "hash": "2679ad2cbff3083320428b6722db82f0b4f1fb90d48a88edafb8f9d00b0f854a",
+            "extract_dir": "lingose-v1.1.0-windows-x86_64"
         }
     },
     "bin": "lingose.exe",
@@ -21,7 +21,7 @@
     "suggest": {
         "Microsoft Visual C++ v14 x64 Runtime": "extras/vcredist2022"
     },
-    "notes": "Requires the Microsoft Visual C++ v14 x64 Runtime. Keep LICENSE, SOURCES.md, sources/ and licenses/ with redistributed copies. See the bundled README.md for runtime and provenance limits.",
+    "notes": "Requires the Microsoft Visual C++ v14 x64 Runtime. Keep LICENSE, SOURCES.md, sources/ and licenses/ with redistributed copies. See the bundled README.md and SOURCES.md for runtime and third-party license notices.",
     "checkver": {
         "github": "https://github.com/englishword/lingose-rust"
     },
