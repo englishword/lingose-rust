@@ -63,7 +63,8 @@ class VectorOracleTests(unittest.TestCase):
         self.assertEqual(self.value("annotate_ips","the abandon abandoned",skip_top=2), "the abandon abandoned")
         self.assertEqual(self.value("annotate_ips","the abandon",skip_top=1), "the åbando̊n")
         large = {"$integer":"1"+"0"*100}
-        self.assertEqual(self.value("annotate_ips","tail",skip_top=large), self.value("annotate_ips","tail",skip_top=5062))
+        self.assertEqual(self.value("annotate_ips","tail",skip_top=large), self.value("annotate_ips","tail",skip_top=5000))
+        self.assertEqual(self.value("annotate_ips","tail",skip_top=5062), self.value("annotate_ips","tail",skip_top=5000))
 
     def test_unexpected_error_cannot_be_saved_as_a_successful_vector(self):
         with fixture_paths(self.path.with_name("absent.sqlite"),self.frequency):

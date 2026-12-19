@@ -1,4 +1,4 @@
-"""Capture/check the installed Python 1.0.0 runtime.sqlite reference snapshot."""
+"""Capture/check the installed Python 1.1.0 runtime.sqlite reference snapshot."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from reference import (BASELINE, MODULES, REFERENCE_VERSION, ROOT, ReferenceErro
                        connect, fingerprints, freeze, installed, json_text, main_error,
                        reference_repositories, require)
 
-MARKDOWN = ROOT / "docs/reference-baseline-1.0.0.md"
+MARKDOWN = ROOT / "docs/reference-baseline-1.1.0.md"
 TABLES = (
     ("runtime_info", "singleton"),
     ("runtime_label", "position"),
@@ -51,7 +51,7 @@ def capture() -> dict:
     import lingose
 
     _, package, runtime, _ = installed()
-    print("Fingerprinting installed Python 1.0.0 code and runtime.sqlite...", flush=True)
+    print("Fingerprinting installed Python 1.1.0 code and runtime.sqlite...", flush=True)
     before = fingerprints()
     references = reference_repositories()
     if "lingose-python" in references:
@@ -75,7 +75,7 @@ def capture() -> dict:
         require(len(rows) == 1 and rows[0]["singleton"] == 1, "Invalid runtime_info singleton")
         info = dict(rows[0])
         require(info["format_version"] == version == 1 and info["projection_version"] == 1
-                and info["ipsm_algorithm_version"] == "1" and info["frequency_max_rank"] == 5062,
+                and info["ipsm_algorithm_version"] == "1" and info["frequency_max_rank"] == 5000,
                 "Runtime metadata version mismatch")
         table_results = {}
         for name, order_by in TABLES:
@@ -154,9 +154,9 @@ def markdown(data: dict) -> str:
     tables = "\n".join(f"| {name} | {record['rows']:,} | `{record['sha256']}` |" for name, record in data["runtime"]["tables"].items())
     references = "\n".join(f"- `{name}`：`{record['head']}`；工作区状态：`{'; '.join(record['status']) or 'clean'}`。" for name, record in data["references"].items())
     info = data["runtime"]["runtime_info"]
-    return f"""# Python 参考基线（1.0.0）
+    return f"""# Python 参考基线（1.1.0）
 
-本记录固定本机已安装的 Python Lingose **{data['installed']['version']}**（包内只读 `runtime.sqlite`），保留原 `0.2.0` 基线 [reference-baseline.json](reference-baseline.json) 不覆盖。机器可读完整记录见 [reference-baseline-1.0.0.json](reference-baseline-1.0.0.json)。
+本记录固定本机已安装的 Python Lingose **{data['installed']['version']}**（包内只读 `runtime.sqlite`），保留原 `0.2.0` 基线 [reference-baseline.json](reference-baseline.json) 与 `1.0.0` 基线 [reference-baseline-1.0.0.json](reference-baseline-1.0.0.json) 不覆盖。机器可读完整记录见 [reference-baseline-1.1.0.json](reference-baseline-1.1.0.json)。
 
 ## 环境与实际路径
 

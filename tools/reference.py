@@ -15,9 +15,9 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 LIB_ROOT = ROOT / "crates/lingose"
-BASELINE = ROOT / "docs/reference-baseline-1.0.0.json"
+BASELINE = ROOT / "docs/reference-baseline-1.1.0.json"
 MODULES = ("__init__.py", "query.py", "annotation.py", "types.py")
-REFERENCE_VERSION = "1.0.0"
+REFERENCE_VERSION = "1.1.0"
 
 
 class ReferenceError(RuntimeError):

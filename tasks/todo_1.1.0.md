@@ -1,0 +1,54 @@
+# Lingose Rust 1.1.0 同步、合规收口与全渠道更新执行计划
+
+行为依据：[TASK.md](../TASK.md)、[TASK_CLI.md](../TASK_CLI.md)、[todo_winget_compliance.md](todo_winget_compliance.md)。开发约束：[AGENTS.md](../AGENTS.md)。恢复点：[handoff.md](handoff.md)。
+
+目标：同步本机已安装的 Python `lingose 1.1.0`（`runtime.sqlite`，集成合规 CC BY 4.0 `lingose-frequency` Top 5,000 词频表）至 `lingose 1.1.0` 与 `lingose-cli 1.1.0`，保持 K1 拆分（`lingose-cli` 以 `default-features = false` 物理排除 `meaning.bin` 与 `categories.bin`），随包提供 Google Books Ngram `CC-BY-3.0.txt` 原文快照并清空 `release/notices.json` 中的 `unresolved_provenance`，完成全量验证后发布 `1.1.0` 至 crates.io、公开五平台 GitHub Release `v1.1.0`、更新四渠道清单并回复 WinGet PR [microsoft/winget-pkgs#504965](https://github.com/microsoft/winget-pkgs/pull/504965)。
+
+历史 [0.1.0](todo.md)、[0.2.0](todo_CLI.md)、[1.0.0](todo_1.0.0.md) 执行计划及全部历史基线、收据、旧消费者脚本与已发布 `v0.2.0`/`v1.0.0` 资产原样保留，绝不覆盖。
+
+## 已确认的接口与边界
+
+- 两包版本统一 `1.1.0`，Release 标签 `v1.1.0`，沿用 edition 2024、MSRV 1.85（MSRV 在 CI 验证）。
+- **保持现有 Rust 库 18 个公共 API、K1 默认特性拆分（`default = ["meaning", "categories"]`）与 `LNGIDX01`/`LNGMNG01`/`LNGCAT01` v1 二进制布局不变**，不新增 `rank()` 或 `lookup()`。
+- **保持 `lingose-cli` 6 字段查询契约、`annotate` 与退出码契约及 `default-features = false` 核心精简构建不变**。
+- 上游数据源切换为本机已安装 Python `lingose 1.1.0` 包内只读 `runtime.sqlite`（`format_version=1`、`frequency_max_rank=5000`、50,335 词 / 24 分类 / 209,759 成员 / 12,048 频率词键 / 0 特殊多词频率键）。`skip_top` 上限由 `5062` 更新为 `5000`（更大整数仍被接受并按 `5000` 截断）。
+- 随库 crate（`crates/lingose/third_party/google-books-ngram/CC-BY-3.0.txt`）与 CLI 发行归档（`release/notices/licenses/google-books-ngram/CC-BY-3.0.txt`）随包附带 verbatim CC BY 3.0 许可原文，清空 `release/notices.json` 的 `unresolved_provenance`。
+- 外部发布（crates.io、GitHub Release `v1.1.0`、Scoop/Homebrew/Chocolatey/WinGet 更新）前核对实时远端状态与用户确认，绝不将令牌写入仓库、日志或交接文件。
+
+## V1.1.0：文档与计划准备
+
+- [x] V1.1.0 建立 `tasks/todo_1.1.0.md`，更新根 `AGENTS.md` 与 `tasks/todo_winget_compliance.md`、`tasks/handoff.md`；保留历史计划与收据不动。
+
+## V1.1.1：Python 1.1.0 基线审计与向量采集
+
+- [x] V1.1.1 更新 `tools/reference.py`、`tools/audit_reference.py` 与 `tools/capture_api_vectors.py` 以只读审计已安装 Python `1.1.0` 的 `runtime.sqlite`（`frequency_max_rank = 5000`）。
+  - 产出：`docs/reference-baseline-1.1.0.json`（SHA-256 `7a2e8090...`）、`docs/reference-baseline-1.1.0.md`、`tests/fixtures/python-api-1.1.0.json`（313 项，SHA-256 `b76bad28...`），保留 `0.2.0` 与 `1.0.0` 历史基线文件不变。
+  - 验收：`audit_reference.py --check`、`capture_api_vectors.py --check`、7 项 `test_reference.py` 与 9 项 `test_api_vectors.py` 全部通过。
+
+## V1.1.2：数据导出、独立验证与测试向量重建
+
+- [ ] V1.1.2 附带 `crates/lingose/third_party/google-books-ngram/CC-BY-3.0.txt`，更新 `tools/export_data.py`、`tools/verify_data.py` 与全部向量生成器，导出 `1.1.0` 拆分数据并重建 Rust 派生测试向量。
+  - 产出：`crates/lingose/data/{lexicon.bin,meaning.bin,categories.bin,frequency.bin,manifest.json,SOURCES.json,UPSTREAM-SOURCES.md}`、`crates/lingose/src/data_meta.rs` 及派生向量测试文件；更新 `cache_tests.rs` 独立 Python 逻辑摘要与 `MAX_SKIP_TOP = 5000` 断言。
+  - 验收：`export_data.py --check`、`verify_data.py` 全量 50,335 词/24 分类/12,048 频率词比对、所有向量生成器 `--check` 及 `cargo test -p lingose` 四特性组合全部通过。
+
+## V1.1.3：Workspace 升级至 1.1.0、合规声明、文档与工具适配
+
+- [ ] V1.1.3 将 `crates/lingose` 与 `crates/lingose-cli` 升级至 `1.1.0`（同步 `Cargo.lock` 与探针锁文件），更新全部 README/API/SOURCES、`release/notices/`（含 `CC-BY-3.0.txt` 与清空 `unresolved_provenance`）、新增 `release/notes-v1.1.0.md`、新增 `tools/package_consumer_110.rs` 与 `tools/check_registry_consumer_110.py`，更新发布/打包/差分/性能工具与 GitHub Actions workflows。
+  - 验收：workspace `fmt`、5 组 `clippy -D warnings`、双模式 `cargo doc`、四特性组合与全量 Rust 测试/doctest、Python 全部单元测试全部通过。
+
+## V1.1.4：全量回归、差分、性能与本地打包/发行预检
+
+- [ ] V1.1.4 执行全量 50,335 词差分（含 24 分类与长文本标注）、性能与内存复核、CLI 进程测试、`lingose 1.1.0` 真实 `.crate` 打包与 dry-run、隔离 CLI 候选验证、以及 Windows 本地发行包 `package`/`verify`（含 `check_core_only_binary` 与零未决来源校验）。
+  - 产出：`docs/correctness-regression-verification-1.1.0.json`、`docs/full-differential-verification-1.1.0.json`、`docs/cli-process-verification-1.1.0.json` 及 `.local/` 打包/性能/发行收据（不覆盖历史 `0.2.0`/`1.0.0` 证据）。
+
+## V1.1.5：GitHub Actions 五平台构建与 MSRV 1.85 验收（需远端推送）
+
+- [ ] V1.1.5 推送 `main` 并在 GitHub Actions 运行 `CLI release candidates` 验收 `MSRV 1.85.0`、五平台原生测试、核心精简二进制守卫与无源码下载归档运行。
+
+## V1.1.6：正式发布 crates.io 与 GitHub Release v1.1.0（需用户确认）
+
+- [ ] V1.1.6 核对实时远端状态后依次发布 `lingose 1.1.0` → 校验索引与 `docs.rs` → 注册表打包/dry-run 并发布 `lingose-cli 1.1.0` → 推送 `v1.1.0` tag 发布五平台公开 Release → 运行 `tools/check_registry_consumer_110.py` 全量注册表与 Release 验收并留证。
+
+## V1.1.7：四渠道 1.1.0 更新与 WinGet PR #504965 收口（需用户确认）
+
+- [ ] V1.1.7 基于正式 `v1.1.0` 资产更新 Scoop、Homebrew、Chocolatey、WinGet `1.1.0` 清单（保留 `0.2.0` 与 `1.0.0` 清单不变），完成 CI 原生验收、Chocolatey 1.1.0 上传，并更新/回复 WinGet PR [microsoft/winget-pkgs#504965](https://github.com/microsoft/winget-pkgs/pull/504965)。

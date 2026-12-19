@@ -15,6 +15,6 @@
   - `crates/lingose-cli` 切换为 `lingose = { ..., default-features = false }`，编译期物理排除 `categories.bin` 与 `meaning.bin`；
   - 更新 `crates/lingose/SOURCES.md`、`crates/lingose-cli/SOURCES.md`、`release/SOURCES.md`、`release/notices/sources/SOURCES.json` 与 `release/notices.json`（移除 CLI 归档中不再适用的 `ECDICT` 与 `UPSTREAM-SOURCES.md`，`unresolved_provenance` 仅剩待 F1 替换的 Frequency List 一项）；
   - 在 `tools/check_cli_release.py`、`tools/package_cli_binary.py` 与 `tools/check_cli_package.py` 增加 `check_core_only_binary` 字节守卫，并通过全套 Rust 四组合测试、107 项 Python 单测、独立 `.crate` 打包与 Windows 发行 zip 端到端验收。
-- [ ] **F1 在 `../frequency-list/` 完成合规英语词频表构建与验收**：依据 `../frequency-list/TASK.md` 生成新的 `frequency_list.csv`、许可快照、`SOURCES.md` 与 `manifest.json`。
-- [ ] **上游与下游同步 F1 词频表**：在 `../lingose-python` 替换频率表并导出新 `runtime.sqlite`，再在 `lingose-rust` 同步导出新 `frequency.bin`、清空 `release/notices.json` 中最后一项 `unresolved_provenance`。
-- [ ] **发布新不可变版本（如 `1.0.1` / `1.1.0`）并更新 WinGet PR #504965**：发布 crates.io、`v1.x.y` 五平台 GitHub Release，更新四渠道清单与 PR #504965，逐条回复 `denelon` 完成过审。
+- [x] **F1 在 `../lingose-frequency/` 完成合规英语词频表构建与验收**：已构建并发布 CC BY 4.0 `lingose-frequency`（Top 5,000 连续排名、12,048 词形，源自 CC BY 3.0 Google Books Ngram v3 / `orgtre/google-books-ngram-frequency`），附完整 `SOURCES.md`、`dist/manifest.json` 与 `licenses/CC-BY-3.0.txt`。
+- [ ] **上游与下游同步 F1 词频表（1.1.0）**：`../lingose-python` 已发布 `1.1.0` 至 PyPI 且本机 pip 已更新至 `1.1.0`；当前按 [todo_1.1.0.md](todo_1.1.0.md) 同步 `lingose-rust` 导出新 `frequency.bin`、随包附带 `CC-BY-3.0.txt`、清空 `release/notices.json` 中最后一项 `unresolved_provenance`。
+- [ ] **发布新不可变版本 `1.1.0` 并更新 WinGet PR #504965**：发布 crates.io `1.1.0`、`v1.1.0` 五平台 GitHub Release，更新四渠道清单与 PR #504965，逐条回复 `denelon` 完成过审。

@@ -1,4 +1,4 @@
-"""Capture/check Python 1.0.0 API examples from the pinned snapshot and isolated fixtures."""
+"""Capture/check Python 1.1.0 API examples from the pinned snapshot and isolated fixtures."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from reference import (REFERENCE_VERSION, ROOT, ReferenceError, canonical, fingerprints, freeze,
                        json_text, main_error, no_restore, require, require_baseline)
 
-OUTPUT = ROOT / "tests/fixtures/python-api-1.0.0.json"
+OUTPUT = ROOT / "tests/fixtures/python-api-1.1.0.json"
 ALIASES = {"ipa": "IPA", "ips": "IPS", "ism": "ISM", "ipsm": "IPSM"}
 WORD_APIS = ("IPA", "IPS", "ISM", "IPSM", "root_lemma", "meaning", "kind")
 
@@ -84,10 +84,10 @@ def snapshot_cases(labels: list[str]) -> list[dict]:
              "café apple123 中文apple 中文\t123 é e\u0301\n😀", "Messrs. p.m. a lot a lottery puldsm",
              "  Abandon\t  the (apple).\n\nThe book.  ", "")
     for text in texts:
-        for threshold in (0, 1000, 5062):
+        for threshold in (0, 1000, 5000):
             cases.append({"group": "annotation", "api": "annotate_ips", "args": [text], "kwargs": {"skip_top": threshold}})
     cases.append({"group": "annotation-default", "api": "annotate_ips", "args": ["Abandon the book."], "expect": "Åbando̊n ṫhe̊ book."})
-    for threshold in (1, 29, 30, 31, 5061, 5063, {"$integer": "1" + "0" * 100}):
+    for threshold in (1, 29, 30, 31, 4999, 5001, 5062, {"$integer": "1" + "0" * 100}):
         cases.append({"group": "threshold-boundary", "api": "annotate_ips", "args": ["the book abandon tail"], "kwargs": {"skip_top": threshold}})
     for text, error in ((None, "TypeError"), (42, "TypeError"), ("\x00", "ValueError")):
         cases.append({"group": "invalid-text", "api": "annotate_ips", "args": [text], "error": error})
@@ -123,7 +123,7 @@ def fixture_spec() -> dict:
     entries["noderivation"] = {"pronunciations": [{"ips": "noderivation", "ipsm": "no-derivation"}], "fields": {"ism": "no-derivation"}, "derivation": "missing"}
     entries["zeta"] = {"fields": {"root_lemma": "apple", "rank": "10", "kind:CET4": True}}
     entries["orphan"] = {"fields": {"kind:CET4": True}}
-    return {"entries": entries, "frequency": {"the": 1, "abandon": 2, "abandoned": 2, "unlisted": 3, "messrs.": 4, "p.m.": 5, "a lot": 6, "tail": 5062}}
+    return {"entries": entries, "frequency": {"the": 1, "abandon": 2, "abandoned": 2, "unlisted": 3, "messrs.": 4, "p.m.": 5, "a lot": 6, "tail": 5000}}
 
 
 def _scalar(value):
@@ -176,7 +176,7 @@ def build_fixture(path: Path, frequency: Path | None, baseline: dict, spec: dict
                     db.execute(item["sql"])
         db.execute(
             "INSERT INTO runtime_info (singleton,format_version,projection_version,ipsm_algorithm_version,"
-            "frequency_max_rank,data_version,lexicon_data_version,frequency_data_version) VALUES (1,1,1,'1',5062,?,?,?)",
+            "frequency_max_rank,data_version,lexicon_data_version,frequency_data_version) VALUES (1,1,1,'1',5000,?,?,?)",
             ("a" * 64, "b" * 64, "f" * 64),
         )
         db.executemany("INSERT INTO runtime_label (position,label) VALUES (?,?)", enumerate(labels))
@@ -217,7 +217,7 @@ def rule_cases() -> list[dict]:
     for text in texts:
         cases.append({"group": "annotation-fixture", "api": "annotate_ips", "args": [text]})
     cases.append({"group": "blocked-fallback-fixture", "api": "annotate_ips", "args": ["walks plays baked don't is"], "expect": "[walks] [plays] [baked] [don't] [is]"})
-    for threshold in (0, 1, 2, 3, 4, 5, 6, 5061, 5062, 5063, {"$integer": "1" + "0" * 100}):
+    for threshold in (0, 1, 2, 3, 4, 5, 6, 4999, 5000, 5001, 5062, {"$integer": "1" + "0" * 100}):
         cases.append({"group": "frequency-fixture", "api": "annotate_ips", "args": ["the abandon abandoned unlisted Messrs. p.m. a lot tail"], "kwargs": {"skip_top": threshold}})
     return cases
 
@@ -237,7 +237,7 @@ def capture() -> dict:
         for case in snapshot_cases(labels):
             append(case, "snapshot", True)
     spec = fixture_spec()
-    with tempfile.TemporaryDirectory(prefix="lingose-100-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="lingose-110-") as temporary:
         directory = Path(temporary)
         runtime_path = directory / "runtime.sqlite"
         build_fixture(runtime_path, None, baseline, spec)

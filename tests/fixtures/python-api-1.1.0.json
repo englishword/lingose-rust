@@ -1,0 +1,5896 @@
+{
+  "aliases": {
+    "ipa": "IPA",
+    "ips": "IPS",
+    "ipsm": "IPSM",
+    "ism": "ISM"
+  },
+  "canonical_json": "UTF-8, ensure_ascii=false, sorted object keys, compact separators, no NaN, no normalization",
+  "cases": [
+    {
+      "call": {
+        "api": "IPA",
+        "args": [
+          "apple"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "æpəl"
+        ]
+      },
+      "id": "snapshot-0001",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPS",
+        "args": [
+          "apple"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "apple"
+        ]
+      },
+      "id": "snapshot-0002",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ISM",
+        "args": [
+          "apple"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "app-le"
+      },
+      "id": "snapshot-0003",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPSM",
+        "args": [
+          "apple"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "app-le"
+        ]
+      },
+      "id": "snapshot-0004",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "root_lemma",
+        "args": [
+          "apple"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "ap"
+      },
+      "id": "snapshot-0005",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "meaning",
+        "args": [
+          "apple"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "n. fruit with red or yellow or green skin and sweet to tart crisp whitish flesh"
+      },
+      "id": "snapshot-0006",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind",
+        "args": [
+          "apple"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": true
+      },
+      "id": "snapshot-0007",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPA",
+        "args": [
+          "running"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "rʌnɪŋ"
+        ]
+      },
+      "id": "snapshot-0008",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPS",
+        "args": [
+          "running"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "rûnning"
+        ]
+      },
+      "id": "snapshot-0009",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ISM",
+        "args": [
+          "running"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "runn-ing"
+      },
+      "id": "snapshot-0010",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPSM",
+        "args": [
+          "running"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "rûnn-ing"
+        ]
+      },
+      "id": "snapshot-0011",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "root_lemma",
+        "args": [
+          "running"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "run"
+      },
+      "id": "snapshot-0012",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "meaning",
+        "args": [
+          "running"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "n. the act or state of moving fast on foot\na. happening continuously; in operation"
+      },
+      "id": "snapshot-0013",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind",
+        "args": [
+          "running"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": false
+      },
+      "id": "snapshot-0014",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPA",
+        "args": [
+          "Apple"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "æpəl"
+        ]
+      },
+      "id": "snapshot-0015",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPS",
+        "args": [
+          "Apple"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "apple"
+        ]
+      },
+      "id": "snapshot-0016",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ISM",
+        "args": [
+          "Apple"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "app-le"
+      },
+      "id": "snapshot-0017",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPSM",
+        "args": [
+          "Apple"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "app-le"
+        ]
+      },
+      "id": "snapshot-0018",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "root_lemma",
+        "args": [
+          "Apple"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "ap"
+      },
+      "id": "snapshot-0019",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "meaning",
+        "args": [
+          "Apple"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "n. fruit with red or yellow or green skin and sweet to tart crisp whitish flesh"
+      },
+      "id": "snapshot-0020",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind",
+        "args": [
+          "Apple"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": true
+      },
+      "id": "snapshot-0021",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPA",
+        "args": [
+          "APPLE"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": []
+      },
+      "id": "snapshot-0022",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPS",
+        "args": [
+          "APPLE"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": []
+      },
+      "id": "snapshot-0023",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ISM",
+        "args": [
+          "APPLE"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": null
+      },
+      "id": "snapshot-0024",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPSM",
+        "args": [
+          "APPLE"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": []
+      },
+      "id": "snapshot-0025",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "root_lemma",
+        "args": [
+          "APPLE"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": null
+      },
+      "id": "snapshot-0026",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "meaning",
+        "args": [
+          "APPLE"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": null
+      },
+      "id": "snapshot-0027",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind",
+        "args": [
+          "APPLE"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": false
+      },
+      "id": "snapshot-0028",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPA",
+        "args": [
+          "May"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "meɪ"
+        ]
+      },
+      "id": "snapshot-0029",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPS",
+        "args": [
+          "May"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "Māy"
+        ]
+      },
+      "id": "snapshot-0030",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ISM",
+        "args": [
+          "May"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "May"
+      },
+      "id": "snapshot-0031",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPSM",
+        "args": [
+          "May"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "Māy"
+        ]
+      },
+      "id": "snapshot-0032",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "root_lemma",
+        "args": [
+          "May"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "month05"
+      },
+      "id": "snapshot-0033",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "meaning",
+        "args": [
+          "May"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "aux. expressing possibility or permission\nn. the fifth month of the year"
+      },
+      "id": "snapshot-0034",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind",
+        "args": [
+          "May"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": true
+      },
+      "id": "snapshot-0035",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPA",
+        "args": [
+          "may"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "meɪ"
+        ]
+      },
+      "id": "snapshot-0036",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPS",
+        "args": [
+          "may"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "māy"
+        ]
+      },
+      "id": "snapshot-0037",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ISM",
+        "args": [
+          "may"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "may"
+      },
+      "id": "snapshot-0038",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPSM",
+        "args": [
+          "may"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "māy"
+        ]
+      },
+      "id": "snapshot-0039",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "root_lemma",
+        "args": [
+          "may"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "may"
+      },
+      "id": "snapshot-0040",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "meaning",
+        "args": [
+          "may"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "aux. expressing possibility or permission\nn. the fifth month of the year"
+      },
+      "id": "snapshot-0041",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind",
+        "args": [
+          "may"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": true
+      },
+      "id": "snapshot-0042",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPA",
+        "args": [
+          "US"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": []
+      },
+      "id": "snapshot-0043",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPS",
+        "args": [
+          "US"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": []
+      },
+      "id": "snapshot-0044",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ISM",
+        "args": [
+          "US"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": null
+      },
+      "id": "snapshot-0045",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPSM",
+        "args": [
+          "US"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": []
+      },
+      "id": "snapshot-0046",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "root_lemma",
+        "args": [
+          "US"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": null
+      },
+      "id": "snapshot-0047",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "meaning",
+        "args": [
+          "US"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": null
+      },
+      "id": "snapshot-0048",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind",
+        "args": [
+          "US"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": false
+      },
+      "id": "snapshot-0049",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPA",
+        "args": [
+          "us"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "ʌs"
+        ]
+      },
+      "id": "snapshot-0050",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPS",
+        "args": [
+          "us"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "ûs"
+        ]
+      },
+      "id": "snapshot-0051",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ISM",
+        "args": [
+          "us"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "us"
+      },
+      "id": "snapshot-0052",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPSM",
+        "args": [
+          "us"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "ûs"
+        ]
+      },
+      "id": "snapshot-0053",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "root_lemma",
+        "args": [
+          "us"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "us"
+      },
+      "id": "snapshot-0054",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "meaning",
+        "args": [
+          "us"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "pron. objective case of we"
+      },
+      "id": "snapshot-0055",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind",
+        "args": [
+          "us"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": true
+      },
+      "id": "snapshot-0056",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPA",
+        "args": [
+          "iPhone"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": []
+      },
+      "id": "snapshot-0057",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPS",
+        "args": [
+          "iPhone"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": []
+      },
+      "id": "snapshot-0058",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ISM",
+        "args": [
+          "iPhone"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": null
+      },
+      "id": "snapshot-0059",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPSM",
+        "args": [
+          "iPhone"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": []
+      },
+      "id": "snapshot-0060",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "root_lemma",
+        "args": [
+          "iPhone"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": null
+      },
+      "id": "snapshot-0061",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "meaning",
+        "args": [
+          "iPhone"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": null
+      },
+      "id": "snapshot-0062",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind",
+        "args": [
+          "iPhone"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": false
+      },
+      "id": "snapshot-0063",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPA",
+        "args": [
+          "McDonald"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": []
+      },
+      "id": "snapshot-0064",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPS",
+        "args": [
+          "McDonald"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": []
+      },
+      "id": "snapshot-0065",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ISM",
+        "args": [
+          "McDonald"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": null
+      },
+      "id": "snapshot-0066",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPSM",
+        "args": [
+          "McDonald"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": []
+      },
+      "id": "snapshot-0067",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "root_lemma",
+        "args": [
+          "McDonald"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": null
+      },
+      "id": "snapshot-0068",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "meaning",
+        "args": [
+          "McDonald"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": null
+      },
+      "id": "snapshot-0069",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind",
+        "args": [
+          "McDonald"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": false
+      },
+      "id": "snapshot-0070",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPA",
+        "args": [
+          "present"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "prezənt"
+        ]
+      },
+      "id": "snapshot-0071",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPS",
+        "args": [
+          "present"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "prėṡent"
+        ]
+      },
+      "id": "snapshot-0072",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ISM",
+        "args": [
+          "present"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "pre-sent"
+      },
+      "id": "snapshot-0073",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPSM",
+        "args": [
+          "present"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "prė-ṡent"
+        ]
+      },
+      "id": "snapshot-0074",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "root_lemma",
+        "args": [
+          "present"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "sent"
+      },
+      "id": "snapshot-0075",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "meaning",
+        "args": [
+          "present"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "a. existing or occurring at this time; current\nn. the period of time now occurring\nvt. to give something to someone; to show or offer something for others to consider"
+      },
+      "id": "snapshot-0076",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind",
+        "args": [
+          "present"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": true
+      },
+      "id": "snapshot-0077",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPA",
+        "args": [
+          "largely"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "lɑːdʒli"
+        ]
+      },
+      "id": "snapshot-0078",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPS",
+        "args": [
+          "largely"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "làrg𝕖lẏ"
+        ]
+      },
+      "id": "snapshot-0079",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ISM",
+        "args": [
+          "largely"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "large-ly"
+      },
+      "id": "snapshot-0080",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPSM",
+        "args": [
+          "largely"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "làrg𝕖-lẏ"
+        ]
+      },
+      "id": "snapshot-0081",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "root_lemma",
+        "args": [
+          "largely"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "large"
+      },
+      "id": "snapshot-0082",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "meaning",
+        "args": [
+          "largely"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "adv. to a great extent; on the whole; mostly"
+      },
+      "id": "snapshot-0083",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind",
+        "args": [
+          "largely"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": true
+      },
+      "id": "snapshot-0084",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPA",
+        "args": [
+          "Marxism"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "mɑːksɪsɪm"
+        ]
+      },
+      "id": "snapshot-0085",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPS",
+        "args": [
+          "Marxism"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "Màrxiṡm"
+        ]
+      },
+      "id": "snapshot-0086",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ISM",
+        "args": [
+          "Marxism"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "marx-ism"
+      },
+      "id": "snapshot-0087",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPSM",
+        "args": [
+          "Marxism"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": []
+      },
+      "id": "snapshot-0088",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "root_lemma",
+        "args": [
+          "Marxism"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "marx"
+      },
+      "id": "snapshot-0089",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "meaning",
+        "args": [
+          "Marxism"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "n. the political and economic theories of Karl Marx"
+      },
+      "id": "snapshot-0090",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind",
+        "args": [
+          "Marxism"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": true
+      },
+      "id": "snapshot-0091",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPA",
+        "args": [
+          "has"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "hæz"
+        ]
+      },
+      "id": "snapshot-0092",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPS",
+        "args": [
+          "has"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "haṡ"
+        ]
+      },
+      "id": "snapshot-0093",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ISM",
+        "args": [
+          "has"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "has"
+      },
+      "id": "snapshot-0094",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPSM",
+        "args": [
+          "has"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "haṡ"
+        ]
+      },
+      "id": "snapshot-0095",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "root_lemma",
+        "args": [
+          "has"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "hav"
+      },
+      "id": "snapshot-0096",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "meaning",
+        "args": [
+          "has"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "v. third person singular present of \"have\""
+      },
+      "id": "snapshot-0097",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind",
+        "args": [
+          "has"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": false
+      },
+      "id": "snapshot-0098",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPA",
+        "args": [
+          "sh"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "ʃ"
+        ]
+      },
+      "id": "snapshot-0099",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPS",
+        "args": [
+          "sh"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "sh"
+        ]
+      },
+      "id": "snapshot-0100",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ISM",
+        "args": [
+          "sh"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "sh"
+      },
+      "id": "snapshot-0101",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPSM",
+        "args": [
+          "sh"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": [
+          "sh"
+        ]
+      },
+      "id": "snapshot-0102",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "root_lemma",
+        "args": [
+          "sh"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "sh"
+      },
+      "id": "snapshot-0103",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "meaning",
+        "args": [
+          "sh"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": "int. be quiet!"
+      },
+      "id": "snapshot-0104",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind",
+        "args": [
+          "sh"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": false
+      },
+      "id": "snapshot-0105",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPA",
+        "args": [
+          "unknownwordzz"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": []
+      },
+      "id": "snapshot-0106",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPS",
+        "args": [
+          "unknownwordzz"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": []
+      },
+      "id": "snapshot-0107",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ISM",
+        "args": [
+          "unknownwordzz"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": null
+      },
+      "id": "snapshot-0108",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPSM",
+        "args": [
+          "unknownwordzz"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": []
+      },
+      "id": "snapshot-0109",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "root_lemma",
+        "args": [
+          "unknownwordzz"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": null
+      },
+      "id": "snapshot-0110",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "meaning",
+        "args": [
+          "unknownwordzz"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": null
+      },
+      "id": "snapshot-0111",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind",
+        "args": [
+          "unknownwordzz"
+        ],
+        "group": "word-query"
+      },
+      "expected": {
+        "value": false
+      },
+      "id": "snapshot-0112",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ipa",
+        "args": [
+          "apple"
+        ],
+        "group": "lowercase-alias"
+      },
+      "expected": {
+        "value": [
+          "æpəl"
+        ]
+      },
+      "id": "snapshot-0113",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ipa",
+        "args": [
+          "running"
+        ],
+        "group": "lowercase-alias"
+      },
+      "expected": {
+        "value": [
+          "rʌnɪŋ"
+        ]
+      },
+      "id": "snapshot-0114",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ipa",
+        "args": [
+          "unknownwordzz"
+        ],
+        "group": "lowercase-alias"
+      },
+      "expected": {
+        "value": []
+      },
+      "id": "snapshot-0115",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ips",
+        "args": [
+          "apple"
+        ],
+        "group": "lowercase-alias"
+      },
+      "expected": {
+        "value": [
+          "apple"
+        ]
+      },
+      "id": "snapshot-0116",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ips",
+        "args": [
+          "running"
+        ],
+        "group": "lowercase-alias"
+      },
+      "expected": {
+        "value": [
+          "rûnning"
+        ]
+      },
+      "id": "snapshot-0117",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ips",
+        "args": [
+          "unknownwordzz"
+        ],
+        "group": "lowercase-alias"
+      },
+      "expected": {
+        "value": []
+      },
+      "id": "snapshot-0118",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ism",
+        "args": [
+          "apple"
+        ],
+        "group": "lowercase-alias"
+      },
+      "expected": {
+        "value": "app-le"
+      },
+      "id": "snapshot-0119",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ism",
+        "args": [
+          "running"
+        ],
+        "group": "lowercase-alias"
+      },
+      "expected": {
+        "value": "runn-ing"
+      },
+      "id": "snapshot-0120",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ism",
+        "args": [
+          "unknownwordzz"
+        ],
+        "group": "lowercase-alias"
+      },
+      "expected": {
+        "value": null
+      },
+      "id": "snapshot-0121",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ipsm",
+        "args": [
+          "apple"
+        ],
+        "group": "lowercase-alias"
+      },
+      "expected": {
+        "value": [
+          "app-le"
+        ]
+      },
+      "id": "snapshot-0122",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ipsm",
+        "args": [
+          "running"
+        ],
+        "group": "lowercase-alias"
+      },
+      "expected": {
+        "value": [
+          "rûnn-ing"
+        ]
+      },
+      "id": "snapshot-0123",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ipsm",
+        "args": [
+          "unknownwordzz"
+        ],
+        "group": "lowercase-alias"
+      },
+      "expected": {
+        "value": []
+      },
+      "id": "snapshot-0124",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "meaning",
+        "args": [
+          "apple",
+          "zh"
+        ],
+        "group": "meaning-zh"
+      },
+      "expected": {
+        "value": "n. 苹果, 家伙"
+      },
+      "id": "snapshot-0125",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "meaning",
+        "args": [
+          "May",
+          "zh"
+        ],
+        "group": "meaning-zh"
+      },
+      "expected": {
+        "value": "n. 五月\naux. 愿能, 可以, 愿意"
+      },
+      "id": "snapshot-0126",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "meaning",
+        "args": [
+          "may",
+          "zh"
+        ],
+        "group": "meaning-zh"
+      },
+      "expected": {
+        "value": "n. 五月\naux. 愿能, 可以, 愿意"
+      },
+      "id": "snapshot-0127",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "meaning",
+        "args": [
+          "unknownwordzz",
+          "zh"
+        ],
+        "group": "meaning-zh"
+      },
+      "expected": {
+        "value": null
+      },
+      "id": "snapshot-0128",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "labels",
+        "group": "labels"
+      },
+      "expected": {
+        "value": [
+          "OXFORD_3000",
+          "OXFORD_5000",
+          "CET4",
+          "CET6",
+          "CET4_CET6",
+          "IELTS",
+          "TEM-4",
+          "TEM-8",
+          "TOEFL",
+          "SAT",
+          "GMAT",
+          "GRE",
+          "BEC",
+          "Primary",
+          "Junior",
+          "Senior",
+          "College",
+          "COCA_20000",
+          "White",
+          "Yellow",
+          "Green",
+          "Blue",
+          "Red",
+          "Black"
+        ]
+      },
+      "id": "snapshot-0129",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind_list",
+        "group": "category-list-default"
+      },
+      "expected": {
+        "ordered_list": {
+          "head": [
+            "a",
+            "able",
+            "ability",
+            "disable",
+            "enable",
+            "unable",
+            "ache",
+            "acid",
+            "acre",
+            "act"
+          ],
+          "length": 5225,
+          "sha256": "1b916fde40b4013038364c031ac7eb42fd54a230a8db8ad241236addf370b69b",
+          "tail": [
+            "roman",
+            "saturday",
+            "september",
+            "soviet",
+            "sunday",
+            "thursday",
+            "true",
+            "tuesday",
+            "wednesday",
+            "x-ray"
+          ]
+        }
+      },
+      "id": "snapshot-0130",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind_list",
+        "args": [
+          "OXFORD_3000"
+        ],
+        "group": "category-list"
+      },
+      "expected": {
+        "ordered_list": {
+          "head": [
+            "a",
+            "able",
+            "ability",
+            "disabled",
+            "enable",
+            "inability",
+            "unable",
+            "acid",
+            "act",
+            "action"
+          ],
+          "length": 3447,
+          "sha256": "6be66e4bd01b664e0366574cc5a07a0533997c28a0b26a83a7d8efa0675d7390",
+          "tail": [
+            "monday",
+            "november",
+            "october",
+            "saturday",
+            "september",
+            "sunday",
+            "thursday",
+            "true",
+            "tuesday",
+            "wednesday"
+          ]
+        }
+      },
+      "id": "snapshot-0131",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind_list",
+        "args": [
+          "OXFORD_5000"
+        ],
+        "group": "category-list"
+      },
+      "expected": {
+        "ordered_list": {
+          "head": [
+            "a",
+            "able",
+            "ability",
+            "disabled",
+            "disability",
+            "enable",
+            "inability",
+            "unable",
+            "acid",
+            "acre"
+          ],
+          "length": 5103,
+          "sha256": "49022b3d8ccc3ccf711dad634450c4e89a44d328031e21d11dc8ac47d891bdc1",
+          "tail": [
+            "monday",
+            "november",
+            "october",
+            "saturday",
+            "september",
+            "sunday",
+            "thursday",
+            "true",
+            "tuesday",
+            "wednesday"
+          ]
+        }
+      },
+      "id": "snapshot-0132",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind_list",
+        "args": [
+          "CET4"
+        ],
+        "group": "category-list"
+      },
+      "expected": {
+        "ordered_list": {
+          "head": [
+            "a",
+            "able",
+            "ability",
+            "disable",
+            "enable",
+            "unable",
+            "ache",
+            "acid",
+            "acre",
+            "act"
+          ],
+          "length": 5225,
+          "sha256": "1b916fde40b4013038364c031ac7eb42fd54a230a8db8ad241236addf370b69b",
+          "tail": [
+            "roman",
+            "saturday",
+            "september",
+            "soviet",
+            "sunday",
+            "thursday",
+            "true",
+            "tuesday",
+            "wednesday",
+            "x-ray"
+          ]
+        }
+      },
+      "id": "snapshot-0133",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind_list",
+        "args": [
+          "CET6"
+        ],
+        "group": "category-list"
+      },
+      "expected": {
+        "ordered_list": {
+          "head": [
+            "a",
+            "able",
+            "ability",
+            "disable",
+            "enable",
+            "unable",
+            "ache",
+            "acid",
+            "acre",
+            "act"
+          ],
+          "length": 7232,
+          "sha256": "dc12c8aea99149a247586533db41849dcb455bfbf493276c9953cdc0ec5ef78e",
+          "tail": [
+            "september",
+            "soviet",
+            "sunday",
+            "thanksgiving",
+            "thursday",
+            "true",
+            "tuesday",
+            "venus",
+            "wednesday",
+            "x-ray"
+          ]
+        }
+      },
+      "id": "snapshot-0134",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind_list",
+        "args": [
+          "CET4_CET6"
+        ],
+        "group": "category-list"
+      },
+      "expected": {
+        "ordered_list": {
+          "head": [
+            "a",
+            "an",
+            "able",
+            "ability",
+            "disable",
+            "disabled",
+            "disability",
+            "enable",
+            "ace",
+            "ache"
+          ],
+          "length": 7994,
+          "sha256": "96a999cefda731cbbdfa79a72f7e8cdf3992e5b9de2b08322eb26fea23d12226",
+          "tail": [
+            "october",
+            "saturday",
+            "september",
+            "sunday",
+            "thanksgiving",
+            "thursday",
+            "true",
+            "tuesday",
+            "wednesday",
+            "x-ray"
+          ]
+        }
+      },
+      "id": "snapshot-0135",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind_list",
+        "args": [
+          "IELTS"
+        ],
+        "group": "category-list"
+      },
+      "expected": {
+        "ordered_list": {
+          "head": [
+            "ability",
+            "disable",
+            "enable",
+            "exacerbate",
+            "acid",
+            "acoustic",
+            "acrobat",
+            "acrobatic",
+            "activate",
+            "actual"
+          ],
+          "length": 5254,
+          "sha256": "8edf346098994e2d8ae55af3017ba744b86f423801903711cadeeaee6cce0443",
+          "tail": [
+            "beyond",
+            "zeal",
+            "zest",
+            "zone",
+            "zoology",
+            "zoological",
+            "enzyme",
+            "catholic",
+            "christian",
+            "mercury"
+          ]
+        }
+      },
+      "id": "snapshot-0136",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind_list",
+        "args": [
+          "TEM-4"
+        ],
+        "group": "category-list"
+      },
+      "expected": {
+        "ordered_list": {
+          "head": [
+            "an",
+            "abbey",
+            "abdomen",
+            "able",
+            "ability",
+            "disable",
+            "disability",
+            "enable",
+            "inability",
+            "unable"
+          ],
+          "length": 8795,
+          "sha256": "a162fd7494a6c4766cdae28aec61219c10c6a645c8802cec3117e401c6de9fcc",
+          "tail": [
+            "september",
+            "soviet",
+            "sunday",
+            "thanksgiving",
+            "thursday",
+            "true",
+            "tuesday",
+            "venus",
+            "wednesday",
+            "x-ray"
+          ]
+        }
+      },
+      "id": "snapshot-0137",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind_list",
+        "args": [
+          "TEM-8"
+        ],
+        "group": "category-list"
+      },
+      "expected": {
+        "ordered_list": {
+          "head": [
+            "a",
+            "an",
+            "abacus",
+            "abbey",
+            "abbot",
+            "abdomen",
+            "abdominal",
+            "able",
+            "ability",
+            "ably"
+          ],
+          "length": 12952,
+          "sha256": "4306235be18b6614e0881e19e435b3daf06ee182548fd7d306d2c109cf7f1f56",
+          "tail": [
+            "september",
+            "soviet",
+            "sunday",
+            "thanksgiving",
+            "thursday",
+            "true",
+            "tuesday",
+            "venus",
+            "wednesday",
+            "x-ray"
+          ]
+        }
+      },
+      "id": "snapshot-0138",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind_list",
+        "args": [
+          "TOEFL"
+        ],
+        "group": "category-list"
+      },
+      "expected": {
+        "ordered_list": {
+          "head": [
+            "abalone",
+            "abbey",
+            "able",
+            "ability",
+            "disability",
+            "enable",
+            "inability",
+            "unable",
+            "abysmal",
+            "acetate"
+          ],
+          "length": 11246,
+          "sha256": "036c96f13985afa53bab03926a57989f7ed838f13bc381e7f9905d1af3c802a9",
+          "tail": [
+            "miss",
+            "november",
+            "october",
+            "roman",
+            "saturday",
+            "saturn",
+            "september",
+            "soviet",
+            "venus",
+            "x-ray"
+          ]
+        }
+      },
+      "id": "snapshot-0139",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind_list",
+        "args": [
+          "SAT"
+        ],
+        "group": "category-list"
+      },
+      "expected": {
+        "ordered_list": {
+          "head": [
+            "abbess",
+            "abbey",
+            "abdomen",
+            "abdominal",
+            "abyss",
+            "acerbic",
+            "acerbity",
+            "exacerbate",
+            "acid",
+            "acidify"
+          ],
+          "length": 4437,
+          "sha256": "a47b684d485164ea96a0fe9cefb5b71cd926a1fa7e2ed169e82760c1ae318b04",
+          "tail": [
+            "zeal",
+            "zealot",
+            "zealous",
+            "zenith",
+            "zephyr",
+            "zero",
+            "zest",
+            "enzyme",
+            "august",
+            "x-ray"
+          ]
+        }
+      },
+      "id": "snapshot-0140",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind_list",
+        "args": [
+          "GMAT"
+        ],
+        "group": "category-list"
+      },
+      "expected": {
+        "ordered_list": {
+          "head": [
+            "disability",
+            "inability",
+            "exacerbate",
+            "acidity",
+            "acoustic",
+            "acoustical",
+            "acreage",
+            "activate",
+            "activism",
+            "activist"
+          ],
+          "length": 3300,
+          "sha256": "9b03a10c488b9e71cebc5460b15660415a99a3e674c51da142a5cc02d1d75022",
+          "tail": [
+            "underwrite",
+            "underwriter",
+            "yard",
+            "yeast",
+            "yen",
+            "yield",
+            "nonzero",
+            "paleozoologist",
+            "enzyme",
+            "catholic"
+          ]
+        }
+      },
+      "id": "snapshot-0141",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind_list",
+        "args": [
+          "GRE"
+        ],
+        "group": "category-list"
+      },
+      "expected": {
+        "ordered_list": {
+          "head": [
+            "abacus",
+            "abdomen",
+            "abecedarian",
+            "absinth",
+            "abyss",
+            "abysmal",
+            "acerbic",
+            "acerbity",
+            "exacerbate",
+            "coacervate"
+          ],
+          "length": 10952,
+          "sha256": "5a9ac412b254971fccb3b61172cc6463234cfaa355209331e4d1b579283dba74",
+          "tail": [
+            "zone",
+            "protozoan",
+            "zoom",
+            "zoster",
+            "zygote",
+            "enzyme",
+            "august",
+            "bible",
+            "catholic",
+            "n"
+          ]
+        }
+      },
+      "id": "snapshot-0142",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind_list",
+        "args": [
+          "BEC"
+        ],
+        "group": "category-list"
+      },
+      "expected": {
+        "ordered_list": {
+          "head": [
+            "able",
+            "ability",
+            "enable",
+            "act",
+            "acting",
+            "action",
+            "actual",
+            "activity",
+            "actually",
+            "actuals"
+          ],
+          "length": 2814,
+          "sha256": "b5cea101609893c8052e2243dc6f1180b4588d586e199fa39710bd44bad3a10a",
+          "tail": [
+            "wreckage",
+            "wrestle",
+            "writ",
+            "write-off",
+            "copywriter",
+            "yearly",
+            "yen",
+            "yield",
+            "zero",
+            "false"
+          ]
+        }
+      },
+      "id": "snapshot-0143",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind_list",
+        "args": [
+          "Primary"
+        ],
+        "group": "category-list"
+      },
+      "expected": {
+        "ordered_list": {
+          "head": [
+            "a",
+            "an",
+            "active",
+            "after",
+            "afternoon",
+            "Alaska",
+            "all",
+            "also",
+            "a.m.",
+            "and"
+          ],
+          "length": 847,
+          "sha256": "020241b99d640de6d0ace26dbf93a97577a2e6a817380aa5d3b5c1bf51e9904f",
+          "tail": [
+            "monday",
+            "november",
+            "october",
+            "saturday",
+            "september",
+            "sunday",
+            "thanksgiving",
+            "thursday",
+            "tuesday",
+            "wednesday"
+          ]
+        }
+      },
+      "id": "snapshot-0144",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind_list",
+        "args": [
+          "Junior"
+        ],
+        "group": "category-list"
+      },
+      "expected": {
+        "ordered_list": {
+          "head": [
+            "a",
+            "an",
+            "able",
+            "ability",
+            "disabled",
+            "unable",
+            "ache",
+            "act",
+            "action",
+            "active"
+          ],
+          "length": 2876,
+          "sha256": "70aef8cdc5bc1549b5ec65ea3d90418424498830c6483021f273df0241a218f9",
+          "tail": [
+            "october",
+            "saturday",
+            "september",
+            "sunday",
+            "thanksgiving",
+            "thursday",
+            "true",
+            "tuesday",
+            "wednesday",
+            "x-ray"
+          ]
+        }
+      },
+      "id": "snapshot-0145",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind_list",
+        "args": [
+          "Senior"
+        ],
+        "group": "category-list"
+      },
+      "expected": {
+        "ordered_list": {
+          "head": [
+            "a",
+            "an",
+            "able",
+            "ability",
+            "disabled",
+            "disability",
+            "unable",
+            "ache",
+            "acid",
+            "acre"
+          ],
+          "length": 4334,
+          "sha256": "4aa898793615b2372acaa1ccb72521b11c797f712f4c011cd74dc61d36a3da45",
+          "tail": [
+            "october",
+            "saturday",
+            "september",
+            "sunday",
+            "thanksgiving",
+            "thursday",
+            "true",
+            "tuesday",
+            "wednesday",
+            "x-ray"
+          ]
+        }
+      },
+      "id": "snapshot-0146",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind_list",
+        "args": [
+          "College"
+        ],
+        "group": "category-list"
+      },
+      "expected": {
+        "ordered_list": {
+          "head": [
+            "a",
+            "an",
+            "abacus",
+            "abdomen",
+            "able",
+            "ability",
+            "disable",
+            "disabled",
+            "disability",
+            "enable"
+          ],
+          "length": 7874,
+          "sha256": "b73bebb1ffc8691708aeccc7a9ffdfe9298be2357c9d72e636bbaf7a0cc9d08c",
+          "tail": [
+            "saturday",
+            "september",
+            "sunday",
+            "thanksgiving",
+            "thursday",
+            "true",
+            "tuesday",
+            "venus",
+            "wednesday",
+            "x-ray"
+          ]
+        }
+      },
+      "id": "snapshot-0147",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind_list",
+        "args": [
+          "COCA_20000"
+        ],
+        "group": "category-list"
+      },
+      "expected": {
+        "ordered_list": {
+          "head": [
+            "a",
+            "abdomen",
+            "abdominal",
+            "able",
+            "ability",
+            "disable",
+            "disabled",
+            "disability",
+            "enable",
+            "inability"
+          ],
+          "length": 16840,
+          "sha256": "fc4c546de18d436a5fe549aaf8ff77a83dcc84e41743055cb02d641d1b7f0c5a",
+          "tail": [
+            "marxist",
+            "mercury",
+            "miss",
+            "mister",
+            "negro",
+            "roman",
+            "soviet",
+            "thanksgiving",
+            "true",
+            "x-ray"
+          ]
+        }
+      },
+      "id": "snapshot-0148",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind_list",
+        "args": [
+          "White"
+        ],
+        "group": "category-list"
+      },
+      "expected": {
+        "ordered_list": {
+          "head": [
+            "a",
+            "an",
+            "active",
+            "after",
+            "afternoon",
+            "Alaska",
+            "all",
+            "also",
+            "a.m.",
+            "and"
+          ],
+          "length": 847,
+          "sha256": "020241b99d640de6d0ace26dbf93a97577a2e6a817380aa5d3b5c1bf51e9904f",
+          "tail": [
+            "monday",
+            "november",
+            "october",
+            "saturday",
+            "september",
+            "sunday",
+            "thanksgiving",
+            "thursday",
+            "tuesday",
+            "wednesday"
+          ]
+        }
+      },
+      "id": "snapshot-0149",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind_list",
+        "args": [
+          "Yellow"
+        ],
+        "group": "category-list"
+      },
+      "expected": {
+        "ordered_list": {
+          "head": [
+            "a",
+            "an",
+            "able",
+            "ability",
+            "disabled",
+            "unable",
+            "ache",
+            "act",
+            "action",
+            "active"
+          ],
+          "length": 2876,
+          "sha256": "70aef8cdc5bc1549b5ec65ea3d90418424498830c6483021f273df0241a218f9",
+          "tail": [
+            "october",
+            "saturday",
+            "september",
+            "sunday",
+            "thanksgiving",
+            "thursday",
+            "true",
+            "tuesday",
+            "wednesday",
+            "x-ray"
+          ]
+        }
+      },
+      "id": "snapshot-0150",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind_list",
+        "args": [
+          "Green"
+        ],
+        "group": "category-list"
+      },
+      "expected": {
+        "ordered_list": {
+          "head": [
+            "a",
+            "an",
+            "able",
+            "ability",
+            "disable",
+            "disabled",
+            "disability",
+            "enable",
+            "inability",
+            "unable"
+          ],
+          "length": 6473,
+          "sha256": "88ddbcdb34615cb0453a2b92349abd31db16f146bb02f6bc796404d6708837b9",
+          "tail": [
+            "saturday",
+            "september",
+            "soviet",
+            "sunday",
+            "thanksgiving",
+            "thursday",
+            "true",
+            "tuesday",
+            "wednesday",
+            "x-ray"
+          ]
+        }
+      },
+      "id": "snapshot-0151",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind_list",
+        "args": [
+          "Blue"
+        ],
+        "group": "category-list"
+      },
+      "expected": {
+        "ordered_list": {
+          "head": [
+            "a",
+            "an",
+            "abacus",
+            "abdomen",
+            "able",
+            "ability",
+            "disable",
+            "disabled",
+            "disability",
+            "enable"
+          ],
+          "length": 9622,
+          "sha256": "339e5deba542c4763ff1356002f2887c68ead44b28a49a9738259fa9f0871b40",
+          "tail": [
+            "september",
+            "soviet",
+            "sunday",
+            "thanksgiving",
+            "thursday",
+            "true",
+            "tuesday",
+            "venus",
+            "wednesday",
+            "x-ray"
+          ]
+        }
+      },
+      "id": "snapshot-0152",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind_list",
+        "args": [
+          "Red"
+        ],
+        "group": "category-list"
+      },
+      "expected": {
+        "ordered_list": {
+          "head": [
+            "a",
+            "an",
+            "abacus",
+            "abalone",
+            "abbess",
+            "abbey",
+            "abbot",
+            "abdomen",
+            "abdominal",
+            "abecedarian"
+          ],
+          "length": 22999,
+          "sha256": "e2f8f109d058d0ecd4c6cd187227c65e2d39aaea83a80b1b4d1a7b97790c9ad2",
+          "tail": [
+            "september",
+            "soviet",
+            "sunday",
+            "thanksgiving",
+            "thursday",
+            "true",
+            "tuesday",
+            "venus",
+            "wednesday",
+            "x-ray"
+          ]
+        }
+      },
+      "id": "snapshot-0153",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind_list",
+        "args": [
+          "Black"
+        ],
+        "group": "category-list"
+      },
+      "expected": {
+        "ordered_list": {
+          "head": [
+            "a",
+            "an",
+            "abs",
+            "abacus",
+            "abalone",
+            "abbe",
+            "abbess",
+            "abbey",
+            "abbot",
+            "abdomen"
+          ],
+          "length": 45420,
+          "sha256": "f71afae231ee0861b1cab4d1817bccbe39fb8d7934e6ac5107beb7eec647e681",
+          "tail": [
+            "september",
+            "soviet",
+            "sunday",
+            "thanksgiving",
+            "thursday",
+            "true",
+            "tuesday",
+            "venus",
+            "wednesday",
+            "x-ray"
+          ]
+        }
+      },
+      "id": "snapshot-0154",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPA",
+        "args": [
+          ""
+        ],
+        "error": "ValueError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0155",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPA",
+        "args": [
+          " apple"
+        ],
+        "error": "ValueError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0156",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPA",
+        "args": [
+          "apple "
+        ],
+        "error": "ValueError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0157",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPA",
+        "args": [
+          "ap\u0000ple"
+        ],
+        "error": "ValueError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0158",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPA",
+        "args": [
+          null
+        ],
+        "error": "TypeError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "TypeError"
+      },
+      "id": "snapshot-0159",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPA",
+        "args": [
+          42
+        ],
+        "error": "TypeError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "TypeError"
+      },
+      "id": "snapshot-0160",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPS",
+        "args": [
+          ""
+        ],
+        "error": "ValueError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0161",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPS",
+        "args": [
+          " apple"
+        ],
+        "error": "ValueError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0162",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPS",
+        "args": [
+          "apple "
+        ],
+        "error": "ValueError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0163",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPS",
+        "args": [
+          "ap\u0000ple"
+        ],
+        "error": "ValueError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0164",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPS",
+        "args": [
+          null
+        ],
+        "error": "TypeError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "TypeError"
+      },
+      "id": "snapshot-0165",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPS",
+        "args": [
+          42
+        ],
+        "error": "TypeError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "TypeError"
+      },
+      "id": "snapshot-0166",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ISM",
+        "args": [
+          ""
+        ],
+        "error": "ValueError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0167",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ISM",
+        "args": [
+          " apple"
+        ],
+        "error": "ValueError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0168",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ISM",
+        "args": [
+          "apple "
+        ],
+        "error": "ValueError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0169",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ISM",
+        "args": [
+          "ap\u0000ple"
+        ],
+        "error": "ValueError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0170",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ISM",
+        "args": [
+          null
+        ],
+        "error": "TypeError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "TypeError"
+      },
+      "id": "snapshot-0171",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "ISM",
+        "args": [
+          42
+        ],
+        "error": "TypeError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "TypeError"
+      },
+      "id": "snapshot-0172",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPSM",
+        "args": [
+          ""
+        ],
+        "error": "ValueError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0173",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPSM",
+        "args": [
+          " apple"
+        ],
+        "error": "ValueError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0174",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPSM",
+        "args": [
+          "apple "
+        ],
+        "error": "ValueError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0175",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPSM",
+        "args": [
+          "ap\u0000ple"
+        ],
+        "error": "ValueError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0176",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPSM",
+        "args": [
+          null
+        ],
+        "error": "TypeError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "TypeError"
+      },
+      "id": "snapshot-0177",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPSM",
+        "args": [
+          42
+        ],
+        "error": "TypeError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "TypeError"
+      },
+      "id": "snapshot-0178",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "root_lemma",
+        "args": [
+          ""
+        ],
+        "error": "ValueError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0179",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "root_lemma",
+        "args": [
+          " apple"
+        ],
+        "error": "ValueError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0180",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "root_lemma",
+        "args": [
+          "apple "
+        ],
+        "error": "ValueError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0181",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "root_lemma",
+        "args": [
+          "ap\u0000ple"
+        ],
+        "error": "ValueError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0182",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "root_lemma",
+        "args": [
+          null
+        ],
+        "error": "TypeError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "TypeError"
+      },
+      "id": "snapshot-0183",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "root_lemma",
+        "args": [
+          42
+        ],
+        "error": "TypeError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "TypeError"
+      },
+      "id": "snapshot-0184",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "meaning",
+        "args": [
+          ""
+        ],
+        "error": "ValueError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0185",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "meaning",
+        "args": [
+          " apple"
+        ],
+        "error": "ValueError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0186",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "meaning",
+        "args": [
+          "apple "
+        ],
+        "error": "ValueError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0187",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "meaning",
+        "args": [
+          "ap\u0000ple"
+        ],
+        "error": "ValueError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0188",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "meaning",
+        "args": [
+          null
+        ],
+        "error": "TypeError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "TypeError"
+      },
+      "id": "snapshot-0189",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "meaning",
+        "args": [
+          42
+        ],
+        "error": "TypeError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "TypeError"
+      },
+      "id": "snapshot-0190",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind",
+        "args": [
+          ""
+        ],
+        "error": "ValueError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0191",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind",
+        "args": [
+          " apple"
+        ],
+        "error": "ValueError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0192",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind",
+        "args": [
+          "apple "
+        ],
+        "error": "ValueError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0193",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind",
+        "args": [
+          "ap\u0000ple"
+        ],
+        "error": "ValueError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0194",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind",
+        "args": [
+          null
+        ],
+        "error": "TypeError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "TypeError"
+      },
+      "id": "snapshot-0195",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind",
+        "args": [
+          42
+        ],
+        "error": "TypeError",
+        "group": "invalid-word"
+      },
+      "expected": {
+        "error": "TypeError"
+      },
+      "id": "snapshot-0196",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "meaning",
+        "args": [
+          "unknownwordzz",
+          "EN"
+        ],
+        "error": "ValueError",
+        "group": "invalid-language"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0197",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "meaning",
+        "args": [
+          "unknownwordzz",
+          "fr"
+        ],
+        "error": "ValueError",
+        "group": "invalid-language"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0198",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "meaning",
+        "args": [
+          "unknownwordzz",
+          null
+        ],
+        "error": "TypeError",
+        "group": "invalid-language"
+      },
+      "expected": {
+        "error": "TypeError"
+      },
+      "id": "snapshot-0199",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind",
+        "args": [
+          "unknownwordzz",
+          "cet4"
+        ],
+        "error": "ValueError",
+        "group": "invalid-label"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0200",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind_list",
+        "args": [
+          "cet4"
+        ],
+        "error": "ValueError",
+        "group": "invalid-label"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0201",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind",
+        "args": [
+          "unknownwordzz",
+          "COLLINS"
+        ],
+        "error": "ValueError",
+        "group": "invalid-label"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0202",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind_list",
+        "args": [
+          "COLLINS"
+        ],
+        "error": "ValueError",
+        "group": "invalid-label"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0203",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind",
+        "args": [
+          "unknownwordzz",
+          "Band"
+        ],
+        "error": "ValueError",
+        "group": "invalid-label"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0204",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind_list",
+        "args": [
+          "Band"
+        ],
+        "error": "ValueError",
+        "group": "invalid-label"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0205",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind",
+        "args": [
+          "unknownwordzz",
+          null
+        ],
+        "error": "TypeError",
+        "group": "invalid-label"
+      },
+      "expected": {
+        "error": "TypeError"
+      },
+      "id": "snapshot-0206",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "kind_list",
+        "args": [
+          null
+        ],
+        "error": "TypeError",
+        "group": "invalid-label"
+      },
+      "expected": {
+        "error": "TypeError"
+      },
+      "id": "snapshot-0207",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "Abandon the book."
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 0
+        }
+      },
+      "expected": {
+        "value": "Åbando̊n ṫhe̊ book."
+      },
+      "id": "snapshot-0208",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "Abandon the book."
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 1000
+        }
+      },
+      "expected": {
+        "value": "Åbando̊n the book."
+      },
+      "id": "snapshot-0209",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "Abandon the book."
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 5000
+        }
+      },
+      "expected": {
+        "value": "Abandon the book."
+      },
+      "id": "snapshot-0210",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "the apple THE book The hour the university the"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 0
+        }
+      },
+      "expected": {
+        "value": "ṫhē apple ṪHE̊ book Ṫhe̊ 𝕙òur ṫhē ūnive̊rsitẏ ṫhe̊"
+      },
+      "id": "snapshot-0211",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "the apple THE book The hour the university the"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 1000
+        }
+      },
+      "expected": {
+        "value": "the apple THE book The hour the university the"
+      },
+      "id": "snapshot-0212",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "the apple THE book The hour the university the"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 5000
+        }
+      },
+      "expected": {
+        "value": "the apple THE book The hour the university the"
+      },
+      "id": "snapshot-0213",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "the, apple; the\napple; the\n\napple"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 0
+        }
+      },
+      "expected": {
+        "value": "ṫhe̊, apple; ṫhē\napple; ṫhe̊\n\napple"
+      },
+      "id": "snapshot-0214",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "the, apple; the\napple; the\n\napple"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 1000
+        }
+      },
+      "expected": {
+        "value": "the, apple; the\napple; the\n\napple"
+      },
+      "id": "snapshot-0215",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "the, apple; the\napple; the\n\napple"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 5000
+        }
+      },
+      "expected": {
+        "value": "the, apple; the\napple; the\n\napple"
+      },
+      "id": "snapshot-0216",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "Apple APPLE aPpLe May may US us iPhone McDonald"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 0
+        }
+      },
+      "expected": {
+        "value": "Apple APPLE aPpLe Māy māy ÛS ûs īPhōne [McDonald]"
+      },
+      "id": "snapshot-0217",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "Apple APPLE aPpLe May may US us iPhone McDonald"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 1000
+        }
+      },
+      "expected": {
+        "value": "Apple APPLE aPpLe May may US us īPhōne [McDonald]"
+      },
+      "id": "snapshot-0218",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "Apple APPLE aPpLe May may US us iPhone McDonald"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 5000
+        }
+      },
+      "expected": {
+        "value": "Apple APPLE aPpLe May may US us īPhōne [McDonald]"
+      },
+      "id": "snapshot-0219",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "present record address largely"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 0
+        }
+      },
+      "expected": {
+        "value": "prėṡent record åddress làrg𝕖lẏ"
+      },
+      "id": "snapshot-0220",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "present record address largely"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 1000
+        }
+      },
+      "expected": {
+        "value": "present record address làrg𝕖lẏ"
+      },
+      "id": "snapshot-0221",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "present record address largely"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 5000
+        }
+      },
+      "expected": {
+        "value": "present record address largely"
+      },
+      "id": "snapshot-0222",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "don't doesn't aren't I'm you're o'clock don’t doesn’t aren’t I’m you’re o’clock"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 0
+        }
+      },
+      "expected": {
+        "value": "don't dô𝕖ṡn't àr𝕖n't I'm yoū're o̊'clock don’t dô𝕖ṡn’t àr𝕖n’t I’m yoū’re o̊’clock"
+      },
+      "id": "snapshot-0223",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "don't doesn't aren't I'm you're o'clock don’t doesn’t aren’t I’m you’re o’clock"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 1000
+        }
+      },
+      "expected": {
+        "value": "don't doesn't aren't I'm you're o̊'clock don’t doesn’t aren’t I’m you’re o̊’clock"
+      },
+      "id": "snapshot-0224",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "don't doesn't aren't I'm you're o'clock don’t doesn’t aren’t I’m you’re o’clock"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 5000
+        }
+      },
+      "expected": {
+        "value": "don't doesn't aren't I'm you're o'clock don’t doesn’t aren’t I’m you’re o’clock"
+      },
+      "id": "snapshot-0225",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "walks boxes baked baking studies studied stopped stopping plays tying"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 0
+        }
+      },
+      "expected": {
+        "value": "wãlks boxėṡ bāk𝕖ḋ bāking stûdi𝕖ṡ stûdi𝕖d stopp𝕖ḋ stopping plāyṡ tȳing"
+      },
+      "id": "snapshot-0226",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "walks boxes baked baking studies studied stopped stopping plays tying"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 1000
+        }
+      },
+      "expected": {
+        "value": "walks boxes bāk𝕖ḋ bāking studies studied stopped stopping plays tȳing"
+      },
+      "id": "snapshot-0227",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "walks boxes baked baking studies studied stopped stopping plays tying"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 5000
+        }
+      },
+      "expected": {
+        "value": "walks boxes baked baking studies studied stopped stopping plays tying"
+      },
+      "id": "snapshot-0228",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "ageing singeing tingeing queueing busing singing axes is"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 0
+        }
+      },
+      "expected": {
+        "value": "āg𝕖ing singeing tingeing q𝕦eūeing bûsing singing axes iṡ"
+      },
+      "id": "snapshot-0229",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "ageing singeing tingeing queueing busing singing axes is"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 1000
+        }
+      },
+      "expected": {
+        "value": "ageing singeing tingeing q𝕦eūeing bûsing singing axes is"
+      },
+      "id": "snapshot-0230",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "ageing singeing tingeing queueing busing singing axes is"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 5000
+        }
+      },
+      "expected": {
+        "value": "ageing singeing tingeing q𝕦eūeing busing singing axes is"
+      },
+      "id": "snapshot-0231",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "first-rate second-rate second-puldsm pending-compound"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 0
+        }
+      },
+      "expected": {
+        "value": "fi̊rst-rāte seco̊nd-rāte seco̊nd-[puldsm] pending-co̊mpòund"
+      },
+      "id": "snapshot-0232",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "first-rate second-rate second-puldsm pending-compound"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 1000
+        }
+      },
+      "expected": {
+        "value": "fi̊rst-rāte second-rate second-[puldsm] pending-co̊mpòund"
+      },
+      "id": "snapshot-0233",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "first-rate second-rate second-puldsm pending-compound"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 5000
+        }
+      },
+      "expected": {
+        "value": "fi̊rst-rāte second-rate second-[puldsm] pending-compound"
+      },
+      "id": "snapshot-0234",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "WHALE WHIM YUM w̄ 𝕙 e̊"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 0
+        }
+      },
+      "expected": {
+        "value": "WHĀLE WℍIM YÛM w̄ 𝕙 e̊"
+      },
+      "id": "snapshot-0235",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "WHALE WHIM YUM w̄ 𝕙 e̊"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 1000
+        }
+      },
+      "expected": {
+        "value": "WHĀLE WℍIM YÛM w̄ 𝕙 e̊"
+      },
+      "id": "snapshot-0236",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "WHALE WHIM YUM w̄ 𝕙 e̊"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 5000
+        }
+      },
+      "expected": {
+        "value": "WHĀLE WℍIM YÛM w̄ 𝕙 e̊"
+      },
+      "id": "snapshot-0237",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "unknownwordzz unknown-wordzz who'unknown"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 0
+        }
+      },
+      "expected": {
+        "value": "[unknownwordzz] ûn𝕜nōwn-[wordzz] 𝕨hõ'unknown"
+      },
+      "id": "snapshot-0238",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "unknownwordzz unknown-wordzz who'unknown"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 1000
+        }
+      },
+      "expected": {
+        "value": "[unknownwordzz] ûn𝕜nōwn-[wordzz] who'unknown"
+      },
+      "id": "snapshot-0239",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "unknownwordzz unknown-wordzz who'unknown"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 5000
+        }
+      },
+      "expected": {
+        "value": "[unknownwordzz] unknown-[wordzz] who'unknown"
+      },
+      "id": "snapshot-0240",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "café apple123 中文apple 中文\t123 é é\n😀"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 0
+        }
+      },
+      "expected": {
+        "value": "café apple123 中文apple 中文\t123 é é\n😀"
+      },
+      "id": "snapshot-0241",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "café apple123 中文apple 中文\t123 é é\n😀"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 1000
+        }
+      },
+      "expected": {
+        "value": "café apple123 中文apple 中文\t123 é é\n😀"
+      },
+      "id": "snapshot-0242",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "café apple123 中文apple 中文\t123 é é\n😀"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 5000
+        }
+      },
+      "expected": {
+        "value": "café apple123 中文apple 中文\t123 é é\n😀"
+      },
+      "id": "snapshot-0243",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "Messrs. p.m. a lot a lottery puldsm"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 0
+        }
+      },
+      "expected": {
+        "value": "[Messrs]. [p].m. å lot å lotte̊rẏ [puldsm]"
+      },
+      "id": "snapshot-0244",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "Messrs. p.m. a lot a lottery puldsm"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 1000
+        }
+      },
+      "expected": {
+        "value": "[Messrs]. [p].m. a lot a lotte̊rẏ [puldsm]"
+      },
+      "id": "snapshot-0245",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "Messrs. p.m. a lot a lottery puldsm"
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 5000
+        }
+      },
+      "expected": {
+        "value": "[Messrs]. [p].m. a lot a lotte̊rẏ [puldsm]"
+      },
+      "id": "snapshot-0246",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "  Abandon\t  the (apple).\n\nThe book.  "
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 0
+        }
+      },
+      "expected": {
+        "value": "  Åbando̊n\t  ṫhē (apple).\n\nṪhe̊ book.  "
+      },
+      "id": "snapshot-0247",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "  Abandon\t  the (apple).\n\nThe book.  "
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 1000
+        }
+      },
+      "expected": {
+        "value": "  Åbando̊n\t  the (apple).\n\nThe book.  "
+      },
+      "id": "snapshot-0248",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "  Abandon\t  the (apple).\n\nThe book.  "
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 5000
+        }
+      },
+      "expected": {
+        "value": "  Abandon\t  the (apple).\n\nThe book.  "
+      },
+      "id": "snapshot-0249",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          ""
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 0
+        }
+      },
+      "expected": {
+        "value": ""
+      },
+      "id": "snapshot-0250",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          ""
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 1000
+        }
+      },
+      "expected": {
+        "value": ""
+      },
+      "id": "snapshot-0251",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          ""
+        ],
+        "group": "annotation",
+        "kwargs": {
+          "skip_top": 5000
+        }
+      },
+      "expected": {
+        "value": ""
+      },
+      "id": "snapshot-0252",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "Abandon the book."
+        ],
+        "expect": "Åbando̊n ṫhe̊ book.",
+        "group": "annotation-default"
+      },
+      "expected": {
+        "value": "Åbando̊n ṫhe̊ book."
+      },
+      "id": "snapshot-0253",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "the book abandon tail"
+        ],
+        "group": "threshold-boundary",
+        "kwargs": {
+          "skip_top": 1
+        }
+      },
+      "expected": {
+        "value": "the book åbando̊n tāil"
+      },
+      "id": "snapshot-0254",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "the book abandon tail"
+        ],
+        "group": "threshold-boundary",
+        "kwargs": {
+          "skip_top": 29
+        }
+      },
+      "expected": {
+        "value": "the book åbando̊n tāil"
+      },
+      "id": "snapshot-0255",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "the book abandon tail"
+        ],
+        "group": "threshold-boundary",
+        "kwargs": {
+          "skip_top": 30
+        }
+      },
+      "expected": {
+        "value": "the book åbando̊n tāil"
+      },
+      "id": "snapshot-0256",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "the book abandon tail"
+        ],
+        "group": "threshold-boundary",
+        "kwargs": {
+          "skip_top": 31
+        }
+      },
+      "expected": {
+        "value": "the book åbando̊n tāil"
+      },
+      "id": "snapshot-0257",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "the book abandon tail"
+        ],
+        "group": "threshold-boundary",
+        "kwargs": {
+          "skip_top": 4999
+        }
+      },
+      "expected": {
+        "value": "the book abandon tail"
+      },
+      "id": "snapshot-0258",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "the book abandon tail"
+        ],
+        "group": "threshold-boundary",
+        "kwargs": {
+          "skip_top": 5001
+        }
+      },
+      "expected": {
+        "value": "the book abandon tail"
+      },
+      "id": "snapshot-0259",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "the book abandon tail"
+        ],
+        "group": "threshold-boundary",
+        "kwargs": {
+          "skip_top": 5062
+        }
+      },
+      "expected": {
+        "value": "the book abandon tail"
+      },
+      "id": "snapshot-0260",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "the book abandon tail"
+        ],
+        "group": "threshold-boundary",
+        "kwargs": {
+          "skip_top": {
+            "$integer": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      },
+      "expected": {
+        "value": "the book abandon tail"
+      },
+      "id": "snapshot-0261",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          null
+        ],
+        "error": "TypeError",
+        "group": "invalid-text"
+      },
+      "expected": {
+        "error": "TypeError"
+      },
+      "id": "snapshot-0262",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          42
+        ],
+        "error": "TypeError",
+        "group": "invalid-text"
+      },
+      "expected": {
+        "error": "TypeError"
+      },
+      "id": "snapshot-0263",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "\u0000"
+        ],
+        "error": "ValueError",
+        "group": "invalid-text"
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0264",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "apple"
+        ],
+        "error": "TypeError",
+        "group": "invalid-threshold",
+        "kwargs": {
+          "skip_top": true
+        }
+      },
+      "expected": {
+        "error": "TypeError"
+      },
+      "id": "snapshot-0265",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "apple"
+        ],
+        "error": "TypeError",
+        "group": "invalid-threshold",
+        "kwargs": {
+          "skip_top": 1.5
+        }
+      },
+      "expected": {
+        "error": "TypeError"
+      },
+      "id": "snapshot-0266",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "apple"
+        ],
+        "error": "TypeError",
+        "group": "invalid-threshold",
+        "kwargs": {
+          "skip_top": "1"
+        }
+      },
+      "expected": {
+        "error": "TypeError"
+      },
+      "id": "snapshot-0267",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "apple"
+        ],
+        "error": "ValueError",
+        "group": "invalid-threshold",
+        "kwargs": {
+          "skip_top": -1
+        }
+      },
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "snapshot-0268",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "apple",
+          1
+        ],
+        "error": "TypeError",
+        "group": "keyword-only"
+      },
+      "expected": {
+        "error": "TypeError"
+      },
+      "id": "snapshot-0269",
+      "source": "snapshot"
+    },
+    {
+      "call": {
+        "api": "IPS",
+        "args": [
+          "Apple"
+        ],
+        "group": "query-fixture"
+      },
+      "expected": {
+        "value": []
+      },
+      "id": "fixture-0270",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "IPS",
+        "args": [
+          "APPLE"
+        ],
+        "group": "query-fixture"
+      },
+      "expected": {
+        "value": []
+      },
+      "id": "fixture-0271",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "IPS",
+        "args": [
+          "May"
+        ],
+        "group": "query-fixture"
+      },
+      "expected": {
+        "value": [
+          "Māy"
+        ]
+      },
+      "id": "fixture-0272",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "meaning",
+        "args": [
+          "May"
+        ],
+        "group": "query-fixture"
+      },
+      "expected": {
+        "value": null
+      },
+      "id": "fixture-0273",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "meaning",
+        "args": [
+          "may"
+        ],
+        "group": "query-fixture"
+      },
+      "expected": {
+        "value": "modal. fixture may"
+      },
+      "id": "fixture-0274",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "IPA",
+        "args": [
+          "pair"
+        ],
+        "group": "query-fixture"
+      },
+      "expected": {
+        "value": [
+          "known-ipa"
+        ]
+      },
+      "id": "fixture-0275",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "IPS",
+        "args": [
+          "pair"
+        ],
+        "group": "query-fixture"
+      },
+      "expected": {
+        "value": []
+      },
+      "id": "fixture-0276",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "IPA",
+        "args": [
+          "present"
+        ],
+        "group": "query-fixture"
+      },
+      "expected": {
+        "value": [
+          "selected"
+        ]
+      },
+      "id": "fixture-0277",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "IPS",
+        "args": [
+          "present"
+        ],
+        "group": "query-fixture"
+      },
+      "expected": {
+        "value": [
+          "prėṡent"
+        ]
+      },
+      "id": "fixture-0278",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "IPSM",
+        "args": [
+          "apple"
+        ],
+        "group": "query-fixture"
+      },
+      "expected": {
+        "value": [
+          "app-le"
+        ]
+      },
+      "id": "fixture-0279",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "IPSM",
+        "args": [
+          "stale"
+        ],
+        "group": "query-fixture"
+      },
+      "expected": {
+        "value": []
+      },
+      "id": "fixture-0280",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "IPSM",
+        "args": [
+          "noderivation"
+        ],
+        "group": "query-fixture"
+      },
+      "expected": {
+        "value": []
+      },
+      "id": "fixture-0281",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "kind_list",
+        "group": "category-fixture"
+      },
+      "expected": {
+        "value": [
+          "zeta",
+          "apple",
+          "orphan"
+        ]
+      },
+      "id": "fixture-0282",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "kind",
+        "args": [
+          "apple",
+          "CET6"
+        ],
+        "group": "category-fixture"
+      },
+      "expected": {
+        "value": false
+      },
+      "id": "fixture-0283",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "Apple APPLE aPpLe May may"
+        ],
+        "group": "annotation-fixture"
+      },
+      "expected": {
+        "value": "[Apple] APPLE aPpLe Māy mãy"
+      },
+      "id": "fixture-0284",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "the book THE apple The hour the university the"
+        ],
+        "group": "annotation-fixture"
+      },
+      "expected": {
+        "value": "ṫhe̊ book ṪHĒ apple Ṫhe̊ [hour] ṫhē [university] ṫhe̊"
+      },
+      "id": "fixture-0285",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "the \"apple\" the (apple) the\napple the, apple the\n\napple"
+        ],
+        "group": "annotation-fixture"
+      },
+      "expected": {
+        "value": "ṫhē \"apple\" ṫhē (apple) ṫhē\napple ṫhe̊, apple ṫhe̊\n\napple"
+      },
+      "id": "fixture-0286",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "WHALE WHIM YUM bad BAD"
+        ],
+        "group": "annotation-fixture"
+      },
+      "expected": {
+        "value": "W̅ℍĀLE W̊ℍI̊M Y̊U̇M [bad] [BAD]"
+      },
+      "id": "fixture-0287",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "walks boxes baked baking studies studied stopped stopping plays tying"
+        ],
+        "group": "annotation-fixture"
+      },
+      "expected": {
+        "value": "[walks] bòxes [baked] bāking stûdies stûdied stòpped stòpping [plays] tying"
+      },
+      "id": "fixture-0288",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "ageing singeing queueing busing singing axes is"
+        ],
+        "group": "annotation-fixture"
+      },
+      "expected": {
+        "value": "āgeing si̊ngeing qūeueing bûsing sĩnging [axes] [is]"
+      },
+      "id": "fixture-0289",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "first-rate second-rate second-puldsm pending-compound empty"
+        ],
+        "group": "annotation-fixture"
+      },
+      "expected": {
+        "value": "fi̊rst-rāte seco̊nd-rāte seco̊nd-[puldsm] [pending-compound] [empty]"
+      },
+      "id": "fixture-0290",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "don't doesn't aren't I'm you're o'clock don’t doesn’t aren’t I’m you’re o’clock"
+        ],
+        "group": "annotation-fixture"
+      },
+      "expected": {
+        "value": "[don't] dô𝕖ṡn't àr𝕖n't I'm yoū're o̊'clock [don’t] dô𝕖ṡn’t àr𝕖n’t I’m yoū’re o̊’clock"
+      },
+      "id": "fixture-0291",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "café apple123 中文apple é 中文 😀"
+        ],
+        "group": "annotation-fixture"
+      },
+      "expected": {
+        "value": "café apple123 中文apple é 中文 😀"
+      },
+      "id": "fixture-0292",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "unknownwordzz"
+        ],
+        "group": "annotation-fixture"
+      },
+      "expected": {
+        "value": "[unknownwordzz]"
+      },
+      "id": "fixture-0293",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "Messrs. p.m. a lot a lottery unlisted tail abandoned"
+        ],
+        "group": "annotation-fixture"
+      },
+      "expected": {
+        "value": "[Messrs]. [p].[m]. [a] [lot] [a] [lottery] [unlisted] tãil åbando̊ned"
+      },
+      "id": "fixture-0294",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "walks plays baked don't is"
+        ],
+        "expect": "[walks] [plays] [baked] [don't] [is]",
+        "group": "blocked-fallback-fixture"
+      },
+      "expected": {
+        "value": "[walks] [plays] [baked] [don't] [is]"
+      },
+      "id": "fixture-0295",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "the abandon abandoned unlisted Messrs. p.m. a lot tail"
+        ],
+        "group": "frequency-fixture",
+        "kwargs": {
+          "skip_top": 0
+        }
+      },
+      "expected": {
+        "value": "ṫhē åbando̊n åbando̊ned [unlisted] [Messrs]. [p].[m]. [a] [lot] tãil"
+      },
+      "id": "fixture-0296",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "the abandon abandoned unlisted Messrs. p.m. a lot tail"
+        ],
+        "group": "frequency-fixture",
+        "kwargs": {
+          "skip_top": 1
+        }
+      },
+      "expected": {
+        "value": "the åbando̊n åbando̊ned [unlisted] [Messrs]. [p].[m]. [a] [lot] tãil"
+      },
+      "id": "fixture-0297",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "the abandon abandoned unlisted Messrs. p.m. a lot tail"
+        ],
+        "group": "frequency-fixture",
+        "kwargs": {
+          "skip_top": 2
+        }
+      },
+      "expected": {
+        "value": "the abandon abandoned [unlisted] [Messrs]. [p].[m]. [a] [lot] tãil"
+      },
+      "id": "fixture-0298",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "the abandon abandoned unlisted Messrs. p.m. a lot tail"
+        ],
+        "group": "frequency-fixture",
+        "kwargs": {
+          "skip_top": 3
+        }
+      },
+      "expected": {
+        "value": "the abandon abandoned unlisted [Messrs]. [p].[m]. [a] [lot] tãil"
+      },
+      "id": "fixture-0299",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "the abandon abandoned unlisted Messrs. p.m. a lot tail"
+        ],
+        "group": "frequency-fixture",
+        "kwargs": {
+          "skip_top": 4
+        }
+      },
+      "expected": {
+        "value": "the abandon abandoned unlisted Messrs. [p].[m]. [a] [lot] tãil"
+      },
+      "id": "fixture-0300",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "the abandon abandoned unlisted Messrs. p.m. a lot tail"
+        ],
+        "group": "frequency-fixture",
+        "kwargs": {
+          "skip_top": 5
+        }
+      },
+      "expected": {
+        "value": "the abandon abandoned unlisted Messrs. p.m. [a] [lot] tãil"
+      },
+      "id": "fixture-0301",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "the abandon abandoned unlisted Messrs. p.m. a lot tail"
+        ],
+        "group": "frequency-fixture",
+        "kwargs": {
+          "skip_top": 6
+        }
+      },
+      "expected": {
+        "value": "the abandon abandoned unlisted Messrs. p.m. a lot tãil"
+      },
+      "id": "fixture-0302",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "the abandon abandoned unlisted Messrs. p.m. a lot tail"
+        ],
+        "group": "frequency-fixture",
+        "kwargs": {
+          "skip_top": 4999
+        }
+      },
+      "expected": {
+        "value": "the abandon abandoned unlisted Messrs. p.m. a lot tãil"
+      },
+      "id": "fixture-0303",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "the abandon abandoned unlisted Messrs. p.m. a lot tail"
+        ],
+        "group": "frequency-fixture",
+        "kwargs": {
+          "skip_top": 5000
+        }
+      },
+      "expected": {
+        "value": "the abandon abandoned unlisted Messrs. p.m. a lot tail"
+      },
+      "id": "fixture-0304",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "the abandon abandoned unlisted Messrs. p.m. a lot tail"
+        ],
+        "group": "frequency-fixture",
+        "kwargs": {
+          "skip_top": 5001
+        }
+      },
+      "expected": {
+        "value": "the abandon abandoned unlisted Messrs. p.m. a lot tail"
+      },
+      "id": "fixture-0305",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "the abandon abandoned unlisted Messrs. p.m. a lot tail"
+        ],
+        "group": "frequency-fixture",
+        "kwargs": {
+          "skip_top": 5062
+        }
+      },
+      "expected": {
+        "value": "the abandon abandoned unlisted Messrs. p.m. a lot tail"
+      },
+      "id": "fixture-0306",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "the abandon abandoned unlisted Messrs. p.m. a lot tail"
+        ],
+        "group": "frequency-fixture",
+        "kwargs": {
+          "skip_top": {
+            "$integer": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      },
+      "expected": {
+        "value": "the abandon abandoned unlisted Messrs. p.m. a lot tail"
+      },
+      "id": "fixture-0307",
+      "source": "fixture"
+    },
+    {
+      "call": {
+        "api": "IPS",
+        "args": [
+          "apple"
+        ],
+        "error": "LexiconDataError",
+        "group": "missing-main"
+      },
+      "expected": {
+        "error": "LexiconDataError"
+      },
+      "id": "resource-fixture-0308",
+      "source": "resource-fixture"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "apple"
+        ],
+        "error": "LexiconDataError",
+        "group": "missing-frequency",
+        "kwargs": {
+          "skip_top": 1
+        }
+      },
+      "expected": {
+        "error": "LexiconDataError"
+      },
+      "id": "resource-fixture-0309",
+      "source": "resource-fixture"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "中文 123 😀 é"
+        ],
+        "expect": "中文 123 😀 é",
+        "group": "no-token-no-resources",
+        "kwargs": {
+          "skip_top": 1
+        }
+      },
+      "expected": {
+        "value": "中文 123 😀 é"
+      },
+      "id": "resource-fixture-0310",
+      "source": "resource-fixture"
+    },
+    {
+      "call": {
+        "api": "annotate_ips",
+        "args": [
+          "apple"
+        ],
+        "expect": "apple",
+        "group": "zero-no-frequency",
+        "kwargs": {
+          "skip_top": 0
+        }
+      },
+      "expected": {
+        "value": "apple"
+      },
+      "id": "resource-fixture-0311",
+      "source": "resource-fixture"
+    },
+    {
+      "call": {
+        "api": "IPS",
+        "args": [
+          "apple"
+        ],
+        "error": "SchemaVersionError",
+        "group": "schema-version"
+      },
+      "expected": {
+        "error": "SchemaVersionError"
+      },
+      "id": "resource-fixture-0312",
+      "source": "resource-fixture"
+    },
+    {
+      "call": {
+        "api": "IPS",
+        "args": [
+          "apple"
+        ],
+        "error": "LexiconDataError",
+        "group": "missing-table"
+      },
+      "expected": {
+        "error": "LexiconDataError"
+      },
+      "id": "resource-fixture-0313",
+      "source": "resource-fixture"
+    }
+  ],
+  "fixture_spec": {
+    "entries": {
+      "Apple": {
+        "reason": "fixture_pending",
+        "state": "pending_review"
+      },
+      "I": {
+        "pronunciations": [
+          {
+            "ips": "ī"
+          }
+        ]
+      },
+      "May": {
+        "fields": {
+          "meaning_en": {
+            "reason": "empty_cell",
+            "status": "missing"
+          }
+        },
+        "pronunciations": [
+          {
+            "ips": "Māy"
+          }
+        ]
+      },
+      "abandon": {
+        "pronunciations": [
+          {
+            "ips": "åbando̊n"
+          }
+        ]
+      },
+      "age": {
+        "pronunciations": [
+          {
+            "ips": "āge"
+          }
+        ]
+      },
+      "apple": {
+        "fields": {
+          "ism": "app-le",
+          "kind:CET4": true,
+          "kind:CET6": false,
+          "meaning_en": "n. fixture apple",
+          "rank": "20",
+          "root_lemma": "apple"
+        },
+        "pronunciations": [
+          {
+            "ipa": "æpəl",
+            "ips": "apple",
+            "ipsm": "app-le"
+          }
+        ]
+      },
+      "ax": {
+        "pronunciations": [
+          {
+            "ips": "ãx"
+          }
+        ]
+      },
+      "axe": {
+        "pronunciations": [
+          {
+            "ips": "āxe"
+          }
+        ]
+      },
+      "bad": {
+        "pronunciations": [
+          {
+            "ips": "bādextra"
+          }
+        ]
+      },
+      "bake": {
+        "pronunciations": [
+          {
+            "ips": "bāke"
+          }
+        ]
+      },
+      "baked": {
+        "pronunciations": [
+          {
+            "ips": {
+              "reason": "fixture_invalid",
+              "status": "invalid"
+            }
+          }
+        ]
+      },
+      "book": {
+        "pronunciations": [
+          {
+            "ips": "book"
+          }
+        ]
+      },
+      "box": {
+        "pronunciations": [
+          {
+            "ips": "bòx"
+          }
+        ]
+      },
+      "bus": {
+        "pronunciations": [
+          {
+            "ips": "bûs"
+          }
+        ]
+      },
+      "don't": {
+        "pronunciations": [
+          {
+            "ips": {
+              "reason": "fixture_invalid",
+              "status": "invalid"
+            }
+          }
+        ]
+      },
+      "empty": {
+        "pronunciations": [
+          {
+            "ips": {
+              "reason": "empty_cell",
+              "status": "missing"
+            }
+          }
+        ]
+      },
+      "first-rate": {
+        "pronunciations": [
+          {
+            "ips": "fi̊rst-rāte"
+          }
+        ]
+      },
+      "i": {
+        "pronunciations": [
+          {
+            "ips": "ī"
+          }
+        ]
+      },
+      "may": {
+        "fields": {
+          "meaning_en": "modal. fixture may"
+        },
+        "pronunciations": [
+          {
+            "ips": "mãy"
+          }
+        ]
+      },
+      "noderivation": {
+        "derivation": "missing",
+        "fields": {
+          "ism": "no-derivation"
+        },
+        "pronunciations": [
+          {
+            "ips": "noderivation",
+            "ipsm": "no-derivation"
+          }
+        ]
+      },
+      "orphan": {
+        "fields": {
+          "kind:CET4": true
+        }
+      },
+      "pair": {
+        "pronunciations": [
+          {
+            "ipa": "known-ipa"
+          }
+        ]
+      },
+      "pending-compound": {
+        "reason": "fixture_pending",
+        "state": "pending_review"
+      },
+      "play": {
+        "pronunciations": [
+          {
+            "ips": "plāy"
+          }
+        ]
+      },
+      "plays": {
+        "reason": "fixture_conflict",
+        "state": "conflict"
+      },
+      "present": {
+        "pronunciations": [
+          {
+            "ipa": "first",
+            "ips": "prīṡent"
+          },
+          {
+            "ipa": "selected",
+            "ips": "prėṡent"
+          }
+        ],
+        "selected": 1
+      },
+      "queue": {
+        "pronunciations": [
+          {
+            "ips": "qūeue"
+          }
+        ]
+      },
+      "rate": {
+        "pronunciations": [
+          {
+            "ips": "rāte"
+          }
+        ]
+      },
+      "second": {
+        "pronunciations": [
+          {
+            "ips": "seco̊nd"
+          }
+        ]
+      },
+      "second-rate": {
+        "reason": "source_record_missing",
+        "state": "missing"
+      },
+      "sing": {
+        "pronunciations": [
+          {
+            "ips": "sĩng"
+          }
+        ]
+      },
+      "singe": {
+        "pronunciations": [
+          {
+            "ips": "si̊nge"
+          }
+        ]
+      },
+      "stale": {
+        "derivation": "stale",
+        "fields": {
+          "ism": "sta-le"
+        },
+        "pronunciations": [
+          {
+            "ips": "stale",
+            "ipsm": "sta-le"
+          }
+        ]
+      },
+      "stop": {
+        "pronunciations": [
+          {
+            "ips": "stòp"
+          }
+        ]
+      },
+      "study": {
+        "pronunciations": [
+          {
+            "ips": "stûdẏ"
+          }
+        ]
+      },
+      "tail": {
+        "pronunciations": [
+          {
+            "ips": "tãil"
+          }
+        ]
+      },
+      "the": {
+        "pronunciations": [
+          {
+            "ips": "ṫhe̊"
+          }
+        ]
+      },
+      "tie": {
+        "pronunciations": [
+          {
+            "ips": "tīe"
+          }
+        ]
+      },
+      "walk": {
+        "pronunciations": [
+          {
+            "ips": "wàlk"
+          }
+        ]
+      },
+      "walks": {
+        "pronunciations": [
+          {
+            "ips": {
+              "reason": "empty_cell",
+              "status": "missing"
+            }
+          }
+        ]
+      },
+      "whale": {
+        "pronunciations": [
+          {
+            "ips": "w̄𝕙āle"
+          }
+        ]
+      },
+      "whim": {
+        "pronunciations": [
+          {
+            "ips": "ẘ𝕙i̊m"
+          }
+        ]
+      },
+      "yum": {
+        "pronunciations": [
+          {
+            "ips": "ẙu̇m"
+          }
+        ]
+      },
+      "zeta": {
+        "fields": {
+          "kind:CET4": true,
+          "rank": "10",
+          "root_lemma": "apple"
+        }
+      }
+    },
+    "frequency": {
+      "a lot": 6,
+      "abandon": 2,
+      "abandoned": 2,
+      "messrs.": 4,
+      "p.m.": 5,
+      "tail": 5000,
+      "the": 1,
+      "unlisted": 3
+    }
+  },
+  "format_version": 1,
+  "reference": {
+    "fingerprints": {
+      "licenses": {
+        "LICENSE": {
+          "bytes": 17023,
+          "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744"
+        },
+        "SOURCES.md": {
+          "bytes": 2705,
+          "sha256": "69d2a9efc5c3dc2702e073da7507ff2bb5443c2b1cf15bb617131f6bb37b9060"
+        }
+      },
+      "modules": {
+        "__init__.py": {
+          "bytes": 597,
+          "sha256": "f4fe84e1b94090168b0b6e67e446c34ee399fbe72e5ecf56db207c88a2a81704"
+        },
+        "annotation.py": {
+          "bytes": 12583,
+          "sha256": "1ab1aaafd3e2beebac8ce0280ccb344bdf568102b4ff6c44440004ad358b0359"
+        },
+        "query.py": {
+          "bytes": 10263,
+          "sha256": "f13cc7d219761d8f44a2d4a58a91692c5cc0343660f73196544cf545f20d2162"
+        },
+        "types.py": {
+          "bytes": 794,
+          "sha256": "9cb373395ef561c2cb3a05b2ecbc9e04789d9334e405a80aed60a76ef4c9839f"
+        }
+      },
+      "resources": {
+        "runtime.sqlite": {
+          "bytes": 16318464,
+          "path": "D:\\Python\\Python312\\Lib\\site-packages\\lingose\\runtime.sqlite",
+          "sha256": "b7b26c5306d2f4c95e64f481ab9c2a3c63e1a4912f123b664f74243041a949c0"
+        }
+      }
+    },
+    "version": "1.1.0"
+  },
+  "summary": {
+    "by_source": {
+      "fixture": 38,
+      "resource-fixture": 6,
+      "snapshot": 269
+    },
+    "public_names": [
+      "IPA",
+      "IPS",
+      "IPSM",
+      "ISM",
+      "annotate_ips",
+      "ipa",
+      "ips",
+      "ipsm",
+      "ism",
+      "kind",
+      "kind_list",
+      "labels",
+      "meaning",
+      "root_lemma"
+    ],
+    "total": 313
+  }
+}
