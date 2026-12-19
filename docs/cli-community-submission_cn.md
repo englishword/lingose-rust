@@ -3,13 +3,8 @@
 ## 1.1.0 最新状态（2026-12-19）
 
 - **四渠道原生 CI 验收已全部通过**：[Run #50453465153](https://github.com/englishword/lingose-rust/actions/runs/50453465153)（commit `5e06db6`），Scoop（`lingose/lingose`）与 Homebrew（`englishword/lingose/lingose`）已直接上线 `1.1.0`。
-- **WinGet `1.1.0` 已原位更新社区 PR 并回复审核意见**：[microsoft/winget-pkgs#504965](https://github.com/microsoft/winget-pkgs/pull/504965) 已更新至 `1.1.0` 清单（fork 提交 `b58d8700`，仅包含 `manifests/l/Lingose/Lingose/1.1.0/` 3 份 YAML，`license/cla` 通过），并已发表逐条回复（[comment #7862304685](https://github.com/microsoft/winget-pkgs/pull/504965#issuecomment-7862304685)）说明 `lingose.com/about/` CC BY 4.0 对齐、K1 物理剔除未用数据集、F1 替换为 CC BY 4.0 `lingose-frequency`（附 CC BY 3.0 原文、`unresolved_provenance: []`）及新不可变 Release `v1.1.0`；当前等待微软自动化验证与审核合并。
-- **Chocolatey `1.1.0` 已完成本地打包待用户隐藏密钥上传**：`.local\community-submit-prep\lingose.1.1.0.nupkg`（3,195 字节，SHA-256 `8c5170ad5a58939d80a2058e7528c5ca223fa7951e53663b72f6a054eb5140e8`，纯下载型，无内嵌 exe）已构建并由 CI 验证通过。由于本机 Chocolatey 2.4.3 的 `choco push` 此前持续返回 HTTP 400 且 API key 不得交由代理处理，请在你的本地 PowerShell 运行以下单行命令手动输入隐藏 API key 上传（成功后检查 <https://community.chocolatey.org/packages/lingose/1.1.0>，切勿重复上传）：
-
-```powershell
-Set-Location 'E:\git\claude\words\lingose-rust'
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File '.\tools\push_chocolatey_with_response.ps1'
-```
+- **WinGet `1.1.0` 已原位更新社区 PR 并回复审核意见**：[microsoft/winget-pkgs#504965](https://github.com/microsoft/winget-pkgs/pull/504965) 已更新至 `1.1.0` 清单（fork 提交 `b58d8700`，仅包含 `manifests/l/Lingose/Lingose/1.1.0/` 3 份 YAML，`license/cla` 及步骤 01–07 均已通过，`Needs-Author-Feedback` / `No-Recent-Activity` 标签已清除），并已发表逐条回复（[comment #7862304685](https://github.com/microsoft/winget-pkgs/pull/504965#issuecomment-7862304685)）说明 `lingose.com/about/` CC BY 4.0 对齐、K1 物理剔除未用数据集、F1 替换为 CC BY 4.0 `lingose-frequency`（附 CC BY 3.0 原文、`unresolved_provenance: []`）及新不可变 Release `v1.1.0`；当前等待步骤 08–10 安装验证与维护者审核合并。
+- **Chocolatey `1.1.0` 已成功上传等待审核**：`0.2.0` 已审核上架社区源；`1.1.0` 包 `.local\community-submit-prep\lingose.1.1.0.nupkg`（3,195 字节，SHA-256 `8c5170ad5a58939d80a2058e7528c5ca223fa7951e53663b72f6a054eb5140e8`，纯下载型，无内嵌 exe）已通过 `.\tools\push_chocolatey_with_response.ps1` 上传并返回 **`HTTP 201 Created`**。现在只需在 <https://community.chocolatey.org/packages/lingose/1.1.0>（已返回 HTTP 200，等待审核）跟踪审核通过并验证社区安装，切勿重复上传。
 
 ---
 

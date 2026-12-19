@@ -18,8 +18,8 @@ and physically excluding unused `meaning.bin`/`categories.bin` from `lingose-cli
 | --- | --- | --- |
 | Scoop | Public bucket `bucket/lingose.json` (`1.1.0`), install/shim, 8 smoke checks, notices, `checkver` autoupdate, reinstall/uninstall | Live via custom bucket `lingose/lingose` |
 | Homebrew | Public tap `Formula/lingose.rb` (`1.1.0`, Intel + Apple Silicon), `brew test`, 8 smoke checks per arch, notices, reinstall/uninstall | Live via custom tap `englishword/lingose/lingose` |
-| WinGet | `packaging/winget/manifests/l/Lingose/Lingose/1.1.0/` (`0.2.0/` & `1.0.0/` preserved), client validation, install, 8 smoke checks, notices, uninstall | Updated [microsoft/winget-pkgs#504965](https://github.com/microsoft/winget-pkgs/pull/504965) to `1.1.0` (fork commit `b58d8700`, `license/cla` passed, Policy 2.2 reply posted to `denelon`); awaiting WinGet validation & moderator approval |
-| Chocolatey | `packaging/chocolatey/` (`1.1.0`), real pack (`lingose.1.1.0.nupkg`, 3,195 bytes, SHA-256 `8c5170ad...`, download-only), local-feed install, 8 smoke checks, notices, reinstall/uninstall | `0.2.0` approved (`1.0.0` awaiting moderation); `.local/community-submit-prep/lingose.1.1.0.nupkg` packed and ready for manual hidden-key upload via `tools/push_chocolatey_with_response.ps1` |
+| WinGet | `packaging/winget/manifests/l/Lingose/Lingose/1.1.0/` (`0.2.0/` & `1.0.0/` preserved), client validation, install, 8 smoke checks, notices, uninstall | Updated [microsoft/winget-pkgs#504965](https://github.com/microsoft/winget-pkgs/pull/504965) to `1.1.0` (fork commit `b58d8700`, `license/cla` and steps 01–07 passed, Policy 2.2 reply posted to `denelon`); awaiting installation validation & moderator approval |
+| Chocolatey | `packaging/chocolatey/` (`1.1.0`), real pack (`lingose.1.1.0.nupkg`, 3,195 bytes, SHA-256 `8c5170ad...`, download-only), local-feed install, 8 smoke checks, notices, reinstall/uninstall | `0.2.0` approved; `1.1.0` uploaded via `tools/push_chocolatey_with_response.ps1` (`HTTP 201 Created`), awaiting moderation at <https://community.chocolatey.org/packages/lingose/1.1.0> |
 
 ---
 

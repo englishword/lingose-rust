@@ -89,12 +89,13 @@ brew tap englishword/lingose https://github.com/englishword/lingose-rust
 brew install englishword/lingose/lingose
 ```
 
-Chocolatey community package `lingose` is approved for `0.2.0` (`1.0.0` awaits
-moderation); `lingose.1.1.0.nupkg` is packed, locally and CI verified, and ready
-for manual community upload (`tools/push_chocolatey_with_response.ps1`). WinGet
-PR [microsoft/winget-pkgs#504965](https://github.com/microsoft/winget-pkgs/pull/504965)
-has been updated to `1.1.0` (`license/cla` passed; Policy 2.2 compliance response
-posted) and awaits automated validation and maintainer review.
+Chocolatey community package `lingose` is approved for `0.2.0`, and `1.1.0` has
+been uploaded (`HTTP 201 Created`) and is awaiting Chocolatey moderation
+(`choco install lingose` will serve `1.1.0` once approved). WinGet PR
+[microsoft/winget-pkgs#504965](https://github.com/microsoft/winget-pkgs/pull/504965)
+has been updated to `1.1.0` (`license/cla` and steps 01–07 passed, stale/feedback
+labels cleared, Policy 2.2 compliance response posted) and awaits installation
+validation and maintainer review.
 See [channel instructions and acceptance](docs/cli-package-channels.md) for
 runtime requirements, explicit Homebrew trust where required, platform scope,
 maintenance and the current verification status.
