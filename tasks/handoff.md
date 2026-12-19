@@ -7,10 +7,11 @@
   - 数据基线已同步至本机已安装 Python `lingose 1.1.0`（`runtime.sqlite` SHA-256 `b7b26c53...`，16,318,464 B），采用原厂 CC BY 4.0 `lingose-frequency` Top 5,000 词频表（12,048 词形、0 特殊多词键、`MAX_SKIP_TOP = 5000`，更大 `skip_top` 如 `5062` 仍兼容截断至 `5000`）。
   - K1 特性拆分保持完整：`lingose` 默认特性 `default = ["meaning", "categories"]` 保留全部 18 个公共 API；`lingose-cli` 以 `default-features = false` 物理排除 `meaning.bin`（ECDICT）与 `categories.bin`（`kind`）。
   - 随库 crate（`crates/lingose/third_party/google-books-ngram/CC-BY-3.0.txt`）与 CLI 发行归档（`release/notices/licenses/google-books-ngram/CC-BY-3.0.txt`）附带 verbatim CC BY 3.0 原文快照（19,467 B，SHA-256 `e6bc9e9c...`），`release/notices.json` 中 **`unresolved_provenance = []`**，活跃源码/文档/发行通知中已彻底清除旧 `Frequency List` 版权残留。
-- **远端发布进展（`V1.1.5` 与 crates.io `1.1.0` 已完成）**：
-  - `V1.1.5`：GitHub Actions `CLI release candidates` run `50451718089`（`e53cb10`）全部 12 项作业通过（MSRV 1.85.0、5 平台原生构建/测试/守卫/打包、5 平台无源码下载验证、汇总）。
+- **远端发布进展（`V1.1.5` 与 `V1.1.6` 全部完成）**：
+  - `V1.1.5`：GitHub Actions `CLI release candidates` run `50451718089`（`e53cb10`）全部 12 项作业通过。
   - `V1.1.6`（crates.io）：`lingose 1.1.0`（`4,038,388` B，三方 SHA-256 `c797c05a72440b5a4e465c1d89b2bcce4f1c9c320d3351d33c82a738d4f205fe`，`docs.rs` `doc_status: true`）与 `lingose-cli 1.1.0`（`17,248` B，三方 SHA-256 `a917abe4217dd47865c30f8f36c29a18da20debad215a69821d68122df4d87cd`，`default_features: false`）均已发布并核验通过。
-  - **进行中**：打 `v1.1.0` 附注标签并推送，触发 GitHub Actions 发布五平台公开 Release `v1.1.0`，随后执行 `tools/check_registry_consumer_110.py` 与 `V1.1.7` 四渠道更新及 PR #504965 回复（绝不触碰已发布的 `v1.0.0` 资产字节）。
+  - `V1.1.6`（GitHub Release `v1.1.0` & 消费验收）：Release ID `488828520`（CI run `50452285918` 全部 13 作业通过，收据 `docs/cli-github-release-1.1.0-verification.json`）；`tools/check_registry_consumer_110.py` 全量通过（`.local/v1165-4387c26c8e87/report.json`）。
+  - **进行中（`V1.1.7`）**：基于正式 `v1.1.0` 资产更新 Scoop、Homebrew、Chocolatey、WinGet `1.1.0` 清单并运行四渠道 CI 验收，随后提交 Chocolatey `1.1.0` 与更新/回复 WinGet PR [microsoft/winget-pkgs#504965](https://github.com/microsoft/winget-pkgs/pull/504965)（绝不触碰已发布的 `v1.0.0` 资产字节）。
 
 ## 1.1.0 验证状态与关键指纹
 

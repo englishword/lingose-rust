@@ -48,9 +48,10 @@
 
 ## V1.1.6：正式发布 crates.io 与 GitHub Release v1.1.0（需用户确认）
 
-- [ ] V1.1.6 核对实时远端状态后依次发布 `lingose 1.1.0` → 校验索引与 `docs.rs` → 注册表打包/dry-run 并发布 `lingose-cli 1.1.0` → 推送 `v1.1.0` tag 发布五平台公开 Release → 运行 `tools/check_registry_consumer_110.py` 全量注册表与 Release 验收并留证。
-  - 已完成 crates.io 双包发布与校验：`lingose 1.1.0`（`4,038,388` B，API/稀疏索引/CDN 三方 SHA-256 `c797c05a72440b5a4e465c1d89b2bcce4f1c9c320d3351d33c82a738d4f205fe`，`yanked: false`，`docs.rs` `doc_status: true`）；`lingose-cli 1.1.0`（`17,248` B，三方 SHA-256 `a917abe4217dd47865c30f8f36c29a18da20debad215a69821d68122df4d87cd`，`yanked: false`，`lingose` 依赖 `^1.1.0` 且 `default_features: false`）。
-  - 待完成：推送 `v1.1.0` 附注标签触发公开 GitHub Release 发布、匿名下载校验写入 `docs/cli-github-release-1.1.0-verification.json`，并运行 `tools/check_registry_consumer_110.py`。
+- [x] V1.1.6 核对实时远端状态后依次发布 `lingose 1.1.0` → 校验索引与 `docs.rs` → 注册表打包/dry-run 并发布 `lingose-cli 1.1.0` → 推送 `v1.1.0` tag 发布五平台公开 Release → 运行 `tools/check_registry_consumer_110.py` 全量注册表与 Release 验收并留证。
+  - crates.io：`lingose 1.1.0`（`4,038,388` B，API/稀疏索引/CDN 三方 SHA-256 `c797c05a72440b5a4e465c1d89b2bcce4f1c9c320d3351d33c82a738d4f205fe`，`yanked: false`，`docs.rs` `doc_status: true`）；`lingose-cli 1.1.0`（`17,248` B，三方 SHA-256 `a917abe4217dd47865c30f8f36c29a18da20debad215a69821d68122df4d87cd`，`yanked: false`，`lingose` 依赖 `^1.1.0` 且 `default_features: false`）。
+  - 公开 GitHub Release `v1.1.0`（`042ec90`，Release ID `488828520`，CI run `50452285918` 全部 13 作业通过）：全部 6 个资产匿名下载校验并留证于 `docs/cli-github-release-1.1.0-verification.json`（5 平台归档均验证 `unresolved_provenance: []` 与 `licenses/google-books-ngram/CC-BY-3.0.txt`）。
+  - 注册表与公开 Release 消费验收：`tools/check_registry_consumer_110.py` 通过（收据 `.local/v1165-4387c26c8e87/report.json`，在线/离线独立空 Cargo home 库消费 18 API、`cargo install lingose-cli --version 1.1.0 --locked`、精简二进制守卫与 75 项 CLI/Release 场景全部通过）。
 
 ## V1.1.7：四渠道 1.1.0 更新与 WinGet PR #504965 收口（需用户确认）
 
