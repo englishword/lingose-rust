@@ -69,7 +69,9 @@ def workspace_inputs(test_names=(), probe=None) -> list[str]:
         "third_party/unicode/LICENSE.txt",
         "third_party/google-books-ngram/CC-BY-3.0.txt")]
     names += [path.relative_to(ROOT).as_posix() for path in sorted((LIB_ROOT / "src").rglob("*.rs"))]
-    names += [(LIB_ROOT / f"tests/{name}.rs").relative_to(ROOT).as_posix() for name in test_names]
+    names += [path.relative_to(ROOT).as_posix() for path in sorted((LIB_ROOT / "examples").rglob("*.rs"))]
+    required_tests = list(dict.fromkeys(("query_vectors", "category_vectors", *test_names)))
+    names += [(LIB_ROOT / f"tests/{name}.rs").relative_to(ROOT).as_posix() for name in required_tests]
     if probe:
         names += [f"{probe}/{name}" for name in ("Cargo.toml", "Cargo.lock", "src/main.rs")]
     return names
