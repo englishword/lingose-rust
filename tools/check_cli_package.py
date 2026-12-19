@@ -56,8 +56,8 @@ def tree_identity(directory):
 def cli_inputs():
     manifest = tomllib.loads((CLI / "Cargo.toml").read_text(encoding="utf-8"))
     require(manifest["package"]["name"] == "lingose-cli" and
-            manifest["package"]["version"] == "1.0.0", "Wrong CLI candidate")
-    require(manifest["dependencies"]["lingose"] == {"version": "1.0.0", "path": "../lingose", "default-features": False},
+            manifest["package"]["version"] == "1.1.0", "Wrong CLI candidate")
+    require(manifest["dependencies"]["lingose"] == {"version": "1.1.0", "path": "../lingose", "default-features": False},
             "CLI library dependency changed")
     names = {"Cargo.toml"}
     for pattern in manifest["package"]["include"]:
@@ -120,15 +120,15 @@ def main():
     parser.add_argument("--msrv", action="store_true", help="Also run local Rust 1.85.0 consumer checks")
     args = parser.parse_args()
     source, inputs = audit.source_inventory()
-    require(source["package"]["version"] == "1.0.0", "This consumer is specific to 1.0.0")
+    require(source["package"]["version"] == "1.1.0", "This consumer is specific to 1.1.0")
     if args.dry_run:
         require(source["package"].get("publish") is not False, "Validate guarded candidate first")
     cli_source = cli_inputs()
     execution_inputs = {name: identity(ROOT / name) for name in (
         "Cargo.toml", "Cargo.lock", "tools/check_cli_package.py", "tools/check_workspace_package.py",
-        "tools/package_consumer_100.rs", "docs/performance-budget.json", "tests/fixtures/python-api-1.0.0.json")}
-    require(execution_inputs["tests/fixtures/python-api-1.0.0.json"]["sha256"] ==
-            "47a1eb728048f79bff852a758448f4b14c70c744216c0216c74d24f5b0ec600b", "Pinned 1.0.0 vectors changed")
+        "tools/package_consumer_110.rs", "docs/performance-budget.json", "tests/fixtures/python-api-1.1.0.json")}
+    require(execution_inputs["tests/fixtures/python-api-1.1.0.json"]["sha256"] ==
+            "b76bad280f4653241a3d563223832c4d28f1ffbd4f1978160cfabeeb924fb550", "Pinned 1.1.0 vectors changed")
     directory = Path(tempfile.mkdtemp(prefix="cli43-", dir=ROOT / ".local")).resolve()
     isolated = Path(tempfile.mkdtemp(prefix="lingose-cli43-")).resolve()
     require(not isolated.is_relative_to(ROOT) and not ROOT.is_relative_to(isolated), "Consumer is in checkout")
@@ -143,7 +143,7 @@ def main():
               "source_strategy": "Byte-checked workspace snapshot without .git; no VCS metadata fabricated",
               "boundaries": ["Windows x86_64 MSVC only", "CLI is a local path candidate, no CLI .crate",
                              "no registry consumer/install", "no upload or GitHub Release",
-                             "CLI excludes optional meaning/categories; Frequency List provenance gap remains"]}
+                             "CLI excludes optional meaning/categories; bundled frequency uses CC BY 4.0 lingose-frequency + CC BY 3.0 Google Books Ngram notice"]}
     tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
     protected = {name: identity(ROOT / name) for name in tracked if name and (ROOT / name).is_file()}
     report["tracked_inputs_before"] = protected
@@ -191,8 +191,8 @@ def main():
         listing = run("package-list", ["cargo", "package", "-p", "lingose", "--list", "--offline", "--locked"])
         audit.check_listing(listing.stdout.decode("utf-8").splitlines(), inputs)
         run("library-package", ["cargo", "package", "-p", "lingose", "--offline", "--locked", "--all-features"])
-        artifact = directory / "package-target/package/lingose-1.0.0.crate"
-        saved = directory / "lingose-1.0.0.crate"
+        artifact = directory / "package-target/package/lingose-1.1.0.crate"
+        saved = directory / "lingose-1.1.0.crate"
         copy_checked(artifact, saved)
         require(inputs == audit.source_inventory()[1], "Library inputs changed before archive audit")
         files, links = audit.audit_archive(saved)
@@ -212,7 +212,7 @@ def main():
                                    "package_semantics_url": "https://doc.rust-lang.org/cargo/commands/cargo-package.html"}
 
         # Extract only the regular, audited payloads, never arbitrary tar paths.
-        package = isolated / "unpacked/lingose-1.0.0"
+        package = isolated / "unpacked/lingose-1.1.0"
         for name, data in files.items():
             path = package / PurePosixPath(name)
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -224,15 +224,15 @@ def main():
                           '[source.vendored-sources]\ndirectory=' + json.dumps(str(isolated / "vendor")) +
                           '\n[net]\noffline=true\n', encoding="utf-8")
         consumer, candidate = isolated / "consumer", isolated / "cli"
-        copy_checked(ROOT / "tools/package_consumer_100.rs", consumer / "src/main.rs",
-                     execution_inputs["tools/package_consumer_100.rs"])
-        (consumer / "Cargo.toml").write_text('[package]\nname="lingose-package-consumer-100"\nversion="0.0.0"\n'
+        copy_checked(ROOT / "tools/package_consumer_110.rs", consumer / "src/main.rs",
+                     execution_inputs["tools/package_consumer_110.rs"])
+        (consumer / "Cargo.toml").write_text('[package]\nname="lingose-package-consumer-110"\nversion="0.0.0"\n'
                     'edition="2024"\npublish=false\n[dependencies]\n'
-                    'lingose={version="=1.0.0",path="../unpacked/lingose-1.0.0"}\n[workspace]\n', encoding="utf-8")
+                    'lingose={version="=1.1.0",path="../unpacked/lingose-1.1.0"}\n[workspace]\n', encoding="utf-8")
         for name in cli_source:
             copy_checked(CLI / name, candidate / name, cli_source[name])
         candidate_manifest = (candidate / "Cargo.toml").read_text(encoding="utf-8").replace(
-            'path = "../lingose"', 'path = "../unpacked/lingose-1.0.0"') + '\n[workspace]\n'
+            'path = "../lingose"', 'path = "../unpacked/lingose-1.1.0"') + '\n[workspace]\n'
         (candidate / "Cargo.toml").write_text(candidate_manifest, encoding="utf-8")
         parsed = tomllib.loads(candidate_manifest)
         require(parsed.pop("workspace") == {}, "Candidate is not standalone")
@@ -249,11 +249,11 @@ def main():
             run(f"{label}-lock", ["cargo", "generate-lockfile", "--offline"], project, clean)
             if label == "cli":
                 audit.check_lock((project / "Cargo.lock").read_bytes(), (ROOT / "Cargo.lock").read_bytes(),
-                                 {"name": "lingose-cli", "version": "1.0.0"})
+                                 {"name": "lingose-cli", "version": "1.1.0"})
             else:
                 rows = tomllib.loads((project / "Cargo.lock").read_text(encoding="utf-8"))["package"]
                 expected_rows = tomllib.loads(files["Cargo.lock"].decode("utf-8"))["package"]
-                require({audit.lock_key(row) for row in rows if row["name"] != "lingose-package-consumer-100"} ==
+                require({audit.lock_key(row) for row in rows if row["name"] != "lingose-package-consumer-110"} ==
                         {audit.lock_key(row) for row in expected_rows}, "Consumer dependency versions drifted")
             metadata = json.loads(run(f"{label}-metadata", ["cargo", "metadata", "--offline", "--locked",
                                      "--format-version", "1", "--filter-platform", "x86_64-pc-windows-msvc"], project, clean).stdout)
@@ -287,7 +287,7 @@ def main():
             run(f"{label}-consumer-build", prefix + ["cargo", "build", "--release", "--offline", "--locked"], consumer, environment)
             run(f"{label}-cli-install", prefix + ["cargo", "install", "--path", candidate,
                             "--root", isolated / f"{label}-install", "--offline", "--locked"], candidate, environment)
-            for kind, original in (("consumer", Path(environment["CARGO_TARGET_DIR"]) / "release/lingose-package-consumer-100.exe"),
+            for kind, original in (("consumer", Path(environment["CARGO_TARGET_DIR"]) / "release/lingose-package-consumer-110.exe"),
                                    ("cli", isolated / f"{label}-install/bin/lingose.exe")):
                 destination = runtime / f"{label}-{kind}.exe"
                 copy_checked(original, destination)
@@ -325,13 +325,13 @@ def main():
         report["isolation"] = {"empty_cargo_home_registry_absent": True, "all_sources_inside_isolation": True,
                 "runtime_sources_hidden": True, "runtime_path_system32_only": True,
                 "runtime_files": {path.name: identity(path) for path in runtime.iterdir()},
-                "consumer_source": identity(ROOT / "tools/package_consumer_100.rs"), "public_functions": 18,
+                "consumer_source": identity(ROOT / "tools/package_consumer_110.rs"), "public_functions": 18,
                 "cli_smoke_cases_per_toolchain": 25, "unpacked_sources_unchanged": True}
         if args.dry_run:
             online = base.copy()
             online.pop("CARGO_NET_OFFLINE")
             run("library-publish-dry-run", ["cargo", "publish", "-p", "lingose", "--dry-run", "--locked", "--all-features"], environment=online)
-            dry = directory / "package-target/package/tmp-crate/lingose-1.0.0.crate"
+            dry = directory / "package-target/package/tmp-crate/lingose-1.1.0.crate"
             require(identity(dry) == identity(saved), "Dry-run archive differs from validated candidate")
             report["dry_run_archive"] = {"path": dry.relative_to(ROOT).as_posix(), **identity(dry), "identical": True}
         require(protected == {name: identity(ROOT / name) for name in protected}, "Tracked input changed")
@@ -372,10 +372,10 @@ def cli_smoke(label, binary, runtime, environment, run):
                              for key, value in expected_word.items())
     require(plain == expected_plain, "Plain fields/values differ")
     require(b"annotate" in invoke("help", ["--help"]), "Help missing command")
-    require(invoke("version", ["--version"]).strip() == b"lingose 1.0.0", "Version differs")
+    require(invoke("version", ["--version"]).strip() == b"lingose 1.1.0", "Version differs")
     original = "Abandon the book."
     marked = "\u00c5bando\u030an \u1e6bhe\u030a book."
-    for threshold, expected in ((0, marked), (1000, "\u00c5bando\u030an the book."), (5062, original), (5063, original)):
+    for threshold, expected in ((0, marked), (1000, "\u00c5bando\u030an the book."), (5000, original), (5062, original)):
         require(invoke(f"threshold-{threshold}", ["annotate", "--text", original, "--skip-top", str(threshold)]) ==
                 expected.encode("utf-8"), "Threshold/plain bytes differ")
     require(invoke("stdin", ["annotate"], original.encode()) == marked.encode(), "stdin differs")

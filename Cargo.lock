@@ -101,14 +101,14 @@ checksum = "ce5d3ddc6d3fa000eb1536d85e147bfe31aacaba692ed6a876f95cb7c855be78"
 
 [[package]]
 name = "lingose"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "sha2",
 ]
 
 [[package]]
 name = "lingose-cli"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "clap",
  "lingose",

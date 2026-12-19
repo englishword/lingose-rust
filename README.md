@@ -6,20 +6,27 @@ This workspace contains the [lingose library](crates/lingose/README.md) and
 [lingose-cli](crates/lingose-cli/README.md); the executable is named `lingose`.
 Source repository: [englishword/lingose-rust](https://github.com/englishword/lingose-rust).
 
-**The library `lingose 1.0.0` and `lingose-cli 1.0.0` sync the Python Lingose 1.0.0 lexicon.**
-Version 1.0.0 updates the bundled dictionary (including 12,007 IPS, 6,885 ISM,
-16,113 IPSM, 5,634 root-lemma updates and reordered category lists) while keeping
-the Rust library public API, `LNGIDX01` v1 binary layout and six-field CLI output
-contract unchanged from 0.2.0.
-[GitHub Release v1.0.0](https://github.com/englishword/lingose-rust/releases/tag/v1.0.0)
-provides five platform archives and SHA256SUMS.
+**The library `lingose 1.1.0` and `lingose-cli 1.1.0` sync Python Lingose 1.1.0
+and resolve all CLI data-provenance gaps.**
+Version 1.1.0 replaces the third-party frequency list with the original CC BY 4.0
+[Lingose English Frequency List (`lingose-frequency`)](https://github.com/englishword/lingose-frequency)
+(Top 5,000 continuous ranks, 12,048 word forms; `skip_top` upper bound updated
+from `5062` to `5000`, with larger values still clamping to `5000`), and splits
+optional `meaning` (`ECDICT`) and `categories` (`kind`) datasets behind Cargo
+default features (`default = ["meaning", "categories"]`) so `lingose-cli` builds
+with `default-features = false` and physically excludes unused datasets from the
+CLI executable and standalone release archives. The 50,335-word lexicon, all 18
+default library public APIs and the six-field CLI output contract remain
+unchanged from 1.0.0.
+[GitHub Release v1.1.0](https://github.com/englishword/lingose-rust/releases/tag/v1.1.0)
+provides five platform archives and SHA256SUMS once published.
 
 ## Command line
 
 Install with Rust/Cargo 1.85 or newer:
 
 ```sh
-cargo install lingose-cli --version 1.0.0 --locked
+cargo install lingose-cli --version 1.1.0 --locked
 ```
 
 The usual unpinned command is `cargo install lingose-cli`. For the current
@@ -96,7 +103,7 @@ Add this to your application's `Cargo.toml`:
 
 ```toml
 [dependencies]
-lingose = "1.0.0"
+lingose = "1.1.0"
 ```
 
 In the current checkout, use a path dependency on `crates/lingose` instead.
@@ -115,7 +122,7 @@ fn main() -> lingose::Result<()> {
 The library also provides IPS, ISM, saved root lemmas, English meanings,
 category membership, complete ordered category lists and registered labels.
 The [library guide](crates/lingose/README.md) covers every API, default and error;
-the [1.0.0 contract](crates/lingose/docs/rust-api.md) gives exact signatures and
+the [1.1.0 contract](crates/lingose/docs/rust-api.md) gives exact signatures and
 the Python correspondence. The CLI's six-field query does not limit library APIs.
 
 **Breaking change from 0.1.0:** replace
@@ -126,7 +133,10 @@ See [migration details](crates/lingose/docs/rust-api.md#from-010).
 
 ## Offline data and validation
 
-The library bundles 50,335 word entries, 24 categories and 10,620 frequency keys.
+The library bundles 50,335 word entries, 24 categories and 12,048 frequency keys
+(Top 5,000 ranks from `lingose-frequency`). With `default-features = false`
+(used by `lingose-cli`), only the core lexicon and frequency index are compiled
+in, omitting optional `meaning` (`ECDICT`) and `categories` (`kind`) datasets.
 Builds and first use never download lexicon data. Cargo dependencies must be
 available for an offline build; runtime needs no Python, Node, SQLite installation,
 configuration or adjacent source checkout. Resources are validated and indexed

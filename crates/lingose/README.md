@@ -1,9 +1,14 @@
 # Lingose for Rust
 
 `lingose` is a Rust library for the [IPSM Approach](https://lingose.com/) to
-English pronunciation, spelling and meaning. Version **1.0.0** synchronizes the
-bundled lexicon with Python Lingose 1.0.0 while keeping the 0.2.0 public Rust API
-unchanged. The explicit annotation entry point is `annotate_ips_skip(text, skip_top)`.
+English pronunciation, spelling and meaning. Version **1.1.0** synchronizes
+Python Lingose 1.1.0 (replacing the frequency index with the CC BY 4.0
+[Lingose English Frequency List (`lingose-frequency`)](https://github.com/englishword/lingose-frequency),
+Top 5,000 ranks / 12,048 word forms, updating the `skip_top` upper bound to
+`5000`) and puts optional `meaning` and `categories` datasets behind Cargo
+default features (`default = ["meaning", "categories"]`) while keeping all 18
+default public Rust APIs unchanged. The explicit annotation entry point is
+`annotate_ips_skip(text, skip_top)`.
 
 ## Add the library
 
@@ -12,7 +17,7 @@ your application's `Cargo.toml`:
 
 ```toml
 [dependencies]
-lingose = "1.0.0"
+lingose = "1.1.0"
 ```
 
 For the current checkout, use a path dependency on its `crates/lingose` directory.
@@ -30,7 +35,7 @@ a zero threshold. Replace the old call with:
 ```rust
 fn main() -> lingose::Result<()> {
     let annotate: fn(&str, i64) -> lingose::Result<String> = lingose::annotate_ips_skip;
-    assert_eq!(annotate("Abandon the book.", 5062)?, "Abandon the book.");
+    assert_eq!(annotate("Abandon the book.", 5000)?, "Abandon the book.");
     Ok(())
 }
 ```
@@ -44,7 +49,8 @@ let _: fn(&str, i64) -> lingose::Result<String> = lingose::annotate_ips_with_ski
 
 All word queries, category lists and plain-text IPS annotation are implemented.
 The default build (`meaning` and `categories` features enabled) embeds **50,335
-word entries**, **24 categories** and a frequency index with **10,620 word keys**.
+word entries**, **24 categories** and a frequency index with **12,048 word keys**
+(Top 5,000 continuous ranks).
 With `default-features = false`, only the core pronunciation/morphology/root-lemma
 lexicon and frequency index are embedded (omitting `meaning.bin` and
 `categories.bin`). All required lexicon data is bundled; Cargo dependencies must
@@ -127,12 +133,12 @@ fn main() -> lingose::Result<()> {
 Rust expresses Python's default arguments through the default entry points,
 `meaning_with_lang`, `kind_with_label`, `kind_list_with_label` and
 `annotate_ips_skip`. `skip_top`
-is an `i64`; negative values are rejected, and values above 5062 use 5062.
-Frequency filtering keeps stored words and inflections with original
+is an `i64`; negative values are rejected, and values above 5000 use 5000.
+Frequency filtering keeps stored words, inflections and contractions with original
 `NUMBER <= skip_top` unchanged, including equality and original numbering gaps.
-Repeated words use their earliest number. Filtering also protects complete stored
-phrases and punctuation forms such as `one hundred` and `Messrs.`. Longer forms
-take priority, and Unicode word boundaries keep adjacent unknown text separate.
+Repeated words use their earliest number. Longer forms (if present in a custom
+frequency image) take priority, and Unicode word boundaries keep adjacent unknown
+text separate.
 Filtering precedes unavailable-state checks and fallback; it does not invent
 new skipped inflections.
 
@@ -239,5 +245,6 @@ registry installation or other-platform execution. See the
 Project license: [CC BY 4.0](./LICENSE). Original Lingose data and notation by
 **ZHAN Xianjue**, [lingose.com](https://lingose.com/). The original license,
 author attribution and [source notices](SOURCES.md) are preserved. The source
-notices distinguish software dependency licenses, Unicode-derived tables and
-upstream data credits, including the recorded Frequency List license gap.
+notices distinguish software dependency licenses, Unicode-derived tables, the
+bundled [Google Books Ngram CC BY 3.0 license](third_party/google-books-ngram/CC-BY-3.0.txt)
+for `lingose-frequency`'s upstream corpus, and upstream data credits.

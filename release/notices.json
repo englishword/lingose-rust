@@ -417,6 +417,16 @@
         "archive_path": "zmij-1.0.23/LICENSE-MIT"
       }
     },
+    "licenses/google-books-ngram/CC-BY-3.0.txt": {
+      "snapshot": "release/notices/licenses/google-books-ngram/CC-BY-3.0.txt",
+      "bytes": 19467,
+      "sha256": "e6bc9e9c474700b708f568bac9e5a8a9bcb2b1dad53442f5ba449fcb848b8e76",
+      "origin": {
+        "repository_path": "crates/lingose/third_party/google-books-ngram/CC-BY-3.0.txt",
+        "upstream": "https://creativecommons.org/licenses/by/3.0/legalcode.txt",
+        "scope": "Creative Commons Attribution 3.0 Unported legal code for Google Books Ngram Dataset v3 (20200217) via orgtre/google-books-ngram-frequency"
+      }
+    },
     "licenses/rust-1.93.1/COPYRIGHT-library.html": {
       "snapshot": "release/notices/licenses/rust-1.93.1/COPYRIGHT-library.html",
       "bytes": 425661,
@@ -446,15 +456,16 @@
     },
     "sources/SOURCES.json": {
       "snapshot": "release/notices/sources/SOURCES.json",
-      "bytes": 3705,
-      "sha256": "48245be9013eb72491895b44f53bade74804bc3f208fba454d9e791248274817",
+      "bytes": 4758,
+      "sha256": "70a79124e149e9f21b3cb7e94884155bd009b54dd6318f67303e7c2b3dcef910",
       "origin": {
-        "scope": "CLI-scoped data-source record for lingose default-features = false (core lexicon.bin + frequency.bin; excludes meaning.bin and categories.bin)"
+        "scope": "CLI-scoped 1.1.0 data-source record for lingose default-features = false (core lexicon.bin + lingose-frequency 5000 frequency.bin; excludes meaning.bin and categories.bin)"
       }
     }
   },
   "common_files": [
     "LICENSE",
+    "licenses/google-books-ngram/CC-BY-3.0.txt",
     "licenses/rust-1.93.1/COPYRIGHT-library.html",
     "licenses/unicode/LICENSE.txt",
     "sources/LICENSE",
@@ -1206,12 +1217,10 @@
       }
     ]
   },
-  "unresolved_provenance": [
-    "Pinned Frequency List source supplies no independent license text"
-  ],
+  "unresolved_provenance": [],
   "excluded_optional_library_resources": [
     "meaning.bin",
     "categories.bin"
   ],
-  "license_scope": "Byte-preserved available notices for lingose-cli (default-features = false), excluding optional meaning.bin and categories.bin; not a new license grant or blanket redistribution approval"
+  "license_scope": "Byte-preserved notices for lingose-cli (built with lingose default-features = false), excluding optional meaning.bin and categories.bin; includes verbatim CC-BY-3.0.txt for the Google Books Ngram / orgtre upstream of lingose-frequency. Third-party works retain their own licenses; not a new license grant."
 }

@@ -75,13 +75,13 @@ class BinaryArchiveGuards(unittest.TestCase):
     def test_target_specific_license_closure(self):
         value = package.catalog()
         self.assertEqual(value["excluded_optional_library_resources"], ["meaning.bin", "categories.bin"])
-        self.assertEqual(value["unresolved_provenance"],
-                         ["Pinned Frequency List source supplies no independent license text"])
+        self.assertEqual(value["unresolved_provenance"], [])
         for target in package.SLUGS:
             files = package.materials(target)
             libc = [name for name in files if "libc-0.2.190" in name]
             self.assertEqual(bool(libc), target.startswith("aarch64"))
             self.assertIn("licenses/rust-1.93.1/COPYRIGHT-library.html", files)
+            self.assertIn("licenses/google-books-ngram/CC-BY-3.0.txt", files)
             self.assertNotIn("licenses/ECDICT/LICENSE", files)
             self.assertNotIn("sources/UPSTREAM-SOURCES.md", files)
             cli_sources = json.loads(files["sources/SOURCES.json"])

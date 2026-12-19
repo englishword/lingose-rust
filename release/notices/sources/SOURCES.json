@@ -8,28 +8,28 @@
   "homepage": "https://lingose.com/",
   "license": "CC-BY-4.0",
   "license_file": "LICENSE",
-  "notice_scope": "CLI-scoped data-source record for lingose-cli (built with lingose default-features = false). Only core lexicon.bin and frequency.bin are compiled into the CLI executable; optional meaning.bin and categories.bin are physically excluded. Third-party works retain their licenses; no separate frequency-list license text is supplied by the pinned reference.",
+  "notice_scope": "CLI-scoped data-source record for lingose-cli (built with lingose default-features = false). Only core lexicon.bin and frequency.bin are compiled into the CLI executable; optional meaning.bin and categories.bin are physically excluded. Frequency data comes from the CC BY 4.0 Lingose English Frequency List (lingose-frequency, Top 5,000), derived from the CC BY 3.0 Google Books Ngram Dataset v3 (20200217, English 2010–2019 1-grams) via orgtre/google-books-ngram-frequency; the verbatim CC BY 3.0 legal code is bundled at licenses/google-books-ngram/CC-BY-3.0.txt. Neither Google nor orgtre is affiliated with, sponsors, or endorses Lingose. Third-party works retain their own licenses.",
   "reference": {
-    "baseline_sha256": "e483eece73275a41ab3664a43a6e9798305ecab66ef2125235017a08481f5eed",
+    "baseline_sha256": "7a2e8090ea35a1773bc85ae9d9e06b45dbaa01d6fca9f51ffb776a6a655e0ac5",
     "distribution": "lingose",
-    "source_commit": "1f54f5807da4bde55e5006f0964d4d8b333a3e64",
-    "version": "1.0.0"
+    "source_commit": "a6a8291e9ef115a08d2cbdb0b6810eb5ee5b67d4",
+    "version": "1.1.0"
   },
   "repository": "https://github.com/englishword/lingose-rust",
   "resources": {
     "frequency.bin": {
-      "adaptation": "Exact Python-lowercase tokens and minimum original NUMBER, including phrases/punctuation and gaps",
-      "bytes": 200272,
+      "adaptation": "Exact Python-lowercase ASCII word forms and minimum original NUMBER (1..5000) from lingose-frequency Top 5,000",
+      "bytes": 232696,
       "feature_scope": "core (bundled in lingose-cli)",
       "metadata": {
-        "frequency_data_version": "b6b9e367024c584afd814a8eac80a1f7abfa4b0cdbaa9ff20e810a28c34d0f09",
-        "frequency_max_rank": 5062
+        "frequency_data_version": "b308b7482f2b136ccd479639593d2afbd6998d6816adb81dafa5f58ee5e9db22",
+        "frequency_max_rank": 5000
       },
-      "sha256": "4134f7acb8b42fe06f8e6390f97fa01f19d22094a46c3455acc155680177aa74",
-      "source": "Frequency List by Fabien Snauwaert, https://frequencylist.com/ (via installed Lingose 1.0.0 runtime.sqlite)",
+      "sha256": "c4ae83a5cbd1230bc078f27d1cb00d0e400cca334c90d297de8fe27696d2f3c5",
+      "source": "Lingose English Frequency List (lingose-frequency, Top 5,000, CC BY 4.0, https://github.com/englishword/lingose-frequency), derived from Google Books Ngram Dataset v3 (20200217, English 2010–2019 1-grams) via orgtre/google-books-ngram-frequency (commit e20471c15a758be3362b16d07870b34df4f7ccc3, CC BY 3.0) (via installed Lingose 1.1.0 runtime.sqlite)",
       "source_identity": {
-        "bytes": 16244736,
-        "sha256": "6dd0148958ea149cea1a71849a619d78b6c560fbd9fd58c34c79ad87b08d455e"
+        "bytes": 16318464,
+        "sha256": "b7b26c5306d2f4c95e64f481ab9c2a3c63e1a4912f123b664f74243041a949c0"
       }
     },
     "lexicon.bin": {
@@ -42,20 +42,20 @@
         "ipsm": "Stored selected Lingose derivation with valid IPS/ISM dependencies; not recalculated"
       },
       "runtime_info": {
-        "data_version": "6b8230f818a7f34d0f98552466d45ede2b21696708b5d38904534e29b7e6702e",
+        "data_version": "0bc7e9528a2e4b9b159c23cd3387b1bfd6e51f6cb5ebc917acf0bd5dc404faea",
         "format_version": 1,
-        "frequency_data_version": "b6b9e367024c584afd814a8eac80a1f7abfa4b0cdbaa9ff20e810a28c34d0f09",
-        "frequency_max_rank": 5062,
+        "frequency_data_version": "b308b7482f2b136ccd479639593d2afbd6998d6816adb81dafa5f58ee5e9db22",
+        "frequency_max_rank": 5000,
         "ipsm_algorithm_version": "1",
         "lexicon_data_version": "a71cace592c49197b83ea1d56dfac6830b4e4603f72d43223cfed820cfb500a1",
         "projection_version": 1,
         "singleton": 1
       },
-      "sha256": "936b100f4a8c939938a1e9aba0454cdc9ca3d410aea636f6eadc7e2dcc38b6e3",
-      "source": "Installed Lingose 1.0.0 runtime.sqlite precomputed read-only snapshot",
+      "sha256": "1696a96b8ab5e55470131e96cb1b8a198e3ce5129c48aef8ccee163a5926c898",
+      "source": "Installed Lingose 1.1.0 runtime.sqlite precomputed read-only snapshot",
       "source_identity": {
-        "bytes": 16244736,
-        "sha256": "6dd0148958ea149cea1a71849a619d78b6c560fbd9fd58c34c79ad87b08d455e"
+        "bytes": 16318464,
+        "sha256": "b7b26c5306d2f4c95e64f481ab9c2a3c63e1a4912f123b664f74243041a949c0"
       }
     }
   },
@@ -71,9 +71,11 @@
       "name": "eSpeak NG"
     },
     {
-      "credit": "Fabien Snauwaert",
-      "license_reference": "https://frequencylist.com/",
-      "name": "Frequency List"
+      "credit": "Google LLC (underlying corpus); orgtre/google-books-ngram-frequency commit e20471c15a758be3362b16d07870b34df4f7ccc3 (pre-aggregated compilation); adapted in Lingose English Frequency List (lingose-frequency) by ZHAN Xianjue without endorsement by Google or orgtre",
+      "license": "CC-BY-3.0",
+      "license_file": "licenses/google-books-ngram/CC-BY-3.0.txt",
+      "license_reference": "https://creativecommons.org/licenses/by/3.0/",
+      "name": "Google Books Ngram Dataset (v3 / 20200217, English 2010–2019 1-grams) via orgtre/google-books-ngram-frequency"
     }
   ]
 }

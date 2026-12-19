@@ -43,9 +43,9 @@ def check_output(value, expected, json_output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--correctness", type=Path, default=ROOT / "docs/full-differential-verification-1.0.0.json")
-    parser.add_argument("--regressions", type=Path, default=ROOT / "docs/correctness-regression-verification-1.0.0.json")
-    parser.add_argument("--output", type=Path, default=ROOT / "docs/cli-process-verification-1.0.0.json")
+    parser.add_argument("--correctness", type=Path, default=ROOT / "docs/full-differential-verification-1.1.0.json")
+    parser.add_argument("--regressions", type=Path, default=ROOT / "docs/correctness-regression-verification-1.1.0.json")
+    parser.add_argument("--output", type=Path, default=ROOT / "docs/cli-process-verification-1.1.0.json")
     args = parser.parse_args()
     require(os.name == "nt", "Machine evidence currently supports Windows only")
     destination = evidence_output(args.output)
@@ -81,7 +81,7 @@ def main():
         require(file_record(capture / name) == budget["corpora"][str(words)] == correctness["artifacts"][name], "Corpus drift")
         texts[words] = (capture / name).read_bytes()
         shutil.copyfile(capture / name, runtime / name)
-        for skip in (0, 1000, 5062):
+        for skip in (0, 1000, 5000):
             name = f"reference-{words}-skip-{skip}.txt"
             require(file_record(capture / name) == correctness["artifacts"][name], "Reference drift")
             references[words, skip] = (capture / name).read_bytes()
@@ -182,7 +182,7 @@ def main():
         scenario("word-plain", ["word", "hello"], b"", plain_word)
         scenario("word-json", ["word", "hello", "--json"], b"", word, True)
         for words in (10000, 100000):
-            for skip in (0, 1000, 5062):
+            for skip in (0, 1000, 5000):
                 for json_output in (False, True):
                     expected = {"text": texts[words].decode("utf-8"), "annotate": references[words, skip].decode("utf-8")} if json_output else references[words, skip]
                     args_base = ["annotate", "--skip-top", str(skip)] + (["--json"] if json_output else [])
@@ -203,7 +203,7 @@ def main():
                     for scene in report["scenarios"].values()), "Incomplete CLI measurements")
         report["runtime_files"] = {path.name: file_record(path) for path in sorted(runtime.iterdir())}
         require(set(report["runtime_files"]) == {"lingose.exe", "corpus-10000.txt", "corpus-100000.txt"}
-                | {f"out-{words}-{skip}-{suffix}.txt" for words in (10000, 100000) for skip in (0, 1000, 5062) for suffix in ("plain", "json")}, "Unexpected runtime files")
+                | {f"out-{words}-{skip}-{suffix}.txt" for words in (10000, 100000) for skip in (0, 1000, 5000) for suffix in ("plain", "json")}, "Unexpected runtime files")
         report["inputs_and_reference_unchanged"] = True
         report["status"] = "passed_complete_outputs_and_sample_coverage"
         save()

@@ -1,6 +1,6 @@
 # Lingose CLI
 
-`lingose-cli` **1.0.0** provides offline English word queries and plain-text IPS
+`lingose-cli` **1.1.0** provides offline English word queries and plain-text IPS
 annotation. Its executable is named `lingose`; the separate `lingose` library
 owns the lexicon and algorithms. Learn about the IPSM Approach at
 [lingose.com](https://lingose.com/). Source:
@@ -8,10 +8,10 @@ owns the lexicon and algorithms. Learn about the IPSM Approach at
 
 ## Install or build
 
-Install version 1.0.0 with Rust/Cargo **1.85 or newer**:
+Install version 1.1.0 with Rust/Cargo **1.85 or newer**:
 
 ```sh
-cargo install lingose-cli --version 1.0.0 --locked
+cargo install lingose-cli --version 1.1.0 --locked
 ```
 
 The usual unpinned command is `cargo install lingose-cli`. Cargo may download
@@ -121,7 +121,7 @@ lingose annotate --text=--hello
 ```
 
 `--skip-top` defaults to 0 and accepts a signed 64-bit integer. Negative values
-fail; values above 5062 use 5062. Words, saved inflections and phrases whose
+fail; values above 5000 use 5000. Words, saved inflections and contractions whose
 original frequency number is at most the threshold stay unchanged. All other
 annotation follows the library, including contextual `the`, apostrophes,
 hyphens, word forms and unknown parts in brackets. The CLI reads the complete
@@ -192,13 +192,17 @@ Shell exit-code variables differ: PowerShell uses `$LASTEXITCODE`, Bash uses `$?
 
 Original Lingose data and notation by **ZHAN Xianjue**.
 Project license: [CC BY 4.0](LICENSE). Retain the [source and dependency notices](SOURCES.md),
-including third-party credits and the recorded Frequency List license gap.
+including the Google Books Ngram CC BY 3.0 attribution for `lingose-frequency`'s
+upstream corpus and third-party software credits.
 Clap and serde_json use `MIT OR Apache-2.0`; transitive dependencies retain their
 own licenses. These declarations do not relicense third-party data or software.
 
-The locked 1.0.0 workspace syncs Python Lingose 1.0.0 data while keeping all CLI
-commands, six-field `word` output, `annotate` options, JSON schemas and exit codes
-unchanged from 0.2.0. Historical 0.2.0 workspace acceptance evidence remains in the
+The locked 1.1.0 workspace syncs Python Lingose 1.1.0 (`lingose-frequency` Top
+5,000, `skip_top` upper bound `5000`) and builds `lingose-cli` with
+`default-features = false` (excluding optional `meaning` and `categories`
+datasets) while keeping all CLI commands, six-field `word` output, `annotate`
+options, JSON schemas and exit codes unchanged from 1.0.0. Historical 0.2.0
+workspace acceptance evidence remains in the
 [workspace acceptance record](https://github.com/englishword/lingose-rust/blob/main/docs/cli-workspace-acceptance.md).
 New-path first-run latency exceeded the startup budget and is reported separately.
 Source examples are separate from real archive, registry-install and Release

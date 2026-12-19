@@ -26,7 +26,7 @@ from reference import (ROOT, LIB_ROOT, workspace_inputs, connect, file_record, f
 from run_layout_probe import machine, memory, summarize
 
 BUDGET = ROOT / "docs/performance-budget.json"
-CORRECTNESS = ROOT / "docs/full-differential-verification-1.0.0.json"
+CORRECTNESS = ROOT / "docs/full-differential-verification-1.1.0.json"
 PROBE = "tools/performance-probe"
 MIXED = ("apple", "Apple", "APPLE", "May", "may", "US", "us", "iPhone", "IPHONE",
          "unknownwordzz", "UNKNOWNWORDZZ", "café", "CAFÉ", "Straße", "STRASSE", "İ",
@@ -133,7 +133,7 @@ def expected_metrics(labels):
     names = {f"{api}_{group}" for api in QUERIES for group in ("exact", "mixed")}
     names |= {f"kind_{label}_{group}" for label in labels for group in ("exact", "mixed")}
     names |= {"labels_us", "all_kind_lists_ms", "default_kind_list_ms"}
-    names |= {f"annotation_{words}_{skip}_ms" for words in (10000, 100000) for skip in (0, 1000, 5062)}
+    names |= {f"annotation_{words}_{skip}_ms" for words in (10000, 100000) for skip in (0, 1000, 5000)}
     return names
 
 
@@ -160,7 +160,7 @@ def acceptance(report, budget):
         check(name, [x["metrics"][name] for x in samples[mode]], limits[limit])
     expected = expected_metrics(labels)
     verified = {f"VERIFIED\t{words}\t{skip}\t{report['corpus_and_query_inputs'][f'reference-{words}-skip-{skip}.txt']['bytes']}"
-                for words in (10000, 100000) for skip in (0, 1000, 5062)}
+                for words in (10000, 100000) for skip in (0, 1000, 5000)}
     require(all(set(x["metrics"]) == expected and len(x["verified_annotations"]) == 6
                 and set(x["verified_annotations"]) == verified for x in samples["warm"]),
             "Incomplete warm workload or output verification")
@@ -183,7 +183,7 @@ def acceptance(report, budget):
                    "PeakPagefileUsage": "loaded_process_peak_private_commit_bytes"},
         "annotation": {"PeakWorkingSetSize": "annotation_100000_peak_working_set_bytes",
                        "PeakPagefileUsage": "annotation_100000_peak_private_commit_bytes"}}
-    for group in ("loaded", "annotation_0", "annotation_1000", "annotation_5062"):
+    for group in ("loaded", "annotation_0", "annotation_1000", "annotation_5000"):
         values = report["memory_samples"][group]
         if len(values) < 3:
             failures.append(f"{group}: fewer than 3 memory samples")
@@ -244,7 +244,7 @@ def validated_regressions(path):
     return regression
 
 
-def prepare(directory, correctness_path=CORRECTNESS, regression_path=ROOT / "docs/correctness-regression-verification-1.0.0.json"):
+def prepare(directory, correctness_path=CORRECTNESS, regression_path=ROOT / "docs/correctness-regression-verification-1.1.0.json"):
     baseline = require_baseline()
     validated_regressions(regression_path)
     correctness = json.loads(correctness_path.read_bytes())
@@ -276,7 +276,7 @@ def prepare(directory, correctness_path=CORRECTNESS, regression_path=ROOT / "doc
         name = f"corpus-{words}.txt"
         require(file_record(capture / name) == budget["corpora"][str(words)] == correctness["artifacts"][name],
                 f"Corpus identity differs: {words}")
-        for item in [name] + [f"reference-{words}-skip-{skip}.txt" for skip in (0, 1000, 5062)]:
+        for item in [name] + [f"reference-{words}-skip-{skip}.txt" for skip in (0, 1000, 5000)]:
             identity = file_record(capture / item)
             require(identity == correctness["artifacts"][item], f"P4.1 full output identity differs: {item}")
             shutil.copyfile(capture / item, runtime / item)
@@ -300,7 +300,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--smoke", action="store_true", help="One sample; cannot pass acceptance")
     parser.add_argument("--correctness", type=Path, default=CORRECTNESS)
-    parser.add_argument("--regressions", type=Path, default=ROOT / "docs/correctness-regression-verification-1.0.0.json")
+    parser.add_argument("--regressions", type=Path, default=ROOT / "docs/correctness-regression-verification-1.1.0.json")
     args = parser.parse_args()
     require(os.name == "nt", "This runner records Windows process memory; no other-platform claim")
     local = ROOT / ".local"
@@ -320,16 +320,16 @@ def main():
               "corpus_and_query_inputs": corpus_inputs, "labels": labels,
               "build_arguments": command, "release_profile": {"lto": "thin", "codegen_units": 1, "strip": True},
               "directory": directory.relative_to(ROOT).as_posix(), "executable": file_record(executable),
-              "raw_runtime_resources_bytes": sum((LIB_ROOT / f"data/{name}.bin").stat().st_size for name in ("lexicon", "frequency")),
+              "raw_runtime_resources_bytes": sum((LIB_ROOT / f"data/{name}.bin").stat().st_size for name in ("lexicon", "meaning", "categories", "frequency")),
               "samples": {mode: [] for mode in ("cold", "control", "frequency", "warm", "concurrent", "long-word")},
-              "memory_samples": {group: [] for group in ("loaded", "annotation_0", "annotation_1000", "annotation_5062")},
+              "memory_samples": {group: [] for group in ("loaded", "annotation_0", "annotation_1000", "annotation_5000")},
               "scope": "Real public APIs, full annotation equality and Windows runtime budgets; excludes packaged .crate, MSRV, other platforms and publication.",
               "method": {"statistics": "min/median/max and nearest-rank p95, no outlier removal; 7 samples p95=max",
                          "cold": "Single ips(apple), 7 fresh processes after the P1.2-prescribed uncounted full warm-up; no OS cache flush or affinity. Newly copied file's first-ever execution is separately retained before warm-up, including its slower process creation. Control uses identical executable without library calls.",
                          "warm": "One uncounted complete warm-up, then 7 new processes; initialize both resources outside hot timing; full owned outputs allocated and destroyed; exact keys twice, mixed 32 words 2000 times, every registered label.",
                          "annotation": "Both full fixed corpora at all three thresholds; Instant wraps the public call only; complete UTF-8 equality outside timing on every call, no truncation.",
                          "memory": "3 fresh paused processes per loaded/annotation threshold; GetProcessMemoryInfo absolute and delta working set/private commit and peaks. Annotation process loads full input and retains full output; Python expected buffer is loaded only AFTER memory snapshot.",
-                         "concurrent": "8 barrier-synchronized first callers in each fresh process; complete 100k output comparison at thresholds 0/1000/5062 plus public queries; 7 samples; no numeric throughput budget."}}
+                         "concurrent": "8 barrier-synchronized first callers in each fresh process; complete 100k output comparison at thresholds 0/1000/5000 plus public queries; 7 samples; no numeric throughput budget."}}
     def save():
         (directory / "report.json").write_text(json_text(report), encoding="utf-8", newline="\n")
     save()
@@ -352,7 +352,7 @@ def main():
         report["samples"]["long-word"].append(invoke(executable, "long-word", runtime, environment, logs, 0))
         for index in range(1 if args.smoke else 3):
             report["memory_samples"]["loaded"].append(memory_sample(executable, "loaded-memory", 0, runtime, environment, logs, index))
-            for skip in (0, 1000, 5062):
+            for skip in (0, 1000, 5000):
                 report["memory_samples"][f"annotation_{skip}"].append(memory_sample(executable, "annotation-memory", skip, runtime, environment, logs, index))
             save()
         for name, identity in identities.items():

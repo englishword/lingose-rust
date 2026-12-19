@@ -59,7 +59,7 @@ def main():
     if frequency:
         test_names.append("annotation_frequency_vectors")
     report = "correctness-regression" if args.full_correctness else "annotation-frequency" if frequency else "annotation-context" if args.annotation_context else "annotation" if args.annotation else "category" if args.categories else "query"
-    report_path = evidence_output(args.output or ROOT / f"docs/{report}-verification-1.0.0.json")
+    report_path = evidence_output(args.output or ROOT / f"docs/{report}-verification-1.1.0.json")
     before = require_baseline()["fingerprints"]
     local = ROOT / ".local"
     local.mkdir(exist_ok=True)

@@ -1,4 +1,4 @@
-# Lingose 1.0.0
+# Lingose 1.1.0
 
 Offline English word queries and IPS text annotation by ZHAN Xianjue.
 Learn the IPSM Approach at https://lingose.com/.
@@ -35,7 +35,8 @@ You can put the executable in a directory on your PATH. Use `lingose --help`,
 `lingose word --help` or `lingose annotate --help` for all options. Input files
 and stdin must be UTF-8. Plain annotation preserves input bytes outside the
 annotations and adds no newline. JSON annotation has only `text` and `annotate`.
-`--skip-top N` defaults to 0; 5062 is the effective upper limit.
+`--skip-top N` defaults to 0; 5000 is the effective upper limit (larger values
+remain accepted and clamp to 5000).
 
 Results go to stdout, diagnostics to stderr. `-o PATH` writes the selected format
 to a file without repeating it on stdout. Exit codes: 0 success (including an
@@ -58,15 +59,15 @@ unknown word), 2 invalid arguments/text parameters, 1 I/O/resource/runtime error
 
 Test results apply to the recorded native runner environments. Archive creation,
 CI artifact downloads and GitHub Release downloads are separate steps.
-The library `lingose 1.0.0` and CLI `lingose-cli 1.0.0` are published on crates.io.
+The library `lingose 1.1.0` and CLI `lingose-cli 1.1.0` are published on crates.io.
 Rust/Cargo 1.85 or newer can install the CLI with
-`cargo install lingose-cli --version 1.0.0 --locked`.
+`cargo install lingose-cli --version 1.1.0 --locked`.
 
 ## Attribution and licenses
 
 Project license: LICENSE (CC BY 4.0). Read SOURCES.md and the included source,
+Google Books Ngram CC BY 3.0 (`licenses/google-books-ngram/CC-BY-3.0.txt`),
 Unicode, Rust standard-library and per-crate notices. Third-party works retain
 their own licenses. This CLI binary excludes the library's optional `categories`
-(`kind`) and `meaning` (`ECDICT`) datasets. The remaining Frequency List
-provenance gap is listed in SOURCES.md; inclusion of notices is not a new
-permission grant.
+(`kind`) and `meaning` (`ECDICT`) datasets; every data and software component
+bundled in this archive carries an explicit redistribution-permissive license.

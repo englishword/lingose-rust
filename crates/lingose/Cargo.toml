@@ -1,6 +1,6 @@
 [package]
 name = "lingose"
-version = "1.0.0"
+version = "1.1.0"
 edition = "2024"
 rust-version = "1.85"
 authors = ["ZHAN Xianjue"]
@@ -26,6 +26,7 @@ include = [
     "/data/UPSTREAM-SOURCES.md",
     "/data/LICENSE",
     "/third_party/unicode/LICENSE.txt",
+    "/third_party/google-books-ngram/CC-BY-3.0.txt",
     "/docs/rust-api.md",
     "/docs/distribution-provenance.json",
 ]

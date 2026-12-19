@@ -148,7 +148,7 @@ fn warm(directory: &Path) -> Result<()> {
     black_box(lingose::annotate_ips_skip("the apple", 1)?);
     queries(directory)?;
     for words in [10_000, 100_000] {
-        for skip in [0, 1_000, 5_062] {
+        for skip in [0, 1_000, 5_000] {
             annotation(directory, words, skip, false)?;
         }
     }
@@ -157,7 +157,7 @@ fn warm(directory: &Path) -> Result<()> {
 
 fn concurrent(directory: &Path) -> Result<()> {
     let text = fs::read_to_string(directory.join("corpus-100000.txt"))?;
-    let expected: Vec<_> = [0, 1_000, 5_062]
+    let expected: Vec<_> = [0, 1_000, 5_000]
         .into_iter()
         .map(|skip| fs::read_to_string(directory.join(format!("reference-100000-skip-{skip}.txt"))))
         .collect::<io::Result<_>>()?;
@@ -172,7 +172,7 @@ fn concurrent(directory: &Path) -> Result<()> {
                 scope.spawn(move || {
                     barrier.wait();
                     let output =
-                        lingose::annotate_ips_skip(text, [0, 1_000, 5_062][index % 3]).unwrap();
+                        lingose::annotate_ips_skip(text, [0, 1_000, 5_000][index % 3]).unwrap();
                     assert_eq!(output, expected[index % 3]);
                     assert!(!lingose::ipa("apple").unwrap().is_empty());
                     assert_eq!(lingose::labels().unwrap().len(), 24);

@@ -26,6 +26,7 @@ REQUIRED = {
     "data/meaning.bin", "data/categories.bin", "data/frequency.bin",
     "data/manifest.json", "data/SOURCES.json", "data/UPSTREAM-SOURCES.md",
     "data/LICENSE", "third_party/unicode/LICENSE.txt",
+    "third_party/google-books-ngram/CC-BY-3.0.txt",
     "docs/rust-api.md", "docs/distribution-provenance.json",
 }
 GENERATED = {"Cargo.toml.orig", ".cargo_vcs_info.json"}

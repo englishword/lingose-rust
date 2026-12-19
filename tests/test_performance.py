@@ -23,10 +23,11 @@ class PerformanceTests(unittest.TestCase):
 
     def report(self):
         labels = self.correctness["labels"]
+        ref_inputs = {f"reference-{words}-skip-{skip}.txt": {"bytes": words + skip}
+                      for words in (10000, 100000) for skip in (0, 1000, 5000)}
         verified = [
-            f"VERIFIED\t{words}\t{skip}\t"
-            f"{self.correctness['artifacts'][f'reference-{words}-skip-{skip}.txt']['bytes']}"
-            for words in (10000, 100000) for skip in (0, 1000, 5062)
+            f"VERIFIED\t{words}\t{skip}\t{ref_inputs[f'reference-{words}-skip-{skip}.txt']['bytes']}"
+            for words in (10000, 100000) for skip in (0, 1000, 5000)
         ]
         counters = {name: 1 for name in (
             "WorkingSetSize", "PeakWorkingSetSize", "PrivateUsage", "PeakPagefileUsage")}
@@ -36,17 +37,14 @@ class PerformanceTests(unittest.TestCase):
             "complete_output_verified": False,
         }
         memory_samples = {"loaded": [deepcopy(memory) for _ in range(3)]}
-        for skip in (0, 1000, 5062):
+        for skip in (0, 1000, 5000):
             sample = deepcopy(memory)
             sample["complete_output_verified"] = True
             sample["metrics"] = {f"annotation_100000_{skip}_ms": 1}
             memory_samples[f"annotation_{skip}"] = [deepcopy(sample) for _ in range(3)]
         return {
             "labels": labels,
-            "corpus_and_query_inputs": {
-                name: identity for name, identity in self.correctness["artifacts"].items()
-                if name.startswith("reference-")
-            },
+            "corpus_and_query_inputs": ref_inputs,
             "raw_runtime_resources_bytes": self.budget["limits"]["raw_runtime_resources_bytes"],
             "samples": {
                 "cold": [{"wall_ms": 1, "metrics": {"lexicon_initialization_ms": 1}}
@@ -121,7 +119,7 @@ class PerformanceTests(unittest.TestCase):
 
     def test_missing_workloads_or_output_verification_cannot_pass(self):
         for metric in ("ipa_exact", "kind_CET4_mixed", "labels_us", "all_kind_lists_ms",
-                       "annotation_10000_0_ms", "annotation_100000_5062_ms"):
+                       "annotation_10000_0_ms", "annotation_100000_5000_ms"):
             with self.subTest(missing_metric=metric):
                 report = self.report()
                 del report["samples"]["warm"][0]["metrics"][metric]
@@ -149,7 +147,7 @@ class PerformanceTests(unittest.TestCase):
                 report = self.report()
                 report["samples"][mode].pop()
                 self.assert_rejected(report)
-        for group in ("loaded", "annotation_0", "annotation_1000", "annotation_5062"):
+        for group in ("loaded", "annotation_0", "annotation_1000", "annotation_5000"):
             with self.subTest(memory=group):
                 report = self.report()
                 report["memory_samples"][group].pop()
@@ -164,7 +162,7 @@ class PerformanceTests(unittest.TestCase):
             ("warm", "labels_us", "labels_complete_owned_us", "metrics"),
             ("warm", "all_kind_lists_ms", "all_24_kind_lists_complete_owned_ms", "metrics"),
             ("warm", "annotation_10000_1000_ms", "annotate_ips_10000_words_ms_each_skip_0_1000_5062", "metrics"),
-            ("warm", "annotation_100000_5062_ms", "annotate_ips_100000_words_ms_each_skip_0_1000_5062", "metrics"),
+            ("warm", "annotation_100000_5000_ms", "annotate_ips_100000_words_ms_each_skip_0_1000_5062", "metrics"),
         )
         for mode, name, budget_name, field in scenarios:
             with self.subTest(metric=name):
@@ -184,7 +182,7 @@ class PerformanceTests(unittest.TestCase):
             ("WorkingSetSize", "loaded_process_working_set_bytes"),
             ("PrivateUsage", "loaded_process_private_commit_bytes"),
             ("PeakPagefileUsage", "loaded_process_peak_private_commit_bytes"))]
-        scenarios += [(f"annotation_{skip}", counter, limit) for skip in (0, 1000, 5062)
+        scenarios += [(f"annotation_{skip}", counter, limit) for skip in (0, 1000, 5000)
                       for counter, limit in (
                           ("PeakWorkingSetSize", "annotation_100000_peak_working_set_bytes"),
                           ("PeakPagefileUsage", "annotation_100000_peak_private_commit_bytes"))]

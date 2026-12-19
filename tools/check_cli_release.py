@@ -125,7 +125,7 @@ def smoke(executable, report, save, *, file_cases=False):
                  "ism": "app-le", "ipsm": ["app-le"], "root_lemma": "ap"}
         unknown = {"word": "unknownwordzz", "ipa": [], "ips": [], "ism": None,
                    "ipsm": [], "root_lemma": None}
-        invoke("version", ["--version"], b"lingose 1.0.0\n")
+        invoke("version", ["--version"], b"lingose 1.1.0\n")
         invoke("word-json", ["word", "apple", "--json"], json_value=apple)
         plain = "".join(f"{key}: {json.dumps(value, ensure_ascii=False, separators=(',', ':'))}\n"
                         for key, value in apple.items()).encode("utf-8")
@@ -139,7 +139,7 @@ def smoke(executable, report, save, *, file_cases=False):
         invoke("stdin-json", ["annotate", "--json"], data=(TEXT + "\n").encode("utf-8"),
                json_value={"text": TEXT + "\n", "annotate": ANNOTATED + "\n"})
         invoke("empty-stdin", ["annotate"], b"")
-        invoke("skip-top", ["annotate", "--text", TEXT, "--skip-top", "5062"], TEXT.encode("utf-8"))
+        invoke("skip-top", ["annotate", "--text", TEXT, "--skip-top", "5000"], TEXT.encode("utf-8"))
         invoke("invalid-utf8", ["annotate"], b"", data=b"\xff", code=1)
         invoke("usage-error", ["word"], b"", code=2)
         if file_cases:

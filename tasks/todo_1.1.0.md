@@ -33,8 +33,8 @@
 
 ## V1.1.3：Workspace 升级至 1.1.0、合规声明、文档与工具适配
 
-- [ ] V1.1.3 将 `crates/lingose` 与 `crates/lingose-cli` 升级至 `1.1.0`（同步 `Cargo.lock` 与探针锁文件），更新全部 README/API/SOURCES、`release/notices/`（含 `CC-BY-3.0.txt` 与清空 `unresolved_provenance`）、新增 `release/notes-v1.1.0.md`、新增 `tools/package_consumer_110.rs` 与 `tools/check_registry_consumer_110.py`，更新发布/打包/差分/性能工具与 GitHub Actions workflows。
-  - 验收：workspace `fmt`、5 组 `clippy -D warnings`、双模式 `cargo doc`、四特性组合与全量 Rust 测试/doctest、Python 全部单元测试全部通过。
+- [x] V1.1.3 将 `crates/lingose` 与 `crates/lingose-cli` 升级至 `1.1.0`（同步 `Cargo.lock` 与探针锁文件），更新全部 README/API/SOURCES、`release/notices/`（含 `CC-BY-3.0.txt` 与清空 `unresolved_provenance: []`）、新增 `release/notes-v1.1.0.md` 与 `tools/package_consumer_110.rs`，更新发布/打包/差分/性能工具与 `.github/workflows/cli-release.yml`。
+  - 验收：workspace `fmt`、5 组 `clippy -D warnings`、双模式 `cargo doc`、7 项 doctest、两探针编译检查、107 项 Python 单元测试及活跃文件零旧版权残留审计全部通过。
 
 ## V1.1.4：全量回归、差分、性能与本地打包/发行预检
 

@@ -1,8 +1,11 @@
-# Rust 接口契约（1.0.0）
+# Rust 接口契约（1.1.0）
 
-本文件说明 `lingose` **1.0.0** 的公共接口。1.0.0 同步了已安装 Python Lingose 1.0.0
-（`runtime.sqlite`）的词库数据、排序与元数据，并保持 0.2.0 的全部 18 个公共函数签名、
-`LNGIDX01` v1 镜像布局和行为契约不变；显式阈值入口为 `annotate_ips_skip`。
+本文件说明 `lingose` **1.1.0** 的公共接口。1.1.0 同步了已安装 Python Lingose 1.1.0
+（`runtime.sqlite`，集成合规 CC BY 4.0 `lingose-frequency` Top 5,000 词频表，12,048 个
+词形），将 `skip_top` 有效上限由 `5062` 调整为 `5000`（更大整数仍被接受并截断至 `5000`），
+并将可选 `meaning` / `categories` 数据集置于默认特性 `default = ["meaning", "categories"]`
+之后，同时保持默认特性下的全部 18 个公共函数签名、`LNGIDX01`/`LNGMNG01`/`LNGCAT01` v1
+镜像布局和行为契约不变；显式阈值入口为 `annotate_ips_skip`。
 基础用法见 [README](../README.md)。不提供公开的 `lookup` 或 `rank`。
 
 <a id="from-010"></a>
@@ -17,7 +20,7 @@
 ```rust
 fn main() -> lingose::Result<()> {
     let annotate: fn(&str, i64) -> lingose::Result<String> = lingose::annotate_ips_skip;
-    assert_eq!(annotate("Abandon the book.", 5062)?, "Abandon the book.");
+    assert_eq!(annotate("Abandon the book.", 5000)?, "Abandon the book.");
     assert_eq!(lingose::IPA("apple")?, lingose::ipa("apple")?);
     Ok(())
 }
@@ -92,10 +95,10 @@ fn main() -> lingose::Result<()> {
 产生不同输出时保留中括号。无法对齐的词或未知部分输出 `[原词]`。
 推导只作用于返回文本，不更新词库或单词查询。
 
-`skip_top` 是 `i64`，负数报参数错误，非负数按 `min(skip_top, 5062)` 解释，
-`i64::MAX` 合法。以原始 `NUMBER <= skip_top` 屏蔽已存词与词形，包含等于阈值
+`skip_top` 是 `i64`，负数报参数错误，非负数按 `min(skip_top, 5000)` 解释，
+`i64::MAX` 合法。以原始 `NUMBER <= skip_top` 屏蔽已存词、词形及缩写，包含等于阈值
 及原始编号缺口；重复键用最小编号，不生成额外屏蔽词形。频率屏蔽先于状态和推导；
-完整短语和带标点形式按最长优先及 Unicode 边界保护。
+若频率镜像包含非纯英语短语或带标点形式，按最长优先及 Unicode 边界保护。
 
 没有完整英语词段时不访问任何资源。零阈值只访问主词库；正阈值先验证频率，
 再验证主词库，即使全部词都被屏蔽也传播主词库错误。分词、对齐和大小写表身份见
@@ -131,7 +134,7 @@ U+0009–000D、001C–0020、0085、00A0、1680、2000–200A、2028、2029、2
 内部空格、撇号、连字符及 U+200B 等非空白字符不清洗、不规范化。
 
 Rust 不直接接受 Python 的任意精度整数。开发期对照适配器先根据十进制文本判断
-符号及 5062 上限，负数映射参数错误，超上限映射 5062，再转换为 i64；
+符号及 5000 上限，负数映射参数错误，超上限映射 5000，再转换为 i64；
 Python 的动态类型错误不计为 Rust 运行时接口。
 
 ## 离线资源与验证范围

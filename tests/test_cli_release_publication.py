@@ -12,7 +12,7 @@ import publish_cli_release as publish
 
 SHA = "a" * 40
 ENV = {"GITHUB_REPOSITORY": publish.REPOSITORY, "GITHUB_EVENT_NAME": "push",
-       "GITHUB_REF": "refs/tags/v1.0.0", "GITHUB_SHA": SHA}
+       "GITHUB_REF": "refs/tags/v1.1.0", "GITHUB_SHA": SHA}
 
 
 class PublicationTests(unittest.TestCase):
@@ -78,10 +78,10 @@ class PublicationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)
             notes = directory / "notes.md"
-            notes.write_text("# Lingose 1.0.0\n", encoding="utf-8")
+            notes.write_text("# Lingose 1.1.0\n", encoding="utf-8")
             args = argparse.Namespace(revision=SHA, assets=directory, notes=notes, output=directory)
             rows = {"asset": publish.package.record(b"right")}
-            value = {"id": 1, "tag_name": publish.TAG, "name": "Lingose 1.0.0", "draft": True,
+            value = {"id": 1, "tag_name": publish.TAG, "name": "Lingose 1.1.0", "draft": True,
                      "prerelease": False, "body": notes.read_text(encoding="utf-8"), "assets": []}
             calls = []
 

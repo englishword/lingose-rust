@@ -76,6 +76,11 @@
 /tests/fixtures/python-api-1.1.0.json -text
 /LICENSE -text
 /tools/package_consumer_020.rs text eol=lf
+/tools/package_consumer_100.rs text eol=lf
+/tools/package_consumer_110.rs text eol=lf
+/docs/full-differential-verification-1.1.0.json text eol=lf
+/docs/correctness-regression-verification-1.1.0.json text eol=lf
+/docs/cli-process-verification-1.1.0.json text eol=lf
 /tools/check_cli_package.py text eol=lf
 /tests/test_cli_package.py text eol=lf
 /tasks/handoff.md text eol=lf

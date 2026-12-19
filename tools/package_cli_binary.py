@@ -26,7 +26,7 @@ from binary_format import inspect_binary
 import check_cli_release as native
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 SLUGS = {
     "x86_64-pc-windows-msvc": "windows-x86_64",
     "x86_64-unknown-linux-gnu": "linux-x86_64",

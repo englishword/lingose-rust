@@ -51,7 +51,7 @@ class FullDifferentialTests(unittest.TestCase):
 
     def test_unbounded_thresholds_are_adapted_after_comparison(self):
         import io
-        for value, expected in ((10 ** 100, 5062), (-10 ** 100, -1), (0, 0), (1000, 1000), (5062, 5062)):
+        for value, expected in ((10 ** 100, 5000), (-10 ** 100, -1), (0, 0), (1000, 1000), (5000, 5000), (5062, 5000)):
             with self.subTest(value=value):
                 stream = io.BytesIO()
                 diff.request(stream, 17, "apple", threshold=value)

@@ -102,7 +102,7 @@ def request(output, opcode, word="", option="", threshold=0):
     blob(output, word)
     blob(output, option)
     # Compare unbounded Python integers before adapting to the Rust i64 domain.
-    capped = 5062 if threshold > 5062 else (-1 if threshold < 0 else threshold)
+    capped = 5000 if threshold > 5000 else (-1 if threshold < 0 else threshold)
     output.write(struct.pack("<q", capped))
 
 
@@ -258,7 +258,7 @@ def capture(directory, words, labels, fixture, smoke):
             "  \t\r\n中文 123 café apple123 — w̄ 𝕙  \n",
         ]
         for index, value in enumerate(rule_texts):
-            for threshold in (0, 1000, 5062):
+            for threshold in (0, 1000, 5000):
                 result = add(17, value, threshold=threshold)
                 annotations.append({"case": f"rules-{index}", "skip_top": threshold,
                                     "input": identity(value), "output": identity(result)})
@@ -268,7 +268,7 @@ def capture(directory, words, labels, fixture, smoke):
                 value = corpus(words, count)
                 require(identity(value) == budget["corpora"][str(count)], "P1.2 corpus identity drift")
                 (directory / f"corpus-{count}.txt").write_bytes(value.encode("utf-8"))
-                for threshold in (0, 1000, 5062):
+                for threshold in (0, 1000, 5000):
                     result = add(17, value, threshold=threshold)
                     (directory / f"reference-{count}-skip-{threshold}.txt").write_bytes(result.encode("utf-8"))
                     annotations.append({"case": f"corpus-{count}", "words": count, "skip_top": threshold,
@@ -298,7 +298,7 @@ def main():
     parser.add_argument("--smoke", action="store_true", help="Small bridge validation; never writes formal evidence")
     parser.add_argument("--output", type=Path, help="New report path; never overwrites history")
     args = parser.parse_args()
-    report_path = evidence_output(args.output or ROOT / "docs/full-differential-verification-1.0.0.json") if not args.smoke or args.output else None
+    report_path = evidence_output(args.output or ROOT / "docs/full-differential-verification-1.1.0.json") if not args.smoke or args.output else None
     require(sha256(BASELINE) == BASELINE_SHA256 and sha256(SOURCE) == SOURCE_SHA256, "Fixed P0 identity drift")
     baseline = require_baseline()
     environment_info = baseline["environment"]
@@ -314,7 +314,7 @@ def main():
     require(len(words) == 50335 and len(labels) == 24, "Fixed full-data counts drift")
     names = workspace_inputs(probe="tools/differential-probe") + [
              "crates/lingose/data/manifest.json",
-             "docs/reference-baseline-1.0.0.json", "tests/fixtures/python-api-1.0.0.json", "docs/performance-budget.json",
+             "docs/reference-baseline-1.1.0.json", "tests/fixtures/python-api-1.1.0.json", "docs/performance-budget.json",
              "tools/check_full_differential.py", "tools/reference.py",
              "tools/generate_annotation_vectors.py", "tools/generate_error_vectors.py"]
     inputs = {name: file_record(ROOT / name) for name in names}
