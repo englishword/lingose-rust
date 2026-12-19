@@ -148,7 +148,7 @@ pub fn annotate_ips(text: &str) -> Result<String> {
 ///
 /// Validates the nonnegative threshold before text NUL. With no English token,
 /// returns the input without loading resources. Uses the original inclusive
-/// frequency NUMBER, capped at 5062, including stored inflections and phrases.
+/// frequency NUMBER, capped at 5000, including stored inflections and contractions.
 /// Zero never loads frequency data; positive values check frequency then lexicon.
 pub fn annotate_ips_skip(text: &str, skip_top: i64) -> Result<String> {
     annotation::annotate(text, skip_top)

@@ -16,8 +16,8 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from reference import ROOT, LIB_ROOT, main_error, require, sha256
 
-SOURCE = ROOT / "tests/fixtures/python-api-1.0.0.json"
-SOURCE_SHA256 = "47a1eb728048f79bff852a758448f4b14c70c744216c0216c74d24f5b0ec600b"
+SOURCE = ROOT / "tests/fixtures/python-api-1.1.0.json"
+SOURCE_SHA256 = "b76bad280f4653241a3d563223832c4d28f1ffbd4f1978160cfabeeb924fb550"
 TARGET = LIB_ROOT / "tests/category_vectors.rs"
 
 

@@ -165,7 +165,7 @@ fn automatic_paths_and_explicit_text_are_unambiguous() {
 fn frequency_thresholds_are_delegated_to_the_library() {
     let directory = TestDirectory::new();
     let text = "the Abandon abandoned ma’am o’clock Messrs. one hundred unknownwordzz\r\n";
-    for threshold in [0, 1000, 5062, 5063, i64::MAX] {
+    for threshold in [0, 1000, 5000, 5001, 5062, i64::MAX] {
         let number = threshold.to_string();
         success(
             &[

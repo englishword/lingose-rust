@@ -496,11 +496,11 @@ fn fixture_frequency_keeps_raw_number_gaps_phrases_and_punctuation() {
     let fixture = encode(
         &[],
         &[],
-        &[("a", 1), ("can't", 7), ("two words", 5062), ("é", 17)],
+        &[("a", 1), ("can't", 7), ("two words", 5000), ("é", 17)],
     );
     let image = parse(&fixture.bytes, Kind::Frequency).unwrap();
     assert_eq!(image.counts().frequency_words, 4);
-    for (index, expected) in [("a", 1), ("can't", 7), ("two words", 5062), ("é", 17)]
+    for (index, expected) in [("a", 1), ("can't", 7), ("two words", 5000), ("é", 17)]
         .iter()
         .enumerate()
     {
@@ -737,7 +737,7 @@ fn rejects_frequency_bad_keys_numbers_duplicates_and_order() {
     }
     for values in [
         vec![("a", 0)],
-        vec![("a", 5063)],
+        vec![("a", 5001)],
         vec![("b", 1), ("a", 2)],
         vec![("a", 1), ("a", 2)],
     ] {

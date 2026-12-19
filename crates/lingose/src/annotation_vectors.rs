@@ -1,7 +1,7 @@
 //! Generated from the pinned installed Python oracle; do not edit by hand.
-//! P0 fixture SHA-256: 47a1eb728048f79bff852a758448f4b14c70c744216c0216c74d24f5b0ec600b
-//! Reference baseline SHA-256: e483eece73275a41ab3664a43a6e9798305ecab66ef2125235017a08481f5eed
-//! Installed annotation.py SHA-256: 2503b68500c041f5aaf7b9b67d36c49ecdf9481a761ee5f8bb1704b72828b803
+//! P0 fixture SHA-256: b76bad280f4653241a3d563223832c4d28f1ffbd4f1978160cfabeeb924fb550
+//! Reference baseline SHA-256: 7a2e8090ea35a1773bc85ae9d9e06b45dbaa01d6fca9f51ffb776a6a655e0ac5
+//! Installed annotation.py SHA-256: 1ab1aaafd3e2beebac8ce0280ccb344bdf568102b4ff6c44440004ad358b0359
 //! Oracle: CPython 3.12.4 / Unicode 15.0.0; source bytes 12583.
 //! Canonical vector payload SHA-256: c7813ed071f60062dd01b1890ecabdcf62de8c3c5929992f708193996dfea3ac
 

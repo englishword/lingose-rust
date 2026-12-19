@@ -12,7 +12,7 @@
     "meaning_zh": 45739,
     "root_lemma": 50250
   },
-  "baseline_sha256": "e483eece73275a41ab3664a43a6e9798305ecab66ef2125235017a08481f5eed",
+  "baseline_sha256": "7a2e8090ea35a1773bc85ae9d9e06b45dbaa01d6fca9f51ffb776a6a655e0ac5",
   "category_lengths": {
     "BEC": 2814,
     "Black": 45420,
@@ -41,20 +41,20 @@
   },
   "exporter_version": 3,
   "format_version": 1,
-  "frequency_data_version": "b6b9e367024c584afd814a8eac80a1f7abfa4b0cdbaa9ff20e810a28c34d0f09",
+  "frequency_data_version": "b308b7482f2b136ccd479639593d2afbd6998d6816adb81dafa5f58ee5e9db22",
   "frequency_schema": 1,
   "generated_files": {
     "data/SOURCES.json": {
-      "bytes": 5962,
-      "sha256": "785db3423e7af63d512e87486b8ba7c9e050bccb17f3ccabe333c28a29aee34f"
+      "bytes": 6828,
+      "sha256": "5f522744b8f1c0c791518f04e0f318e5e4d4c42086774283b659a14a2d5e9333"
     },
     "data/UPSTREAM-SOURCES.md": {
-      "bytes": 1445,
-      "sha256": "0a6f50b3f175d54b70b4ab0311493307f377703614a3c97ac8d91b17db7727b5"
+      "bytes": 2705,
+      "sha256": "69d2a9efc5c3dc2702e073da7507ff2bb5443c2b1cf15bb617131f6bb37b9060"
     },
     "src/data_meta.rs": {
       "bytes": 2617,
-      "sha256": "a6c59940f0231322406bd21ede731c429f761b13d1a9f5598689ce5bd90a8eeb"
+      "sha256": "01ee4e9234213278e54aea277d10db4843450cb9053eacfa3aa5fa04f4da59fc"
     }
   },
   "input_identities": {
@@ -64,22 +64,22 @@
         "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744"
       },
       "SOURCES.md": {
-        "bytes": 1445,
-        "sha256": "0a6f50b3f175d54b70b4ab0311493307f377703614a3c97ac8d91b17db7727b5"
+        "bytes": 2705,
+        "sha256": "69d2a9efc5c3dc2702e073da7507ff2bb5443c2b1cf15bb617131f6bb37b9060"
       }
     },
     "modules": {
       "__init__.py": {
         "bytes": 597,
-        "sha256": "4edd5d4b69c2c994687a8c0e5fbb031a42d32f8ebfd74a8b4784125db8b4e7ee"
+        "sha256": "f4fe84e1b94090168b0b6e67e446c34ee399fbe72e5ecf56db207c88a2a81704"
       },
       "annotation.py": {
         "bytes": 12583,
-        "sha256": "2503b68500c041f5aaf7b9b67d36c49ecdf9481a761ee5f8bb1704b72828b803"
+        "sha256": "1ab1aaafd3e2beebac8ce0280ccb344bdf568102b4ff6c44440004ad358b0359"
       },
       "query.py": {
         "bytes": 10263,
-        "sha256": "6b04e6822b9d7da062a7a2cfea095571babdc446ab1970e2ba5d286ede309d33"
+        "sha256": "f13cc7d219761d8f44a2d4a58a91692c5cc0343660f73196544cf545f20d2162"
       },
       "types.py": {
         "bytes": 794,
@@ -88,8 +88,8 @@
     },
     "resources": {
       "runtime.sqlite": {
-        "bytes": 16244736,
-        "sha256": "6dd0148958ea149cea1a71849a619d78b6c560fbd9fd58c34c79ad87b08d455e"
+        "bytes": 16318464,
+        "sha256": "b7b26c5306d2f4c95e64f481ab9c2a3c63e1a4912f123b664f74243041a949c0"
       }
     }
   },
@@ -97,10 +97,10 @@
   "ipsm_algorithm": 1,
   "lexicon_data_version": "a71cace592c49197b83ea1d56dfac6830b4e4603f72d43223cfed820cfb500a1",
   "lexicon_schema": 1,
-  "max_skip_top": 5062,
+  "max_skip_top": 5000,
   "null_string_id": 4294967295,
   "ordering": "Original UTF-8 bytes; labels in configured order; category lists in pinned Python business order",
-  "reference_version": "1.0.0",
+  "reference_version": "1.1.0",
   "resources": {
     "categories.bin": {
       "bytes": 1041012,
@@ -109,18 +109,18 @@
       "labels": 24,
       "members": 209759,
       "pool_bytes": 136,
-      "sha256": "5bb27170343c32d6f4429de84759f8133a5595210986ec5b9d07dc1edb49558a",
+      "sha256": "152d2bfaf80c8340260ff50e639b20fe58b145e155da6fb0872bdbcf937fd505",
       "strings": 24
     },
     "frequency.bin": {
-      "bytes": 200272,
+      "bytes": 232696,
       "entries": 0,
-      "frequency_words": 10620,
+      "frequency_words": 12048,
       "labels": 0,
       "members": 0,
-      "pool_bytes": 72716,
-      "sha256": "4134f7acb8b42fe06f8e6390f97fa01f19d22094a46c3455acc155680177aa74",
-      "strings": 10620
+      "pool_bytes": 88004,
+      "sha256": "c4ae83a5cbd1230bc078f27d1cb00d0e400cca334c90d297de8fe27696d2f3c5",
+      "strings": 12048
     },
     "lexicon.bin": {
       "bytes": 5509912,
@@ -129,7 +129,7 @@
       "labels": 0,
       "members": 0,
       "pool_bytes": 2562276,
-      "sha256": "936b100f4a8c939938a1e9aba0454cdc9ca3d410aea636f6eadc7e2dcc38b6e3",
+      "sha256": "1696a96b8ab5e55470131e96cb1b8a198e3ce5129c48aef8ccee163a5926c898",
       "strings": 233530
     },
     "meaning.bin": {
@@ -139,9 +139,9 @@
       "labels": 0,
       "members": 0,
       "pool_bytes": 3601763,
-      "sha256": "269db06b847c26e73388cddaa6dc05788ed55bd04b14877db8c5b3ed293a6a54",
+      "sha256": "07aa7cb620cb2d32c3edcd79ac30be305298ddda70425bff0e2956f8a0b489fc",
       "strings": 88463
     }
   },
-  "runtime_data_version": "6b8230f818a7f34d0f98552466d45ede2b21696708b5d38904534e29b7e6702e"
+  "runtime_data_version": "0bc7e9528a2e4b9b159c23cd3387b1bfd6e51f6cb5ebc917acf0bd5dc404faea"
 }

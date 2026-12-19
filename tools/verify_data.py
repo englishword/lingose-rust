@@ -1,4 +1,4 @@
-"""Independently validate 1.0.0 resources against the pinned installed Python API.
+"""Independently validate 1.1.0 resources against the pinned installed Python API.
 
 This reader deliberately imports neither an encoder nor the layout probe reader.
 Bulk comparisons share a read-only connection, with source restoration disabled.
@@ -23,7 +23,10 @@ from reference import (BASELINE, LIB_ROOT, REFERENCE_VERSION, ROOT, ReferenceErr
                        require, require_baseline, sha256)
 
 NULL = 0xffffffff
-BASELINE_SHA256 = "e483eece73275a41ab3664a43a6e9798305ecab66ef2125235017a08481f5eed"
+BASELINE_SHA256 = "7a2e8090ea35a1773bc85ae9d9e06b45dbaa01d6fca9f51ffb776a6a655e0ac5"
+CC_BY_30_LICENSE = LIB_ROOT / "third_party/google-books-ngram/CC-BY-3.0.txt"
+CC_BY_30_SHA256 = "e6bc9e9c474700b708f568bac9e5a8a9bcb2b1dad53442f5ba449fcb848b8e76"
+MAX_SKIP_TOP = 5000
 SUPPORTED = (1, 1, 1, 1)
 FIELDS = ("ipa", "ips", "ism", "ipsm", "root_lemma", "meaning_en", "meaning_zh")
 
@@ -133,7 +136,7 @@ def decode(data, *, kind=None, versions=None):
                 "Frequency key is empty, contains NUL or is not lowercase")
         encoded = word.encode("utf-8")
         require(previous is None or previous < encoded, "Frequency keys are not unique word-byte sorted")
-        require(1 <= number <= 5062, "Frequency NUMBER outside 1..5062")
+        require(1 <= number <= MAX_SKIP_TOP, f"Frequency NUMBER outside 1..{MAX_SKIP_TOP}")
         frequency.append((word, number))
         previous = encoded
     return entries, categories, frequency
@@ -271,8 +274,8 @@ def _identity(path, expected):
 
 
 def check_vectors(entries, categories):
-    """Recheck all applicable frozen 1.0.0 snapshot query/list projections."""
-    vectors = read_json(ROOT / "tests/fixtures/python-api-1.0.0.json")
+    """Recheck all applicable frozen 1.1.0 snapshot query/list projections."""
+    vectors = read_json(ROOT / "tests/fixtures/python-api-1.1.0.json")
     words = {row[0]: row for row in entries}
     labels = [label for label, _ in categories]
     lists = dict(categories)
@@ -290,7 +293,7 @@ def check_vectors(entries, categories):
             identity = expected["ordered_list"]
             require(len(actual) == identity["length"]
                     and hashlib.sha256(canonical(actual)).hexdigest() == identity["sha256"],
-                    f"1.0.0 ordered category list differs: {case['id']}")
+                    f"1.1.0 ordered category list differs: {case['id']}")
             checked += 1
             continue
         elif name in ("IPA", "IPS", "ISM", "IPSM", "root_lemma", "meaning", "kind"):
@@ -309,13 +312,13 @@ def check_vectors(entries, categories):
                 actual = row[position] if row is not None else None
         else:
             continue
-        require(actual == expected["value"], f"1.0.0 query projection differs: {case['id']}")
+        require(actual == expected["value"], f"1.1.0 query projection differs: {case['id']}")
         checked += 1
     return checked
 
 
 def compare_source(entries, categories, frequency, baseline):
-    """Compare every row using the installed Python 1.0.0 implementation and runtime.sqlite."""
+    """Compare every row using the installed Python 1.1.0 implementation and runtime.sqlite."""
     from lingose import annotation, query
 
     _, _, runtime, _ = installed()
@@ -358,7 +361,7 @@ def compare_source(entries, categories, frequency, baseline):
 
 def verify(directory):
     """Verify an artifact root without writing or repairing any artifact."""
-    require(sha256(BASELINE) == BASELINE_SHA256, "Pinned 1.0.0 baseline file changed")
+    require(sha256(BASELINE) == BASELINE_SHA256, "Pinned 1.1.0 baseline file changed")
     baseline = require_baseline()
     directory = Path(directory).resolve()
     manifest = read_json(directory / "data/manifest.json")
@@ -426,7 +429,7 @@ def check_metadata(directory, manifest, baseline):
     def identical(actual, expected, message):
         require(canonical(actual) == canonical(expected), message)
 
-    for key, expected in (("exporter_version", 3), ("max_skip_top", 5062),
+    for key, expected in (("exporter_version", 3), ("max_skip_top", MAX_SKIP_TOP),
                           ("null_string_id", NULL), ("reference_version", REFERENCE_VERSION)):
         identical(manifest.get(key), expected, f"Manifest metadata differs: {key}")
     input_identities = {
@@ -452,6 +455,7 @@ def check_metadata(directory, manifest, baseline):
               "Upstream notice identity differs")
     _identity(directory / "data/UPSTREAM-SOURCES.md", baseline["fingerprints"]["licenses"]["SOURCES.md"])
     _identity(ROOT / "LICENSE", baseline["fingerprints"]["licenses"]["LICENSE"])
+    _identity(CC_BY_30_LICENSE, {"bytes": 19467, "sha256": CC_BY_30_SHA256})
     resource_sources = sources.get("resources", {})
     require(set(resource_sources) == {"lexicon.bin", "meaning.bin", "categories.bin", "frequency.bin"},
             "Source resource inventory differs")
@@ -478,11 +482,19 @@ def check_metadata(directory, manifest, baseline):
               "Frequency source identity differs")
     third_party = sources.get("third_party", [])
     require(isinstance(third_party, list)
-            and [item.get("name") for item in third_party] == ["Phonemizer", "eSpeak NG", "ECDICT", "Frequency List"]
+            and [item.get("name") for item in third_party] == [
+                "Phonemizer",
+                "eSpeak NG",
+                "ECDICT",
+                "Google Books Ngram Dataset (v3 / 20200217, English 2010–2019 1-grams) via orgtre/google-books-ngram-frequency",
+            ]
             and all(isinstance(item.get("credit"), str) and item["credit"]
                     and isinstance(item.get("license_reference"), str) and item["license_reference"].startswith("https://")
                     for item in third_party), "Third-party credits/license references are incomplete")
     require(third_party[2].get("license") == "MIT", "ECDICT license attribution differs")
+    require(third_party[3].get("license") == "CC-BY-3.0"
+            and third_party[3].get("license_file") == "third_party/google-books-ngram/CC-BY-3.0.txt",
+            "Frequency upstream CC-BY-3.0 license attribution differs")
 
     def no_absolute_paths(value):
         if isinstance(value, dict):
@@ -500,7 +512,7 @@ def check_metadata(directory, manifest, baseline):
 
     expected = {"FORMAT_VERSION": (None, "u32", 1), "LEXICON_SCHEMA_VERSION": (None, "u32", 1),
                 "FREQUENCY_SCHEMA_VERSION": (None, "u32", 1), "IPSM_ALGORITHM_VERSION": (None, "u32", 1),
-                "MAX_SKIP_TOP": (None, "u32", 5062)}
+                "MAX_SKIP_TOP": (None, "u32", MAX_SKIP_TOP)}
     for prefix in ("LEXICON", "FREQUENCY"):
         expected[prefix + "_DATA_VERSION"] = (None, "&str", manifest[prefix.lower() + "_data_version"])
         identity = manifest["resources"][prefix.lower() + ".bin"]

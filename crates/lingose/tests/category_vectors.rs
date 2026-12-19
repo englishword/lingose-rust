@@ -1,5 +1,5 @@
 //! Generated from frozen P0 snapshot category outputs; do not edit by hand.
-//! Source SHA-256: 47a1eb728048f79bff852a758448f4b14c70c744216c0216c74d24f5b0ec600b
+//! Source SHA-256: b76bad280f4653241a3d563223832c4d28f1ffbd4f1978160cfabeeb924fb550
 
 use std::fmt::Write as _;
 

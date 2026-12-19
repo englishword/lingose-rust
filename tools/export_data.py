@@ -1,4 +1,4 @@
-"""Export the pinned installed Lingose 1.0.0 runtime snapshot into reproducible v1 resources.
+"""Export the pinned installed Lingose 1.1.0 runtime snapshot into reproducible v1 resources.
 
 Development only. No probe artifacts, restoration, downloads, or source writes.
 --write creates missing files; both modes refuse to replace different content.
@@ -21,7 +21,10 @@ from reference import (BASELINE, LIB_ROOT, REFERENCE_VERSION, ROOT, canonical, c
                        file_record, fingerprints, installed, installed_licenses, json_text,
                        main_error, no_restore, require, require_baseline, sha256)
 
-BASELINE_SHA256 = "e483eece73275a41ab3664a43a6e9798305ecab66ef2125235017a08481f5eed"
+BASELINE_SHA256 = "7a2e8090ea35a1773bc85ae9d9e06b45dbaa01d6fca9f51ffb776a6a655e0ac5"
+CC_BY_30_LICENSE = LIB_ROOT / "third_party/google-books-ngram/CC-BY-3.0.txt"
+CC_BY_30_SHA256 = "e6bc9e9c474700b708f568bac9e5a8a9bcb2b1dad53442f5ba449fcb848b8e76"
+MAX_SKIP_TOP = 5000
 NULL = 0xffffffff
 TEXT_FIELDS = {"ipa": 1, "ips": 2, "ism": 3, "ipsm": 4,
                "root_lemma": 5, "meaning_en": 6, "meaning_zh": 7}
@@ -52,7 +55,7 @@ def project(db, frequency=None) -> Projection:
     require(len(info_rows) == 1 and info_rows[0]["singleton"] == 1, "Invalid runtime_info singleton")
     info = info_rows[0]
     require(info["format_version"] == 1 and info["projection_version"] == 1
-            and info["ipsm_algorithm_version"] == "1" and info["frequency_max_rank"] == 5062,
+            and info["ipsm_algorithm_version"] == "1" and info["frequency_max_rank"] == MAX_SKIP_TOP,
             "Unsupported runtime metadata versions")
 
     label_rows = list(db.execute("SELECT position, label FROM runtime_label ORDER BY position"))
@@ -113,7 +116,7 @@ def project(db, frequency=None) -> Projection:
     frequencies = [list(row) for row in freq_db.execute("SELECT word, rank FROM runtime_frequency ORDER BY word COLLATE BINARY")]
     for word, number in frequencies:
         require(type(word) is str and word != "" and "\x00" not in word and word == word.lower(), "Invalid frequency key")
-        require(type(number) is int and 1 <= number <= 5062, "Invalid original NUMBER threshold")
+        require(type(number) is int and 1 <= number <= MAX_SKIP_TOP, "Invalid original NUMBER threshold")
     return Projection(entries, labels, lists, frequencies, 0)
 
 
@@ -234,6 +237,9 @@ def sources(baseline):
                 f"Installed upstream notice changed: {name}")
     require(file_record(ROOT / "LICENSE") == baseline["fingerprints"]["licenses"]["LICENSE"],
             "Original license was not preserved")
+    cc_by_30 = file_record(CC_BY_30_LICENSE)
+    require(cc_by_30["sha256"] == CC_BY_30_SHA256,
+            "Bundled CC-BY-3.0 license snapshot changed")
     upstream = baseline["references"].get("lingose-python", {})
     runtime_identity = {key: value for key, value in baseline["fingerprints"]["resources"]["runtime.sqlite"].items() if key != "path"}
     info = baseline["runtime"]["runtime_info"]
@@ -256,7 +262,7 @@ def sources(baseline):
         "resources": {
             "lexicon.bin": {
                 "feature_scope": "core (always bundled, including lingose-cli)",
-                "source": "Installed Lingose 1.0.0 runtime.sqlite precomputed read-only snapshot",
+                "source": "Installed Lingose 1.1.0 runtime.sqlite precomputed read-only snapshot",
                 "source_identity": runtime_identity,
                 "runtime_info": info,
                 "fields": {
@@ -268,7 +274,7 @@ def sources(baseline):
             },
             "meaning.bin": {
                 "feature_scope": "optional feature: meaning (enabled by default in lingose library; excluded from lingose-cli)",
-                "source": "Installed Lingose 1.0.0 runtime.sqlite precomputed read-only snapshot",
+                "source": "Installed Lingose 1.1.0 runtime.sqlite precomputed read-only snapshot",
                 "source_identity": runtime_identity,
                 "runtime_info": info,
                 "fields": {
@@ -279,7 +285,7 @@ def sources(baseline):
             },
             "categories.bin": {
                 "feature_scope": "optional feature: categories (enabled by default in lingose library; excluded from lingose-cli)",
-                "source": "Installed Lingose 1.0.0 runtime.sqlite precomputed read-only snapshot",
+                "source": "Installed Lingose 1.1.0 runtime.sqlite precomputed read-only snapshot",
                 "source_identity": runtime_identity,
                 "runtime_info": info,
                 "fields": {
@@ -289,13 +295,13 @@ def sources(baseline):
             },
             "frequency.bin": {
                 "feature_scope": "core (always bundled, including lingose-cli)",
-                "source": "Frequency List by Fabien Snauwaert, https://frequencylist.com/ (via installed Lingose 1.0.0 runtime.sqlite)",
+                "source": "Lingose English Frequency List (lingose-frequency, Top 5,000, CC BY 4.0, https://github.com/englishword/lingose-frequency), derived from Google Books Ngram Dataset v3 (20200217, English 2010–2019 1-grams) via orgtre/google-books-ngram-frequency (commit e20471c15a758be3362b16d07870b34df4f7ccc3, CC BY 3.0) (via installed Lingose 1.1.0 runtime.sqlite)",
                 "source_identity": runtime_identity,
                 "metadata": {
                     "frequency_data_version": info["frequency_data_version"],
                     "frequency_max_rank": info["frequency_max_rank"],
                 },
-                "adaptation": "Exact Python-lowercase tokens and minimum original NUMBER, including phrases/punctuation and gaps",
+                "adaptation": "Exact Python-lowercase ASCII word forms and minimum original NUMBER (1..5000) from lingose-frequency Top 5,000",
             },
         },
         "third_party": [
@@ -305,9 +311,13 @@ def sources(baseline):
              "license_reference": "https://github.com/espeak-ng/espeak-ng/blob/master/COPYING"},
             {"name": "ECDICT", "credit": "Copyright (c) 2025 Linwei", "license": "MIT",
              "license_reference": "https://github.com/skywind3000/ECDICT/blob/master/LICENSE"},
-            {"name": "Frequency List", "credit": "Fabien Snauwaert", "license_reference": "https://frequencylist.com/"},
+            {"name": "Google Books Ngram Dataset (v3 / 20200217, English 2010–2019 1-grams) via orgtre/google-books-ngram-frequency",
+             "credit": "Google LLC (underlying corpus); orgtre/google-books-ngram-frequency commit e20471c15a758be3362b16d07870b34df4f7ccc3 (pre-aggregated compilation); adapted in Lingose English Frequency List (lingose-frequency) by ZHAN Xianjue without endorsement by Google or orgtre",
+             "license": "CC-BY-3.0",
+             "license_file": "third_party/google-books-ngram/CC-BY-3.0.txt",
+             "license_reference": "https://creativecommons.org/licenses/by/3.0/"},
         ],
-        "notice_scope": "Preserves pinned upstream assertions and links, not a new license grant. Third-party works retain their licenses; no separate frequency-list license text is supplied by the pinned reference. The lingose-cli binary builds lingose with default-features = false and excludes meaning.bin and categories.bin.",
+        "notice_scope": "Preserves pinned upstream assertions, attribution statements, and bundled license texts (including verbatim CC-BY-3.0.txt for the Google Books Ngram / orgtre upstream of lingose-frequency), not a new license grant. Third-party works retain their own licenses. Neither Google nor orgtre is affiliated with, sponsors, or endorses Lingose. The lingose-cli binary builds lingose with default-features = false and excludes meaning.bin and categories.bin.",
     }, licenses["SOURCES.md"].read_bytes()
 
 
@@ -318,7 +328,7 @@ def rust_constants(resources, versions):
              "pub(crate) const LEXICON_SCHEMA_VERSION: u32 = 1;",
              "pub(crate) const FREQUENCY_SCHEMA_VERSION: u32 = 1;",
              "pub(crate) const IPSM_ALGORITHM_VERSION: u32 = 1;",
-             "pub(crate) const MAX_SKIP_TOP: u32 = 5062;"]
+             f"pub(crate) const MAX_SKIP_TOP: u32 = {MAX_SKIP_TOP};"]
     for prefix, version in zip(("LEXICON", "FREQUENCY"), versions):
         lines.append(f'pub(crate) const {prefix}_DATA_VERSION: &str = "{version}";')
         metadata = resources[prefix.lower() + ".bin"]
@@ -370,7 +380,7 @@ def build_artifacts(projection, baseline):
                  "src/data_meta.rs": rust_constants(resources, versions)}
     manifest = {
         "format_version": 1, "exporter_version": 3, "lexicon_schema": 1, "frequency_schema": 1,
-        "ipsm_algorithm": 1, "max_skip_top": 5062,
+        "ipsm_algorithm": 1, "max_skip_top": MAX_SKIP_TOP,
         "runtime_data_version": info["data_version"],
         "lexicon_data_version": versions[0], "frequency_data_version": versions[1],
         "baseline_sha256": BASELINE_SHA256, "reference_version": REFERENCE_VERSION,
@@ -413,7 +423,7 @@ def persist_all(directory, artifacts, write):
 
 
 def guarded_artifacts():
-    require(sha256(BASELINE) == BASELINE_SHA256, "Approved 1.0.0 baseline digest changed")
+    require(sha256(BASELINE) == BASELINE_SHA256, "Approved 1.1.0 baseline digest changed")
     baseline = require_baseline()
     try:
         _, _, runtime, _ = installed()

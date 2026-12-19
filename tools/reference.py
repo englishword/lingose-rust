@@ -66,7 +66,8 @@ def workspace_inputs(test_names=(), probe=None) -> list[str]:
     names += [(LIB_ROOT / name).relative_to(ROOT).as_posix() for name in (
         "Cargo.toml", "README.md", "LICENSE", "SOURCES.md", "data/lexicon.bin",
         "data/meaning.bin", "data/categories.bin", "data/frequency.bin",
-        "third_party/unicode/LICENSE.txt")]
+        "third_party/unicode/LICENSE.txt",
+        "third_party/google-books-ngram/CC-BY-3.0.txt")]
     names += [path.relative_to(ROOT).as_posix() for path in sorted((LIB_ROOT / "src").rglob("*.rs"))]
     names += [(LIB_ROOT / f"tests/{name}.rs").relative_to(ROOT).as_posix() for name in test_names]
     if probe:

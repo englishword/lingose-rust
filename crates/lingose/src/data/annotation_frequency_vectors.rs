@@ -1,9 +1,9 @@
 //! Generated from the pinned installed Python oracle; do not edit by hand.
-//! P0 fixture SHA-256: 47a1eb728048f79bff852a758448f4b14c70c744216c0216c74d24f5b0ec600b
-//! Reference baseline SHA-256: e483eece73275a41ab3664a43a6e9798305ecab66ef2125235017a08481f5eed
-//! Installed annotation.py SHA-256: 2503b68500c041f5aaf7b9b67d36c49ecdf9481a761ee5f8bb1704b72828b803
+//! P0 fixture SHA-256: b76bad280f4653241a3d563223832c4d28f1ffbd4f1978160cfabeeb924fb550
+//! Reference baseline SHA-256: 7a2e8090ea35a1773bc85ae9d9e06b45dbaa01d6fca9f51ffb776a6a655e0ac5
+//! Installed annotation.py SHA-256: 1ab1aaafd3e2beebac8ce0280ccb344bdf568102b4ff6c44440004ad358b0359
 //! Oracle: CPython 3.12.4 / Unicode 15.0.0; source bytes 12583.
-//! Canonical vector payload SHA-256: b810a6687b1f98cde9fc70fa4fee4dc69e6ec40d0d19118bf30c56ba8998f345
+//! Canonical vector payload SHA-256: 9a92caf96fef701d1187956ef3f65f87c667c7cec218508996f9cfb99eab4017
 
 use super::{Record, encode, frequency_fixture, lexicon_fixture};
 use crate::annotation::annotate_from;
@@ -81,162 +81,169 @@ fn pinned_python_p0_complete_frequency_fixture() {
             ("abandoned", 2),
             ("messrs.", 4),
             ("p.m.", 5),
-            ("tail", 5062),
+            ("tail", 5000),
             ("the", 1),
             ("unlisted", 3),
         ],
     ));
     let cases: &[WireCase<'_>] = &[
         (
-            "fixture-0283",
+            "fixture-0284",
             "Apple APPLE aPpLe May may",
             0,
             "[Apple] APPLE aPpLe M\u{101}y m\u{e3}y",
             true,
         ),
         (
-            "fixture-0284",
+            "fixture-0285",
             "the book THE apple The hour the university the",
             0,
             "\u{1e6b}he\u{30a} book \u{1e6a}H\u{112} apple \u{1e6a}he\u{30a} [hour] \u{1e6b}h\u{113} [university] \u{1e6b}he\u{30a}",
             true,
         ),
         (
-            "fixture-0285",
+            "fixture-0286",
             "the \"apple\" the (apple) the\napple the, apple the\n\napple",
             0,
             "\u{1e6b}h\u{113} \"apple\" \u{1e6b}h\u{113} (apple) \u{1e6b}h\u{113}\napple \u{1e6b}he\u{30a}, apple \u{1e6b}he\u{30a}\n\napple",
             true,
         ),
         (
-            "fixture-0286",
+            "fixture-0287",
             "WHALE WHIM YUM bad BAD",
             0,
             "W\u{305}\u{210d}\u{100}LE W\u{30a}\u{210d}I\u{30a}M Y\u{30a}U\u{307}M [bad] [BAD]",
             true,
         ),
         (
-            "fixture-0287",
+            "fixture-0288",
             "walks boxes baked baking studies studied stopped stopping plays tying",
             0,
             "[walks] b\u{f2}xes [baked] b\u{101}king st\u{fb}dies st\u{fb}died st\u{f2}pped st\u{f2}pping [plays] tying",
             true,
         ),
         (
-            "fixture-0288",
+            "fixture-0289",
             "ageing singeing queueing busing singing axes is",
             0,
             "\u{101}geing si\u{30a}ngeing q\u{16b}eueing b\u{fb}sing s\u{129}nging [axes] [is]",
             true,
         ),
         (
-            "fixture-0289",
+            "fixture-0290",
             "first-rate second-rate second-puldsm pending-compound empty",
             0,
             "fi\u{30a}rst-r\u{101}te seco\u{30a}nd-r\u{101}te seco\u{30a}nd-[puldsm] [pending-compound] [empty]",
             true,
         ),
         (
-            "fixture-0290",
+            "fixture-0291",
             "don't doesn't aren't I'm you're o'clock don\u{2019}t doesn\u{2019}t aren\u{2019}t I\u{2019}m you\u{2019}re o\u{2019}clock",
             0,
             "[don't] d\u{f4}\u{1d556}\u{1e61}n't \u{e0}r\u{1d556}n't I'm yo\u{16b}'re o\u{30a}'clock [don\u{2019}t] d\u{f4}\u{1d556}\u{1e61}n\u{2019}t \u{e0}r\u{1d556}n\u{2019}t I\u{2019}m yo\u{16b}\u{2019}re o\u{30a}\u{2019}clock",
             true,
         ),
         (
-            "fixture-0291",
+            "fixture-0292",
             "caf\u{e9} apple123 \u{4e2d}\u{6587}apple e\u{301} \u{4e2d}\u{6587} \u{1f600}",
             0,
             "caf\u{e9} apple123 \u{4e2d}\u{6587}apple e\u{301} \u{4e2d}\u{6587} \u{1f600}",
             false,
         ),
-        ("fixture-0292", "unknownwordzz", 0, "[unknownwordzz]", true),
+        ("fixture-0293", "unknownwordzz", 0, "[unknownwordzz]", true),
         (
-            "fixture-0293",
+            "fixture-0294",
             "Messrs. p.m. a lot a lottery unlisted tail abandoned",
             0,
             "[Messrs]. [p].[m]. [a] [lot] [a] [lottery] [unlisted] t\u{e3}il \u{e5}bando\u{30a}ned",
             true,
         ),
         (
-            "fixture-0294",
+            "fixture-0295",
             "walks plays baked don't is",
             0,
             "[walks] [plays] [baked] [don't] [is]",
             true,
         ),
         (
-            "fixture-0295",
+            "fixture-0296",
             "the abandon abandoned unlisted Messrs. p.m. a lot tail",
             0,
             "\u{1e6b}h\u{113} \u{e5}bando\u{30a}n \u{e5}bando\u{30a}ned [unlisted] [Messrs]. [p].[m]. [a] [lot] t\u{e3}il",
             true,
         ),
         (
-            "fixture-0296",
+            "fixture-0297",
             "the abandon abandoned unlisted Messrs. p.m. a lot tail",
             1,
             "the \u{e5}bando\u{30a}n \u{e5}bando\u{30a}ned [unlisted] [Messrs]. [p].[m]. [a] [lot] t\u{e3}il",
             true,
         ),
         (
-            "fixture-0297",
+            "fixture-0298",
             "the abandon abandoned unlisted Messrs. p.m. a lot tail",
             2,
             "the abandon abandoned [unlisted] [Messrs]. [p].[m]. [a] [lot] t\u{e3}il",
             true,
         ),
         (
-            "fixture-0298",
+            "fixture-0299",
             "the abandon abandoned unlisted Messrs. p.m. a lot tail",
             3,
             "the abandon abandoned unlisted [Messrs]. [p].[m]. [a] [lot] t\u{e3}il",
             true,
         ),
         (
-            "fixture-0299",
+            "fixture-0300",
             "the abandon abandoned unlisted Messrs. p.m. a lot tail",
             4,
             "the abandon abandoned unlisted Messrs. [p].[m]. [a] [lot] t\u{e3}il",
             true,
         ),
         (
-            "fixture-0300",
+            "fixture-0301",
             "the abandon abandoned unlisted Messrs. p.m. a lot tail",
             5,
             "the abandon abandoned unlisted Messrs. p.m. [a] [lot] t\u{e3}il",
             true,
         ),
         (
-            "fixture-0301",
+            "fixture-0302",
             "the abandon abandoned unlisted Messrs. p.m. a lot tail",
             6,
             "the abandon abandoned unlisted Messrs. p.m. a lot t\u{e3}il",
             true,
         ),
         (
-            "fixture-0302",
+            "fixture-0303",
             "the abandon abandoned unlisted Messrs. p.m. a lot tail",
-            5061,
+            4999,
             "the abandon abandoned unlisted Messrs. p.m. a lot t\u{e3}il",
             true,
         ),
         (
-            "fixture-0303",
+            "fixture-0304",
+            "the abandon abandoned unlisted Messrs. p.m. a lot tail",
+            5000,
+            "the abandon abandoned unlisted Messrs. p.m. a lot tail",
+            true,
+        ),
+        (
+            "fixture-0305",
+            "the abandon abandoned unlisted Messrs. p.m. a lot tail",
+            5001,
+            "the abandon abandoned unlisted Messrs. p.m. a lot tail",
+            true,
+        ),
+        (
+            "fixture-0306",
             "the abandon abandoned unlisted Messrs. p.m. a lot tail",
             5062,
             "the abandon abandoned unlisted Messrs. p.m. a lot tail",
             true,
         ),
         (
-            "fixture-0304",
-            "the abandon abandoned unlisted Messrs. p.m. a lot tail",
-            5063,
-            "the abandon abandoned unlisted Messrs. p.m. a lot tail",
-            true,
-        ),
-        (
-            "fixture-0305",
+            "fixture-0307",
             "the abandon abandoned unlisted Messrs. p.m. a lot tail",
             9223372036854775807,
             "the abandon abandoned unlisted Messrs. p.m. a lot tail",
@@ -248,7 +255,7 @@ fn pinned_python_p0_complete_frequency_fixture() {
         let actual = annotate_from(text, threshold, |has_tokens, capped| {
             loaded = true;
             assert!(has_tokens);
-            assert_eq!(capped, threshold.min(5062) as u32);
+            assert_eq!(capped, threshold.min(5000) as u32);
             Ok(Some(AnnotationResources {
                 lexicon: &lexicon,
                 frequency: if capped == 0 { None } else { Some(&frequency) },
@@ -370,229 +377,264 @@ fn pinned_python_frequency_precedes_saved_states_and_all_fallbacks() {
         (
             "frequency_precedes_saved_states_and_all_fallbacks-008",
             "the apple THE APPLE The apple tHe apple Apple APPLE wrong WRONG",
-            5062,
+            5000,
             "the apple THE APPLE The apple tHe apple Apple APPLE wrong WRONG",
             true,
         ),
         (
             "frequency_precedes_saved_states_and_all_fallbacks-009",
-            "don't don\u{2019}t DON\u{2019}T doesn't doesn\u{2019}t aren't aren\u{2019}t I'm I\u{2019}m you're you\u{2019}re o'clock o\u{2019}clock",
-            0,
-            "[don't] [don\u{2019}t] [DON\u{2019}T] d\u{f4}\u{1d556}\u{1e61}n't d\u{f4}\u{1d556}\u{1e61}n\u{2019}t [aren't] [aren\u{2019}t] [I'm] [I\u{2019}m] [you're] [you\u{2019}re] [o'clock] [o\u{2019}clock]",
+            "the apple THE APPLE The apple tHe apple Apple APPLE wrong WRONG",
+            5062,
+            "the apple THE APPLE The apple tHe apple Apple APPLE wrong WRONG",
             true,
         ),
         (
             "frequency_precedes_saved_states_and_all_fallbacks-010",
             "don't don\u{2019}t DON\u{2019}T doesn't doesn\u{2019}t aren't aren\u{2019}t I'm I\u{2019}m you're you\u{2019}re o'clock o\u{2019}clock",
-            1,
+            0,
             "[don't] [don\u{2019}t] [DON\u{2019}T] d\u{f4}\u{1d556}\u{1e61}n't d\u{f4}\u{1d556}\u{1e61}n\u{2019}t [aren't] [aren\u{2019}t] [I'm] [I\u{2019}m] [you're] [you\u{2019}re] [o'clock] [o\u{2019}clock]",
             true,
         ),
         (
             "frequency_precedes_saved_states_and_all_fallbacks-011",
             "don't don\u{2019}t DON\u{2019}T doesn't doesn\u{2019}t aren't aren\u{2019}t I'm I\u{2019}m you're you\u{2019}re o'clock o\u{2019}clock",
-            2,
+            1,
             "[don't] [don\u{2019}t] [DON\u{2019}T] d\u{f4}\u{1d556}\u{1e61}n't d\u{f4}\u{1d556}\u{1e61}n\u{2019}t [aren't] [aren\u{2019}t] [I'm] [I\u{2019}m] [you're] [you\u{2019}re] [o'clock] [o\u{2019}clock]",
             true,
         ),
         (
             "frequency_precedes_saved_states_and_all_fallbacks-012",
             "don't don\u{2019}t DON\u{2019}T doesn't doesn\u{2019}t aren't aren\u{2019}t I'm I\u{2019}m you're you\u{2019}re o'clock o\u{2019}clock",
+            2,
+            "[don't] [don\u{2019}t] [DON\u{2019}T] d\u{f4}\u{1d556}\u{1e61}n't d\u{f4}\u{1d556}\u{1e61}n\u{2019}t [aren't] [aren\u{2019}t] [I'm] [I\u{2019}m] [you're] [you\u{2019}re] [o'clock] [o\u{2019}clock]",
+            true,
+        ),
+        (
+            "frequency_precedes_saved_states_and_all_fallbacks-013",
+            "don't don\u{2019}t DON\u{2019}T doesn't doesn\u{2019}t aren't aren\u{2019}t I'm I\u{2019}m you're you\u{2019}re o'clock o\u{2019}clock",
             4,
             "don't don\u{2019}t DON\u{2019}T d\u{f4}\u{1d556}\u{1e61}n't d\u{f4}\u{1d556}\u{1e61}n\u{2019}t [aren't] [aren\u{2019}t] [I'm] [I\u{2019}m] [you're] [you\u{2019}re] [o'clock] [o\u{2019}clock]",
             true,
         ),
         (
-            "frequency_precedes_saved_states_and_all_fallbacks-013",
+            "frequency_precedes_saved_states_and_all_fallbacks-014",
             "don't don\u{2019}t DON\u{2019}T doesn't doesn\u{2019}t aren't aren\u{2019}t I'm I\u{2019}m you're you\u{2019}re o'clock o\u{2019}clock",
             7,
             "don't don\u{2019}t DON\u{2019}T doesn't doesn\u{2019}t aren't aren\u{2019}t I'm I\u{2019}m [you're] [you\u{2019}re] [o'clock] [o\u{2019}clock]",
             true,
         ),
         (
-            "frequency_precedes_saved_states_and_all_fallbacks-014",
-            "don't don\u{2019}t DON\u{2019}T doesn't doesn\u{2019}t aren't aren\u{2019}t I'm I\u{2019}m you're you\u{2019}re o'clock o\u{2019}clock",
-            10,
-            "don't don\u{2019}t DON\u{2019}T doesn't doesn\u{2019}t aren't aren\u{2019}t I'm I\u{2019}m you're you\u{2019}re o'clock o\u{2019}clock",
-            true,
-        ),
-        (
             "frequency_precedes_saved_states_and_all_fallbacks-015",
             "don't don\u{2019}t DON\u{2019}T doesn't doesn\u{2019}t aren't aren\u{2019}t I'm I\u{2019}m you're you\u{2019}re o'clock o\u{2019}clock",
-            14,
+            10,
             "don't don\u{2019}t DON\u{2019}T doesn't doesn\u{2019}t aren't aren\u{2019}t I'm I\u{2019}m you're you\u{2019}re o'clock o\u{2019}clock",
             true,
         ),
         (
             "frequency_precedes_saved_states_and_all_fallbacks-016",
             "don't don\u{2019}t DON\u{2019}T doesn't doesn\u{2019}t aren't aren\u{2019}t I'm I\u{2019}m you're you\u{2019}re o'clock o\u{2019}clock",
-            5062,
+            14,
             "don't don\u{2019}t DON\u{2019}T doesn't doesn\u{2019}t aren't aren\u{2019}t I'm I\u{2019}m you're you\u{2019}re o'clock o\u{2019}clock",
             true,
         ),
         (
             "frequency_precedes_saved_states_and_all_fallbacks-017",
+            "don't don\u{2019}t DON\u{2019}T doesn't doesn\u{2019}t aren't aren\u{2019}t I'm I\u{2019}m you're you\u{2019}re o'clock o\u{2019}clock",
+            5000,
+            "don't don\u{2019}t DON\u{2019}T doesn't doesn\u{2019}t aren't aren\u{2019}t I'm I\u{2019}m you're you\u{2019}re o'clock o\u{2019}clock",
+            true,
+        ),
+        (
+            "frequency_precedes_saved_states_and_all_fallbacks-018",
+            "don't don\u{2019}t DON\u{2019}T doesn't doesn\u{2019}t aren't aren\u{2019}t I'm I\u{2019}m you're you\u{2019}re o'clock o\u{2019}clock",
+            5062,
+            "don't don\u{2019}t DON\u{2019}T doesn't doesn\u{2019}t aren't aren\u{2019}t I'm I\u{2019}m you're you\u{2019}re o'clock o\u{2019}clock",
+            true,
+        ),
+        (
+            "frequency_precedes_saved_states_and_all_fallbacks-019",
             "first-rate FIRST-RATE first-book first-rate-apple walks WALKING walking walked",
             0,
             "[first-rate] [FIRST-RATE] fi\u{30a}rst-b\u{f2}ok fi\u{30a}rst-r\u{101}te-\u{e5}pple [walks] W\u{c0}LKING w\u{e0}lking w\u{e0}lked",
             true,
         ),
         (
-            "frequency_precedes_saved_states_and_all_fallbacks-018",
+            "frequency_precedes_saved_states_and_all_fallbacks-020",
             "first-rate FIRST-RATE first-book first-rate-apple walks WALKING walking walked",
             1,
             "[first-rate] [FIRST-RATE] fi\u{30a}rst-b\u{f2}ok fi\u{30a}rst-r\u{101}te-\u{e5}pple [walks] W\u{c0}LKING w\u{e0}lking w\u{e0}lked",
             true,
         ),
         (
-            "frequency_precedes_saved_states_and_all_fallbacks-019",
-            "first-rate FIRST-RATE first-book first-rate-apple walks WALKING walking walked",
-            2,
-            "[first-rate] [FIRST-RATE] fi\u{30a}rst-b\u{f2}ok fi\u{30a}rst-r\u{101}te-apple [walks] W\u{c0}LKING w\u{e0}lking w\u{e0}lked",
-            true,
-        ),
-        (
-            "frequency_precedes_saved_states_and_all_fallbacks-020",
-            "first-rate FIRST-RATE first-book first-rate-apple walks WALKING walking walked",
-            4,
-            "[first-rate] [FIRST-RATE] fi\u{30a}rst-b\u{f2}ok fi\u{30a}rst-r\u{101}te-apple [walks] W\u{c0}LKING w\u{e0}lking w\u{e0}lked",
-            true,
-        ),
-        (
             "frequency_precedes_saved_states_and_all_fallbacks-021",
             "first-rate FIRST-RATE first-book first-rate-apple walks WALKING walking walked",
-            7,
+            2,
             "[first-rate] [FIRST-RATE] fi\u{30a}rst-b\u{f2}ok fi\u{30a}rst-r\u{101}te-apple [walks] W\u{c0}LKING w\u{e0}lking w\u{e0}lked",
             true,
         ),
         (
             "frequency_precedes_saved_states_and_all_fallbacks-022",
             "first-rate FIRST-RATE first-book first-rate-apple walks WALKING walking walked",
+            4,
+            "[first-rate] [FIRST-RATE] fi\u{30a}rst-b\u{f2}ok fi\u{30a}rst-r\u{101}te-apple [walks] W\u{c0}LKING w\u{e0}lking w\u{e0}lked",
+            true,
+        ),
+        (
+            "frequency_precedes_saved_states_and_all_fallbacks-023",
+            "first-rate FIRST-RATE first-book first-rate-apple walks WALKING walking walked",
+            7,
+            "[first-rate] [FIRST-RATE] fi\u{30a}rst-b\u{f2}ok fi\u{30a}rst-r\u{101}te-apple [walks] W\u{c0}LKING w\u{e0}lking w\u{e0}lked",
+            true,
+        ),
+        (
+            "frequency_precedes_saved_states_and_all_fallbacks-024",
+            "first-rate FIRST-RATE first-book first-rate-apple walks WALKING walking walked",
             10,
             "first-rate FIRST-RATE fi\u{30a}rst-b\u{f2}ok fi\u{30a}rst-r\u{101}te-apple [walks] W\u{c0}LKING w\u{e0}lking w\u{e0}lked",
             true,
         ),
         (
-            "frequency_precedes_saved_states_and_all_fallbacks-023",
+            "frequency_precedes_saved_states_and_all_fallbacks-025",
             "first-rate FIRST-RATE first-book first-rate-apple walks WALKING walking walked",
             14,
             "first-rate FIRST-RATE fi\u{30a}rst-b\u{f2}ok fi\u{30a}rst-r\u{101}te-apple walks WALKING walking w\u{e0}lked",
             true,
         ),
         (
-            "frequency_precedes_saved_states_and_all_fallbacks-024",
+            "frequency_precedes_saved_states_and_all_fallbacks-026",
+            "first-rate FIRST-RATE first-book first-rate-apple walks WALKING walking walked",
+            5000,
+            "first-rate FIRST-RATE fi\u{30a}rst-b\u{f2}ok fi\u{30a}rst-r\u{101}te-apple walks WALKING walking w\u{e0}lked",
+            true,
+        ),
+        (
+            "frequency_precedes_saved_states_and_all_fallbacks-027",
             "first-rate FIRST-RATE first-book first-rate-apple walks WALKING walking walked",
             5062,
             "first-rate FIRST-RATE fi\u{30a}rst-b\u{f2}ok fi\u{30a}rst-r\u{101}te-apple walks WALKING walking w\u{e0}lked",
             true,
         ),
         (
-            "frequency_precedes_saved_states_and_all_fallbacks-025",
-            "apple's apple\u{2019}s APPLE\u{2019}S can't can\u{2019}t CAN\u{2019}T ca\u{2019}can\u{2019}t a\u{2019}can\u{2019}t",
-            0,
-            "[apple's] [apple\u{2019}s] [APPLE\u{2019}S] c\u{e3}n't c\u{e3}n\u{2019}t C\u{c3}N\u{2019}T [ca\u{2019}can\u{2019}t] [a\u{2019}can\u{2019}t]",
-            true,
-        ),
-        (
-            "frequency_precedes_saved_states_and_all_fallbacks-026",
-            "apple's apple\u{2019}s APPLE\u{2019}S can't can\u{2019}t CAN\u{2019}T ca\u{2019}can\u{2019}t a\u{2019}can\u{2019}t",
-            1,
-            "[apple's] [apple\u{2019}s] [APPLE\u{2019}S] c\u{e3}n't c\u{e3}n\u{2019}t C\u{c3}N\u{2019}T [ca\u{2019}can\u{2019}t] [a\u{2019}can\u{2019}t]",
-            true,
-        ),
-        (
-            "frequency_precedes_saved_states_and_all_fallbacks-027",
-            "apple's apple\u{2019}s APPLE\u{2019}S can't can\u{2019}t CAN\u{2019}T ca\u{2019}can\u{2019}t a\u{2019}can\u{2019}t",
-            2,
-            "[apple's] [apple\u{2019}s] [APPLE\u{2019}S] c\u{e3}n't c\u{e3}n\u{2019}t C\u{c3}N\u{2019}T [ca\u{2019}can\u{2019}t] [a\u{2019}can\u{2019}t]",
-            true,
-        ),
-        (
             "frequency_precedes_saved_states_and_all_fallbacks-028",
             "apple's apple\u{2019}s APPLE\u{2019}S can't can\u{2019}t CAN\u{2019}T ca\u{2019}can\u{2019}t a\u{2019}can\u{2019}t",
-            4,
+            0,
             "[apple's] [apple\u{2019}s] [APPLE\u{2019}S] c\u{e3}n't c\u{e3}n\u{2019}t C\u{c3}N\u{2019}T [ca\u{2019}can\u{2019}t] [a\u{2019}can\u{2019}t]",
             true,
         ),
         (
             "frequency_precedes_saved_states_and_all_fallbacks-029",
             "apple's apple\u{2019}s APPLE\u{2019}S can't can\u{2019}t CAN\u{2019}T ca\u{2019}can\u{2019}t a\u{2019}can\u{2019}t",
-            7,
+            1,
             "[apple's] [apple\u{2019}s] [APPLE\u{2019}S] c\u{e3}n't c\u{e3}n\u{2019}t C\u{c3}N\u{2019}T [ca\u{2019}can\u{2019}t] [a\u{2019}can\u{2019}t]",
             true,
         ),
         (
             "frequency_precedes_saved_states_and_all_fallbacks-030",
             "apple's apple\u{2019}s APPLE\u{2019}S can't can\u{2019}t CAN\u{2019}T ca\u{2019}can\u{2019}t a\u{2019}can\u{2019}t",
-            10,
+            2,
             "[apple's] [apple\u{2019}s] [APPLE\u{2019}S] c\u{e3}n't c\u{e3}n\u{2019}t C\u{c3}N\u{2019}T [ca\u{2019}can\u{2019}t] [a\u{2019}can\u{2019}t]",
             true,
         ),
         (
             "frequency_precedes_saved_states_and_all_fallbacks-031",
             "apple's apple\u{2019}s APPLE\u{2019}S can't can\u{2019}t CAN\u{2019}T ca\u{2019}can\u{2019}t a\u{2019}can\u{2019}t",
+            4,
+            "[apple's] [apple\u{2019}s] [APPLE\u{2019}S] c\u{e3}n't c\u{e3}n\u{2019}t C\u{c3}N\u{2019}T [ca\u{2019}can\u{2019}t] [a\u{2019}can\u{2019}t]",
+            true,
+        ),
+        (
+            "frequency_precedes_saved_states_and_all_fallbacks-032",
+            "apple's apple\u{2019}s APPLE\u{2019}S can't can\u{2019}t CAN\u{2019}T ca\u{2019}can\u{2019}t a\u{2019}can\u{2019}t",
+            7,
+            "[apple's] [apple\u{2019}s] [APPLE\u{2019}S] c\u{e3}n't c\u{e3}n\u{2019}t C\u{c3}N\u{2019}T [ca\u{2019}can\u{2019}t] [a\u{2019}can\u{2019}t]",
+            true,
+        ),
+        (
+            "frequency_precedes_saved_states_and_all_fallbacks-033",
+            "apple's apple\u{2019}s APPLE\u{2019}S can't can\u{2019}t CAN\u{2019}T ca\u{2019}can\u{2019}t a\u{2019}can\u{2019}t",
+            10,
+            "[apple's] [apple\u{2019}s] [APPLE\u{2019}S] c\u{e3}n't c\u{e3}n\u{2019}t C\u{c3}N\u{2019}T [ca\u{2019}can\u{2019}t] [a\u{2019}can\u{2019}t]",
+            true,
+        ),
+        (
+            "frequency_precedes_saved_states_and_all_fallbacks-034",
+            "apple's apple\u{2019}s APPLE\u{2019}S can't can\u{2019}t CAN\u{2019}T ca\u{2019}can\u{2019}t a\u{2019}can\u{2019}t",
             14,
             "apple's apple\u{2019}s APPLE\u{2019}S can't can\u{2019}t CAN\u{2019}T ca\u{2019}can\u{2019}t [a\u{2019}can\u{2019}t]",
             true,
         ),
         (
-            "frequency_precedes_saved_states_and_all_fallbacks-032",
+            "frequency_precedes_saved_states_and_all_fallbacks-035",
+            "apple's apple\u{2019}s APPLE\u{2019}S can't can\u{2019}t CAN\u{2019}T ca\u{2019}can\u{2019}t a\u{2019}can\u{2019}t",
+            5000,
+            "apple's apple\u{2019}s APPLE\u{2019}S can't can\u{2019}t CAN\u{2019}T ca\u{2019}can\u{2019}t [a\u{2019}can\u{2019}t]",
+            true,
+        ),
+        (
+            "frequency_precedes_saved_states_and_all_fallbacks-036",
             "apple's apple\u{2019}s APPLE\u{2019}S can't can\u{2019}t CAN\u{2019}T ca\u{2019}can\u{2019}t a\u{2019}can\u{2019}t",
             5062,
             "apple's apple\u{2019}s APPLE\u{2019}S can't can\u{2019}t CAN\u{2019}T ca\u{2019}can\u{2019}t [a\u{2019}can\u{2019}t]",
             true,
         ),
         (
-            "frequency_precedes_saved_states_and_all_fallbacks-033",
+            "frequency_precedes_saved_states_and_all_fallbacks-037",
             "the-apple apple-the apple the\u{2019}s apple the\u{2019}s-apple",
             0,
             "[the]-\u{e5}pple \u{e5}pple-[the] \u{e5}pple [the\u{2019}s] \u{e5}pple [the\u{2019}s]-\u{e5}pple",
             true,
         ),
         (
-            "frequency_precedes_saved_states_and_all_fallbacks-034",
+            "frequency_precedes_saved_states_and_all_fallbacks-038",
             "the-apple apple-the apple the\u{2019}s apple the\u{2019}s-apple",
             1,
             "the-\u{e5}pple \u{e5}pple-the \u{e5}pple the\u{2019}s \u{e5}pple the\u{2019}s-\u{e5}pple",
             true,
         ),
         (
-            "frequency_precedes_saved_states_and_all_fallbacks-035",
+            "frequency_precedes_saved_states_and_all_fallbacks-039",
             "the-apple apple-the apple the\u{2019}s apple the\u{2019}s-apple",
             2,
             "the-apple apple-the apple the\u{2019}s apple the\u{2019}s-apple",
             true,
         ),
         (
-            "frequency_precedes_saved_states_and_all_fallbacks-036",
+            "frequency_precedes_saved_states_and_all_fallbacks-040",
             "the-apple apple-the apple the\u{2019}s apple the\u{2019}s-apple",
             4,
             "the-apple apple-the apple the\u{2019}s apple the\u{2019}s-apple",
             true,
         ),
         (
-            "frequency_precedes_saved_states_and_all_fallbacks-037",
+            "frequency_precedes_saved_states_and_all_fallbacks-041",
             "the-apple apple-the apple the\u{2019}s apple the\u{2019}s-apple",
             7,
             "the-apple apple-the apple the\u{2019}s apple the\u{2019}s-apple",
             true,
         ),
         (
-            "frequency_precedes_saved_states_and_all_fallbacks-038",
+            "frequency_precedes_saved_states_and_all_fallbacks-042",
             "the-apple apple-the apple the\u{2019}s apple the\u{2019}s-apple",
             10,
             "the-apple apple-the apple the\u{2019}s apple the\u{2019}s-apple",
             true,
         ),
         (
-            "frequency_precedes_saved_states_and_all_fallbacks-039",
+            "frequency_precedes_saved_states_and_all_fallbacks-043",
             "the-apple apple-the apple the\u{2019}s apple the\u{2019}s-apple",
             14,
             "the-apple apple-the apple the\u{2019}s apple the\u{2019}s-apple",
             true,
         ),
         (
-            "frequency_precedes_saved_states_and_all_fallbacks-040",
+            "frequency_precedes_saved_states_and_all_fallbacks-044",
+            "the-apple apple-the apple the\u{2019}s apple the\u{2019}s-apple",
+            5000,
+            "the-apple apple-the apple the\u{2019}s apple the\u{2019}s-apple",
+            true,
+        ),
+        (
+            "frequency_precedes_saved_states_and_all_fallbacks-045",
             "the-apple apple-the apple the\u{2019}s apple the\u{2019}s-apple",
             5062,
             "the-apple apple-the apple the\u{2019}s apple the\u{2019}s-apple",
@@ -604,7 +646,7 @@ fn pinned_python_frequency_precedes_saved_states_and_all_fallbacks() {
         let actual = annotate_from(text, threshold, |has_tokens, capped| {
             loaded = true;
             assert!(has_tokens);
-            assert_eq!(capped, threshold.min(5062) as u32);
+            assert_eq!(capped, threshold.min(5000) as u32);
             Ok(Some(AnnotationResources {
                 lexicon: &lexicon,
                 frequency: if capped == 0 { None } else { Some(&frequency) },
@@ -739,7 +781,7 @@ fn pinned_python_frequency_uses_saved_inflection_keys_without_stem_expansion() {
         (
             "frequency_uses_saved_inflection_keys_without_stem_expansion-012",
             "walk walks walked walking study studies studied studying box boxes bake bakes baked baking stop stops stopped stopping tie ties tied tying bus buses busing bussing unknowns unknowned unknowning WALK WALKS WALKED WALKING",
-            5062,
+            5000,
             "walk w\u{e0}lks walked w\u{e0}lking study studies st\u{fb}died st\u{fb}d\u{1e8f}ing b\u{f2}x boxes b\u{101}ke b\u{101}kes b\u{101}ked baking st\u{f2}p st\u{f2}ps stopped st\u{f2}pping t\u{12b}e ties t\u{12b}ed tying b\u{fb}s buses b\u{fb}sing b\u{fb}ssing [unknowns] unknowned [unknowning] WALK W\u{c0}LKS WALKED W\u{c0}LKING",
             true,
         ),
@@ -749,7 +791,7 @@ fn pinned_python_frequency_uses_saved_inflection_keys_without_stem_expansion() {
         let actual = annotate_from(text, threshold, |has_tokens, capped| {
             loaded = true;
             assert!(has_tokens);
-            assert_eq!(capped, threshold.min(5062) as u32);
+            assert_eq!(capped, threshold.min(5000) as u32);
             Ok(Some(AnnotationResources {
                 lexicon: &lexicon,
                 frequency: if capped == 0 { None } else { Some(&frequency) },
@@ -838,7 +880,7 @@ fn pinned_python_special_longest_consumption_membership_and_context() {
         (
             "special_longest_consumption_membership_and_context-004",
             "a lot a lottery a lottery apple a lotterya lot one hundred fifty apple",
-            5062,
+            5000,
             "a lot a lottery a lottery \u{e5}pple \u{101} [lotterya] l\u{f2}t one hundred fifty \u{e5}pple",
             true,
         ),
@@ -866,7 +908,7 @@ fn pinned_python_special_longest_consumption_membership_and_context() {
         (
             "special_longest_consumption_membership_and_context-008",
             "xa lot apple a lottery apple xa lottery apple one hundred fiftyeight",
-            5062,
+            5000,
             "[xa] l\u{f2}t \u{e5}pple a lottery \u{e5}pple [xa] l\u{f2}tter\u{1e8f} \u{e5}pple \u{f2}ne h\u{fb}ndred [fiftyeight]",
             true,
         ),
@@ -894,7 +936,7 @@ fn pinned_python_special_longest_consumption_membership_and_context() {
         (
             "special_longest_consumption_membership_and_context-012",
             "i.i.i. \u{130}.i.i. \u{131}.i.i. i.\u{130}.i. i.\u{131}.i. S.S. \u{17f}.s. s.\u{17f}. K/K \u{212a}/k k/\u{212a} apple",
-            5062,
+            5000,
             "\u{12b}.\u{12b}.\u{12b}. \u{130}.\u{12b}.\u{12b}. \u{131}.\u{12b}.\u{12b}. \u{12b}.\u{130}.\u{12b}. \u{12b}.\u{131}.\u{12b}. S.S. \u{17f}.s. s.\u{17f}. K/K \u{212a}/k k/\u{212a} \u{e5}pple",
             true,
         ),
@@ -922,7 +964,7 @@ fn pinned_python_special_longest_consumption_membership_and_context() {
         (
             "special_longest_consumption_membership_and_context-016",
             "the eight hundred apple the a lot apple the a.m. apple the one hundred fifty apple",
-            5062,
+            5000,
             "\u{1e6b}he\u{30a} eight hundred \u{e5}pple \u{1e6b}he\u{30a} a lot \u{e5}pple \u{1e6b}he\u{30a} a.m. \u{e5}pple \u{1e6b}he\u{30a} one hundred fifty \u{e5}pple",
             true,
         ),
@@ -950,7 +992,7 @@ fn pinned_python_special_longest_consumption_membership_and_context() {
         (
             "special_longest_consumption_membership_and_context-020",
             "the\neight hundred apple the\n\neight hundred apple the (eight hundred) apple",
-            5062,
+            5000,
             "\u{1e6b}he\u{30a}\neight hundred \u{e5}pple \u{1e6b}he\u{30a}\n\neight hundred \u{e5}pple \u{1e6b}he\u{30a} (eight hundred) \u{e5}pple",
             true,
         ),
@@ -978,7 +1020,7 @@ fn pinned_python_special_longest_consumption_membership_and_context() {
         (
             "special_longest_consumption_membership_and_context-024",
             "a lot\u{2019}a lot a lot-a lot a lot\u{301} a lot\u{4e2d}\u{6587} a lot1 a lot_apple",
-            5062,
+            5000,
             "\u{101} l\u{f2}t\u{2019}a l\u{f2}t \u{101} l\u{f2}t-\u{101} l\u{f2}t \u{101} lot\u{301} \u{101} lot\u{4e2d}\u{6587} \u{101} lot1 a lot_\u{e5}pple",
             true,
         ),
@@ -1006,7 +1048,7 @@ fn pinned_python_special_longest_consumption_membership_and_context() {
         (
             "special_longest_consumption_membership_and_context-028",
             "winded ; wind winded; wind winded ; winded winded ; wind wind apple",
-            5062,
+            5000,
             "winded ; wind wi\u{30a}nded; wi\u{30a}nd wi\u{30a}nded ; wi\u{30a}nded winded ; wind wi\u{30a}nd \u{e5}pple",
             true,
         ),
@@ -1034,7 +1076,7 @@ fn pinned_python_special_longest_consumption_membership_and_context() {
         (
             "special_longest_consumption_membership_and_context-032",
             "911 9-1-1 \u{4e2d}\u{6587} \u{1f600} e\u{301}",
-            5062,
+            5000,
             "911 9-1-1 \u{4e2d}\u{6587} \u{1f600} e\u{301}",
             false,
         ),
@@ -1062,7 +1104,7 @@ fn pinned_python_special_longest_consumption_membership_and_context() {
         (
             "special_longest_consumption_membership_and_context-036",
             "",
-            5062,
+            5000,
             "",
             false,
         ),
@@ -1090,7 +1132,7 @@ fn pinned_python_special_longest_consumption_membership_and_context() {
         (
             "special_longest_consumption_membership_and_context-040",
             "\t 911 9-1-1\n",
-            5062,
+            5000,
             "\t 911 9-1-1\n",
             false,
         ),
@@ -1100,7 +1142,7 @@ fn pinned_python_special_longest_consumption_membership_and_context() {
         let actual = annotate_from(text, threshold, |has_tokens, capped| {
             loaded = true;
             assert!(has_tokens);
-            assert_eq!(capped, threshold.min(5062) as u32);
+            assert_eq!(capped, threshold.min(5000) as u32);
             Ok(Some(AnnotationResources {
                 lexicon: &lexicon,
                 frequency: if capped == 0 { None } else { Some(&frequency) },
@@ -1907,7 +1949,7 @@ fn pinned_python_special_python_unicode_neighbor_boundaries() {
         let actual = annotate_from(text, threshold, |has_tokens, capped| {
             loaded = true;
             assert!(has_tokens);
-            assert_eq!(capped, threshold.min(5062) as u32);
+            assert_eq!(capped, threshold.min(5000) as u32);
             Ok(Some(AnnotationResources {
                 lexicon: &lexicon,
                 frequency: if capped == 0 { None } else { Some(&frequency) },
@@ -1992,7 +2034,7 @@ fn pinned_python_special_patterns_are_literal_escaped_ascii() {
         (
             "special_patterns_are_literal_escaped_ascii-003",
             "apple | a.b | a*b | a+b | a?b | a[b | a]b | a(b | a)b | a{b | a}b | a^b | a$b | a|b | a\\b | a/b | a b | a\tb | a\nb | axb | the apple",
-            5062,
+            5000,
             "\u{e5}pple | a.b | a*b | a+b | a?b | a[b | a]b | a(b | a)b | a{b | a}b | a^b | a$b | a|b | a\\b | a/b | a b | a\tb | a\nb | [axb] | \u{1e6b}h\u{113} \u{e5}pple",
             true,
         ),
@@ -2002,7 +2044,7 @@ fn pinned_python_special_patterns_are_literal_escaped_ascii() {
         let actual = annotate_from(text, threshold, |has_tokens, capped| {
             loaded = true;
             assert!(has_tokens);
-            assert_eq!(capped, threshold.min(5062) as u32);
+            assert_eq!(capped, threshold.min(5000) as u32);
             Ok(Some(AnnotationResources {
                 lexicon: &lexicon,
                 frequency: if capped == 0 { None } else { Some(&frequency) },

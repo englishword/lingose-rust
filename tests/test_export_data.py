@@ -74,7 +74,7 @@ class ExportProjectionTests(unittest.TestCase):
         self.assertIsNone(words["noderivation"][4])
         self.assertLess(list(words).index("\ue000"), list(words).index("😀"))
         self.assertEqual(words["\ue000"][8], 0)
-        self.assertIn(["tail", 5062], projection.frequency)
+        self.assertIn(["tail", 5000], projection.frequency)
 
     def test_unavailable_category_fields_block_lowercase_membership(self):
         import lingose

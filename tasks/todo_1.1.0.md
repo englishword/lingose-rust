@@ -27,9 +27,9 @@
 
 ## V1.1.2：数据导出、独立验证与测试向量重建
 
-- [ ] V1.1.2 附带 `crates/lingose/third_party/google-books-ngram/CC-BY-3.0.txt`，更新 `tools/export_data.py`、`tools/verify_data.py` 与全部向量生成器，导出 `1.1.0` 拆分数据并重建 Rust 派生测试向量。
-  - 产出：`crates/lingose/data/{lexicon.bin,meaning.bin,categories.bin,frequency.bin,manifest.json,SOURCES.json,UPSTREAM-SOURCES.md}`、`crates/lingose/src/data_meta.rs` 及派生向量测试文件；更新 `cache_tests.rs` 独立 Python 逻辑摘要与 `MAX_SKIP_TOP = 5000` 断言。
-  - 验收：`export_data.py --check`、`verify_data.py` 全量 50,335 词/24 分类/12,048 频率词比对、所有向量生成器 `--check` 及 `cargo test -p lingose` 四特性组合全部通过。
+- [x] V1.1.2 附带 `crates/lingose/third_party/google-books-ngram/CC-BY-3.0.txt`，更新 `tools/export_data.py`、`tools/verify_data.py` 与全部向量生成器，导出 `1.1.0` 拆分数据并重建 Rust 派生测试向量。
+  - 产出：`crates/lingose/data/{lexicon.bin,meaning.bin,categories.bin,frequency.bin,manifest.json,SOURCES.json,UPSTREAM-SOURCES.md}`、`crates/lingose/src/data_meta.rs`、`crates/lingose/third_party/google-books-ngram/CC-BY-3.0.txt` 及 11 个派生向量测试文件；更新 `cache_tests.rs` 独立 Python 逻辑摘要（`4a368a86...`）与 `MAX_SKIP_TOP = 5000` 断言。
+  - 验收：`export_data.py --check`、`verify_data.py` 全量 50,335 词/24 分类/12,048 频率词零差异、37 项导出/校验 Python 单测、6 个向量生成器 `--check` 及 `cargo test -p lingose` 四特性组合 + workspace + doctest 全部通过。
 
 ## V1.1.3：Workspace 升级至 1.1.0、合规声明、文档与工具适配
 

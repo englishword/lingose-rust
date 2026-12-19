@@ -1,9 +1,9 @@
 //! Generated from the pinned installed Python oracle; do not edit by hand.
-//! P0 fixture SHA-256: 47a1eb728048f79bff852a758448f4b14c70c744216c0216c74d24f5b0ec600b
-//! Reference baseline SHA-256: e483eece73275a41ab3664a43a6e9798305ecab66ef2125235017a08481f5eed
-//! Installed annotation.py SHA-256: 2503b68500c041f5aaf7b9b67d36c49ecdf9481a761ee5f8bb1704b72828b803
+//! P0 fixture SHA-256: b76bad280f4653241a3d563223832c4d28f1ffbd4f1978160cfabeeb924fb550
+//! Reference baseline SHA-256: 7a2e8090ea35a1773bc85ae9d9e06b45dbaa01d6fca9f51ffb776a6a655e0ac5
+//! Installed annotation.py SHA-256: 1ab1aaafd3e2beebac8ce0280ccb344bdf568102b4ff6c44440004ad358b0359
 //! Oracle: CPython 3.12.4 / Unicode 15.0.0; source bytes 12583.
-//! Canonical vector payload SHA-256: 2440761a76979cdc371bf04c7a049ac11b0a99a3078b3c66828d5077ddd13396
+//! Canonical vector payload SHA-256: 46edd05efd82f3e774e91a23478682ee0a6f7012b0f5a11403f17e80c78df26a
 
 use super::{Record, encode, lexicon_fixture};
 use crate::annotation::annotate_from;
@@ -72,63 +72,63 @@ fn pinned_python_p0_complete_fixture() {
     let lexicon = lexicon_fixture(encode(&records, &[], &[]));
     let cases: &[(&str, &str, &str)] = &[
         (
-            "fixture-0283",
+            "fixture-0284",
             "Apple APPLE aPpLe May may",
             "[Apple] APPLE aPpLe M\u{101}y m\u{e3}y",
         ),
         (
-            "fixture-0284",
+            "fixture-0285",
             "the book THE apple The hour the university the",
             "\u{1e6b}he\u{30a} book \u{1e6a}H\u{112} apple \u{1e6a}he\u{30a} [hour] \u{1e6b}h\u{113} [university] \u{1e6b}he\u{30a}",
         ),
         (
-            "fixture-0285",
+            "fixture-0286",
             "the \"apple\" the (apple) the\napple the, apple the\n\napple",
             "\u{1e6b}h\u{113} \"apple\" \u{1e6b}h\u{113} (apple) \u{1e6b}h\u{113}\napple \u{1e6b}he\u{30a}, apple \u{1e6b}he\u{30a}\n\napple",
         ),
         (
-            "fixture-0286",
+            "fixture-0287",
             "WHALE WHIM YUM bad BAD",
             "W\u{305}\u{210d}\u{100}LE W\u{30a}\u{210d}I\u{30a}M Y\u{30a}U\u{307}M [bad] [BAD]",
         ),
         (
-            "fixture-0287",
+            "fixture-0288",
             "walks boxes baked baking studies studied stopped stopping plays tying",
             "[walks] b\u{f2}xes [baked] b\u{101}king st\u{fb}dies st\u{fb}died st\u{f2}pped st\u{f2}pping [plays] tying",
         ),
         (
-            "fixture-0288",
+            "fixture-0289",
             "ageing singeing queueing busing singing axes is",
             "\u{101}geing si\u{30a}ngeing q\u{16b}eueing b\u{fb}sing s\u{129}nging [axes] [is]",
         ),
         (
-            "fixture-0289",
+            "fixture-0290",
             "first-rate second-rate second-puldsm pending-compound empty",
             "fi\u{30a}rst-r\u{101}te seco\u{30a}nd-r\u{101}te seco\u{30a}nd-[puldsm] [pending-compound] [empty]",
         ),
         (
-            "fixture-0290",
+            "fixture-0291",
             "don't doesn't aren't I'm you're o'clock don\u{2019}t doesn\u{2019}t aren\u{2019}t I\u{2019}m you\u{2019}re o\u{2019}clock",
             "[don't] d\u{f4}\u{1d556}\u{1e61}n't \u{e0}r\u{1d556}n't I'm yo\u{16b}'re o\u{30a}'clock [don\u{2019}t] d\u{f4}\u{1d556}\u{1e61}n\u{2019}t \u{e0}r\u{1d556}n\u{2019}t I\u{2019}m yo\u{16b}\u{2019}re o\u{30a}\u{2019}clock",
         ),
         (
-            "fixture-0291",
+            "fixture-0292",
             "caf\u{e9} apple123 \u{4e2d}\u{6587}apple e\u{301} \u{4e2d}\u{6587} \u{1f600}",
             "caf\u{e9} apple123 \u{4e2d}\u{6587}apple e\u{301} \u{4e2d}\u{6587} \u{1f600}",
         ),
-        ("fixture-0292", "unknownwordzz", "[unknownwordzz]"),
+        ("fixture-0293", "unknownwordzz", "[unknownwordzz]"),
         (
-            "fixture-0293",
+            "fixture-0294",
             "Messrs. p.m. a lot a lottery unlisted tail abandoned",
             "[Messrs]. [p].[m]. [a] [lot] [a] [lottery] [unlisted] t\u{e3}il \u{e5}bando\u{30a}ned",
         ),
         (
-            "fixture-0294",
+            "fixture-0295",
             "walks plays baked don't is",
             "[walks] [plays] [baked] [don't] [is]",
         ),
         (
-            "fixture-0295",
+            "fixture-0296",
             "the abandon abandoned unlisted Messrs. p.m. a lot tail",
             "\u{1e6b}h\u{113} \u{e5}bando\u{30a}n \u{e5}bando\u{30a}ned [unlisted] [Messrs]. [p].[m]. [a] [lot] t\u{e3}il",
         ),

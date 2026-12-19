@@ -105,7 +105,7 @@ def public_cases(annotation, fixture: dict, special: list) -> tuple[list, list, 
                 if old in word:
                     variants.append(word.replace(old, new))
             text = "apple | " + " | ".join(unique(variants)) + " | the apple"
-            for threshold in unique((rank - 1, rank, 5062)):
+            for threshold in unique((rank - 1, rank, 5000)):
                 cases.append((f"real-special-{number:02d}-{threshold}", text, threshold,
                               annotation.annotate_ips(text, skip_top=threshold)))
         extra = [
@@ -113,12 +113,13 @@ def public_cases(annotation, fixture: dict, special: list) -> tuple[list, list, 
             "the one thousand one hundred apple one thousand one hundred one thousand",
             "Messrs. messrs. Mr. mr. Mmes. Mrs. p.m. A.M. a/k/a a.k.a.",
             "winded ; wind winded; wind winded ; WIND winded ; winded non- non-stop",
+            "ain't aren't can't don't doesn't didn't I'm I've you're they're we'll won't",
             "walk walks walked walking study studies studied studying abandon abandoned abandoning",
             "the book abandon tail THE BOOK ABANDON TAIL",
             "中文 123 911 9-1-1 😀 e\u0301", "", "\t 911 9-1-1\n",
         ]
         for number, text in enumerate(extra, 1):
-            for threshold in (0, 1, 29, 30, 31, 1000, 5061, 5062, 5063, I64_MAX):
+            for threshold in (0, 1, 29, 30, 31, 1000, 4999, 5000, 5001, 5062, I64_MAX):
                 cases.append((f"frequency-curated-{number:02d}-{threshold}", text, threshold,
                               annotation.annotate_ips(text, skip_top=threshold)))
     return cases, errors, excluded
@@ -149,7 +150,7 @@ def wire_specs(fixture: dict) -> list:
          "first-rate", "walks", "walking", "apple's", "ca"), 1)}
     result.append(("frequency_precedes_saved_states_and_all_fallbacks",
                    {"entries": entries, "frequency": frequency},
-                   [(text, threshold) for text in texts for threshold in (0, 1, 2, 4, 7, 10, 14, 5062)]))
+                   [(text, threshold) for text in texts for threshold in (0, 1, 2, 4, 7, 10, 14, 5000, 5062)]))
     inflections = {word: available(value) for word, value in {
         "walk": "wàlk", "study": "stûdẏ", "box": "bòx", "bake": "bāke", "stop": "stòp",
         "tie": "tīe", "bus": "bûs", "apple": "åpple", "the": "wrong"}.items()}
@@ -160,7 +161,7 @@ def wire_specs(fixture: dict) -> list:
                    {"entries": inflections, "frequency": {"walk": 1, "walked": 2, "study": 3,
                     "studies": 4, "boxes": 5, "baking": 6, "stopped": 7, "ties": 8,
                     "buses": 9, "unknowned": 10}},
-                   [(text, threshold) for threshold in (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 5062)]))
+                   [(text, threshold) for threshold in (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 5000)]))
     plain = {word: available(value) for word, value in {
         "a": "ā", "lot": "lòt", "lottery": "lòtterẏ", "apple": "åpple", "the": "wrong",
         "one": "òne", "hundred": "hûndred", "fifty": "fi̊ftẏ", "eight": "ēight",
@@ -181,7 +182,7 @@ def wire_specs(fixture: dict) -> list:
     ]
     result.append(("special_longest_consumption_membership_and_context",
                    {"entries": plain, "frequency": special},
-                   [(text, threshold) for text in special_texts for threshold in (0, 1, 2, 5062)]))
+                   [(text, threshold) for text in special_texts for threshold in (0, 1, 2, 5000)]))
     # Python's boundary predicate includes alnum and every M* category, not
     # merely ASCII word characters. Include representatives of every category.
     representatives = {}
@@ -203,7 +204,7 @@ def wire_specs(fixture: dict) -> list:
     result.append(("special_patterns_are_literal_escaped_ascii",
                    {"entries": plain, "frequency": literals},
                    [("apple | " + " | ".join(literals) + " | axb | the apple", threshold)
-                    for threshold in (0, 1, 5062)]))
+                    for threshold in (0, 1, 5000)]))
     return result
 
 
@@ -264,7 +265,7 @@ def render_public(baseline: dict, cases: list, errors: list, excluded: list) -> 
               "// They are recorded for coverage; their arguments cannot be supplied to these signatures."]
     lines.extend(f"// {identifier}: {group}." for identifier, group in excluded)
     lines += ["// Positive Python integers beyond i64::MAX map to i64::MAX after sign/range comparison;",
-              "// both then cap at 5062, so no integer wrapping or truncation is used.", "",
+              "// both then cap at 5000, so no integer wrapping or truncation is used.", "",
               "type PublicCase<'a> = (&'a str, &'a str, i64, &'a str);", "",
               "#[test]", "fn pinned_python_snapshot_and_real_frequency_outputs_match() {",
               "    let cases: &[PublicCase<'_>] = &["]
@@ -310,7 +311,7 @@ def render_wire(baseline: dict, specs: list, fixture: dict) -> str:
                   "        let mut loaded = false;",
                   "        let actual = annotate_from(text, threshold, |has_tokens, capped| {",
                   "            loaded = true;", "            assert!(has_tokens);",
-                  "            assert_eq!(capped, threshold.min(5062) as u32);",
+                  "            assert_eq!(capped, threshold.min(5000) as u32);",
                   "            Ok(Some(AnnotationResources { lexicon: &lexicon,",
                   "                frequency: if capped == 0 { None } else { Some(&frequency) } }))",
                   "        }).unwrap();", '        assert_eq!(actual, expected, "{identifier}");',
@@ -353,10 +354,10 @@ def generate() -> tuple[dict[Path, bytes], dict]:
     require(Path(annotation.__file__).resolve() == package / "annotation.py", "Unexpected oracle module path")
     with closing(connect(frequency_path)) as database:
         frequency = list(database.execute("SELECT word, rank FROM runtime_frequency ORDER BY word COLLATE BINARY"))
-    require(len(frequency) == 10620 and all(word.isascii() for word, _ in frequency),
+    require(len(frequency) == 12048 and all(word.isascii() for word, _ in frequency),
             "Pinned v1 ASCII frequency key domain changed")
     special = [(word, rank) for word, rank in frequency if not annotation._ENGLISH.fullmatch(word)]
-    require(len(special) == 26, "Pinned special frequency key domain changed")
+    require(len(special) == 0, "Pinned special frequency key domain changed")
     fixture = json.loads(SOURCE.read_bytes())
     prefixes = prefix_cases()
     public, errors, excluded = public_cases(annotation, fixture, special)
@@ -374,7 +375,8 @@ def generate() -> tuple[dict[Path, bytes], dict]:
     require(sha256(SOURCE) == SOURCE_SHA256 and sha256(BASELINE) == BASELINE_SHA256,
             "Frozen P0 inputs changed during generation")
     return outputs, {"prefix_inputs": len(prefixes), "frequency_keys": len(frequency),
-                     "special_keys": len(special), "public_p0_successes": 53,
+                     "special_keys": len(special),
+                     "public_p0_successes": sum(1 for row in p0_annotation(fixture, "snapshot") if "value" in row["expected"]),
                      "public_p0_value_errors": len(errors), "p0_dynamic_type_errors_outside_rust_domain": excluded,
                      "public_cases": len(public), "public_assertions": len(public) + sum(threshold == 0 for _, _, threshold, _ in public) + len(errors),
                      "wire_specs": len(wire), "wire_p0": len(wire[0][3]),

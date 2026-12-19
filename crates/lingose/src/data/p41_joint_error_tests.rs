@@ -59,6 +59,7 @@ fn p41_all_joint_resource_failures_preserve_precedence_after_both_caches_fail() 
             for text in ["the", "unknownwordzz"] {
                 assert_eq!(annotate(text, 0).unwrap_err(), lexicon_error);
                 assert_eq!(annotate(text, 1).unwrap_err(), frequency_error);
+                assert_eq!(annotate(text, 5000).unwrap_err(), frequency_error);
                 assert_eq!(annotate(text, 5062).unwrap_err(), frequency_error);
             }
             #[cfg(feature = "categories")]
@@ -113,7 +114,7 @@ fn p41_all_joint_resource_failures_preserve_precedence_after_both_caches_fail() 
 fn p41_fully_skipped_english_still_reports_main_data_or_version_error() {
     for version in [false, true] {
         let resources = Resources::new(broken(LEXICON_BYTES, version), FREQUENCY_BYTES);
-        for skip in [1, 1000, 5062, i64::MAX] {
+        for skip in [1, 1000, 5000, 5062, i64::MAX] {
             let error = crate::annotation::annotate_from("the", skip, |has_tokens, threshold| {
                 resources.for_annotation(has_tokens, threshold)
             })

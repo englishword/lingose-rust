@@ -4,11 +4,11 @@ pub(crate) const FORMAT_VERSION: u32 = 1;
 pub(crate) const LEXICON_SCHEMA_VERSION: u32 = 1;
 pub(crate) const FREQUENCY_SCHEMA_VERSION: u32 = 1;
 pub(crate) const IPSM_ALGORITHM_VERSION: u32 = 1;
-pub(crate) const MAX_SKIP_TOP: u32 = 5062;
+pub(crate) const MAX_SKIP_TOP: u32 = 5000;
 pub(crate) const LEXICON_DATA_VERSION: &str =
     "a71cace592c49197b83ea1d56dfac6830b4e4603f72d43223cfed820cfb500a1";
 pub(crate) const LEXICON_SHA256: &str =
-    "936b100f4a8c939938a1e9aba0454cdc9ca3d410aea636f6eadc7e2dcc38b6e3";
+    "1696a96b8ab5e55470131e96cb1b8a198e3ce5129c48aef8ccee163a5926c898";
 pub(crate) const LEXICON_BYTES: usize = 5509912;
 pub(crate) const LEXICON_STRINGS: usize = 233530;
 pub(crate) const LEXICON_ENTRIES: usize = 50335;
@@ -17,19 +17,19 @@ pub(crate) const LEXICON_MEMBERS: usize = 0;
 pub(crate) const LEXICON_FREQUENCY_WORDS: usize = 0;
 pub(crate) const LEXICON_POOL_BYTES: usize = 2562276;
 pub(crate) const FREQUENCY_DATA_VERSION: &str =
-    "b6b9e367024c584afd814a8eac80a1f7abfa4b0cdbaa9ff20e810a28c34d0f09";
+    "b308b7482f2b136ccd479639593d2afbd6998d6816adb81dafa5f58ee5e9db22";
 pub(crate) const FREQUENCY_SHA256: &str =
-    "4134f7acb8b42fe06f8e6390f97fa01f19d22094a46c3455acc155680177aa74";
-pub(crate) const FREQUENCY_BYTES: usize = 200272;
-pub(crate) const FREQUENCY_STRINGS: usize = 10620;
+    "c4ae83a5cbd1230bc078f27d1cb00d0e400cca334c90d297de8fe27696d2f3c5";
+pub(crate) const FREQUENCY_BYTES: usize = 232696;
+pub(crate) const FREQUENCY_STRINGS: usize = 12048;
 pub(crate) const FREQUENCY_ENTRIES: usize = 0;
 pub(crate) const FREQUENCY_LABELS: usize = 0;
 pub(crate) const FREQUENCY_MEMBERS: usize = 0;
-pub(crate) const FREQUENCY_FREQUENCY_WORDS: usize = 10620;
-pub(crate) const FREQUENCY_POOL_BYTES: usize = 72716;
+pub(crate) const FREQUENCY_FREQUENCY_WORDS: usize = 12048;
+pub(crate) const FREQUENCY_POOL_BYTES: usize = 88004;
 #[cfg(feature = "meaning")]
 pub(crate) const MEANING_SHA256: &str =
-    "269db06b847c26e73388cddaa6dc05788ed55bd04b14877db8c5b3ed293a6a54";
+    "07aa7cb620cb2d32c3edcd79ac30be305298ddda70425bff0e2956f8a0b489fc";
 #[cfg(feature = "meaning")]
 pub(crate) const MEANING_BYTES: usize = 4358411;
 #[cfg(feature = "meaning")]
@@ -40,7 +40,7 @@ pub(crate) const MEANING_ENTRIES: usize = 50335;
 pub(crate) const MEANING_POOL_BYTES: usize = 3601763;
 #[cfg(feature = "categories")]
 pub(crate) const CATEGORIES_SHA256: &str =
-    "5bb27170343c32d6f4429de84759f8133a5595210986ec5b9d07dc1edb49558a";
+    "152d2bfaf80c8340260ff50e639b20fe58b145e155da6fb0872bdbcf937fd505";
 #[cfg(feature = "categories")]
 pub(crate) const CATEGORIES_BYTES: usize = 1041012;
 #[cfg(feature = "categories")]

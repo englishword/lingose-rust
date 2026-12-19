@@ -46,7 +46,7 @@ def lexicon():
 
 
 def frequency():
-    return wire((b"a lot", b"can't", b"z"), frequency=((0, 29), (1, 1), (2, 5062)))
+    return wire((b"a lot", b"can't", b"z"), frequency=((0, 29), (1, 1), (2, 5000)))
 
 
 def changed_u32(raw, position, value):
@@ -80,7 +80,7 @@ class IndependentDecodeTests(unittest.TestCase):
     def test_frequency_retains_phrases_punctuation_and_original_number_gaps(self):
         self.assertEqual(decode(frequency(), kind="frequency", versions={
             "lexicon_data_version": VERSIONS[0], "frequency_data_version": VERSIONS[1]}),
-            ([], [], [("a lot", 29), ("can't", 1), ("z", 5062)]))
+            ([], [], [("a lot", 29), ("can't", 1), ("z", 5000)]))
 
     def test_empty_generic_image_has_a_real_zero_offset(self):
         self.assertEqual(decode(wire(())), ([], [], []))
@@ -184,7 +184,7 @@ class IndependentDecodeTests(unittest.TestCase):
         raw = frequency()
         freq = section_positions(raw)[3]
         for position, value in ((freq, NULL), (freq, 3), (freq, 2),
-                                (freq + 8, 0), (freq + 4, 0), (freq + 4, 5063)):
+                                (freq + 8, 0), (freq + 4, 0), (freq + 4, 5001)):
             with self.subTest(position=position, value=value):
                 self.rejected(changed_u32(raw, position, value))
         for word in (b"", b"Apple", b"a\x00"):
@@ -270,7 +270,7 @@ class MetadataSemanticGuards(unittest.TestCase):
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(LIB_ROOT / name, target)
         self.manifest = read_json(LIB_ROOT / "data/manifest.json")
-        self.baseline = read_json(ROOT / "docs/reference-baseline-1.0.0.json")
+        self.baseline = read_json(ROOT / "docs/reference-baseline-1.1.0.json")
 
     def check(self):
         check_metadata(self.directory, self.manifest, self.baseline)

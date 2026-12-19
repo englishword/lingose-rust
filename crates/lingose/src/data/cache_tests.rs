@@ -40,7 +40,7 @@ fn annotation_uses_real_scanner_before_resources_and_propagates_errors() {
         "a-中文",
         "911 9-1-1",
     ] {
-        for threshold in [0, 1, 5062, i64::MAX] {
+        for threshold in [0, 1, 5000, 5062, i64::MAX] {
             assert_eq!(annotate(text, threshold).unwrap(), text);
         }
     }
@@ -134,15 +134,15 @@ fn real_annotation_frequency_loading_errors_precede_skips_and_are_cached() {
             ..
         }
     ));
-    assert_eq!(annotate(5062).unwrap_err(), first);
+    assert_eq!(annotate(5000).unwrap_err(), first);
     assert_eq!(attempts(&resources), (1, 1));
 }
 
 #[test]
 fn annotation_caps_the_threshold_before_the_resource_request() {
     let resources = Resources::new(LEXICON_BYTES, FREQUENCY_BYTES);
-    for skip in [0, 1, 1000, 5062, 5063, i64::MAX] {
-        let expected = skip.min(5062) as u32;
+    for skip in [0, 1, 1000, 5000, 5001, 5062, i64::MAX] {
+        let expected = skip.min(5000) as u32;
         crate::annotation::annotate_from("the", skip, |tokens, threshold| {
             assert!(tokens);
             assert_eq!(threshold, expected);
@@ -453,7 +453,7 @@ fn concurrent_initialization_failure_is_cached_and_cloned_as_an_error() {
 #[test]
 fn unused_resources_and_skip_zero_obey_the_annotation_loading_policy() {
     let resources = Resources::new(b"broken", b"broken");
-    for skip_top in [0, 1, 1000, 5062, u32::MAX] {
+    for skip_top in [0, 1, 1000, 5000, u32::MAX] {
         assert!(resources.for_annotation(false, skip_top).unwrap().is_none());
     }
     assert_eq!(attempts(&resources), (0, 0));
@@ -564,7 +564,7 @@ fn frequency_search_preserves_exact_spelling_and_inclusive_original_thresholds()
         assert_eq!(frequency.image.find_frequency(word), Some(number));
         assert!(frequency.contains(word, number));
         assert!(!frequency.contains(word, number - 1));
-        assert!(frequency.contains(word, 5062));
+        assert!(frequency.contains(word, 5000));
         assert!(frequency.contains(word, u32::MAX));
         assert!(
             word.is_ascii(),
@@ -572,7 +572,8 @@ fn frequency_search_preserves_exact_spelling_and_inclusive_original_thresholds()
         );
     }
     assert!(frequency.image.find_frequency("the").is_some());
-    assert_eq!(frequency.image.find_frequency("eight hundred"), Some(2134));
+    assert_eq!(frequency.image.find_frequency("ain't"), Some(2));
+    assert_eq!(frequency.image.find_frequency("don't"), Some(23));
     assert!((0..frequency.image.counts().frequency_words).any(|index| {
         frequency
             .image
@@ -581,8 +582,8 @@ fn frequency_search_preserves_exact_spelling_and_inclusive_original_thresholds()
             .bytes()
             .any(|byte| byte.is_ascii_punctuation())
     }));
-    assert!(!frequency.contains("The", 5062));
-    assert!(!frequency.contains("unknownwordzz", 5062));
+    assert!(!frequency.contains("The", 5000));
+    assert!(!frequency.contains("unknownwordzz", 5000));
     assert!(!frequency.contains("the", 0));
     assert_eq!(attempts(&resources), (0, 1));
 }
@@ -591,17 +592,10 @@ fn frequency_search_preserves_exact_spelling_and_inclusive_original_thresholds()
 fn shared_special_frequency_index_has_python_priority_and_original_numbers() {
     let resources = Resources::new(LEXICON_BYTES, FREQUENCY_BYTES);
     let frequency = resources.frequency().unwrap();
-    assert_eq!(frequency.special.len(), 26);
-    assert!(frequency.special.windows(2).all(|pair| {
-        pair[0].0.len() > pair[1].0.len()
-            || (pair[0].0.len() == pair[1].0.len() && pair[0].0 < pair[1].0)
-    }));
-    for &(word, rank) in &frequency.special {
-        assert!(!crate::annotation::is_english(word));
-        assert_eq!(frequency.image.find_frequency(word), Some(rank));
-    }
-    assert!(frequency.special.contains(&("winded ; wind", 1914)));
-    assert!(frequency.special.contains(&("one hundred fifty", 3941)));
+    // 1.1.0 lingose-frequency contains only ASCII lemmas, inflections, and
+    // contractions that match _ENGLISH; special phrase matching remains covered
+    // by wire fixtures in annotation_frequency_vectors.rs.
+    assert!(frequency.special.is_empty());
     assert_eq!(
         frequency.special.as_ptr(),
         resources.frequency().unwrap().special.as_ptr()
@@ -686,7 +680,7 @@ fn complete_decoded_logical_content_matches_the_independent_p2_1_identity() {
     }
     assert_eq!(
         format!("{:x}", digest.finalize()),
-        "2a07c5d15d9e0a6f77aa052cc539fbeb0419d1bcea6617f1c6907b13f3a8381e"
+        "4a368a8672877f785fe8a5e881ce69fbd06adc5249ea72100d4a12d7cf023595"
     );
 }
 

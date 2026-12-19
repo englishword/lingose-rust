@@ -60,7 +60,7 @@ fn public_signatures_own_results_and_support_all_annotation_thresholds() {
     for text in ["", "中文 123 e\u{0301}", "Abandon the book."] {
         assert!(annotate(text).is_ok());
         assert!(annotate_skip(text, 0).is_ok());
-        for threshold in [1000, 5062, 5063, i64::MAX] {
+        for threshold in [1000, 5000, 5001, 5062, i64::MAX] {
             if text == "Abandon the book." {
                 assert!(annotate_skip(text, threshold).is_ok());
             } else {
@@ -74,13 +74,14 @@ fn public_signatures_own_results_and_support_all_annotation_thresholds() {
 fn frequency_annotations_are_owned_clamped_and_safe_for_concurrent_callers() {
     let input =
         String::from("the Abandon abandoned ma’am o’clock Messrs. one hundred unknownwordzz");
-    let thresholds = [0, 1000, 5062, 5063, i64::MAX];
+    let thresholds = [0, 1000, 5000, 5001, 5062, i64::MAX];
     let expected: Vec<_> = thresholds
         .iter()
         .map(|&threshold| lingose::annotate_ips_skip(&input, threshold).unwrap())
         .collect();
     assert_eq!(expected[2], expected[3]);
     assert_eq!(expected[2], expected[4]);
+    assert_eq!(expected[2], expected[5]);
     let mut owned = expected[1].clone();
     owned.clear();
     drop(input);
